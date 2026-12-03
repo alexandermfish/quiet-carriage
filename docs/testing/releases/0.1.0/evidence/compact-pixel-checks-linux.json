@@ -1,0 +1,30 @@
+{
+  "clock_unchanged_at_night": {
+    "region": [
+      662,
+      922,
+      910,
+      966
+    ],
+    "changed_pixels": 0
+  },
+  "notebook_unchanged_at_night": {
+    "region": [
+      21,
+      739,
+      319,
+      966
+    ],
+    "changed_pixels": 0
+  },
+  "wheel_phase_changes": {
+    "region": [
+      675,
+      685,
+      814,
+      732
+    ],
+    "changed_pixels": 2652
+  },
+  "limit": "Phase captures also move scenery. The current train PNG has slightly translucent interior pixels (sampled alpha 253\u2013254), so body colours can change slightly despite a fixed train rectangle; this is not a full-frame invariance test."
+}

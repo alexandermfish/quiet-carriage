@@ -1,0 +1,29 @@
+[
+  {
+    "args": [
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "args": [
+      "--day-rate",
+      "nan"
+    ],
+    "exit_code": 1
+  },
+  {
+    "args": [
+      "--day-rate",
+      "3601"
+    ],
+    "exit_code": 1
+  },
+  {
+    "args": [
+      "--day-hour",
+      "-1"
+    ],
+    "exit_code": 1
+  }
+]

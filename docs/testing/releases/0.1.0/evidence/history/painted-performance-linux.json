@@ -1,0 +1,45 @@
+{
+  "candidate_sha256": "344336addf07f6bdf4057645753bebc4f25170f8fad7bfcc3237bd206466eac2",
+  "os": "Linux-7.2.11-arch1-1-x86_64-with-glibc2.44",
+  "cpu_basis": "100 percent = one logical core",
+  "warmup_seconds": 5,
+  "sample_seconds_per_case": 30,
+  "runs": [
+    {
+      "case": "outside-moving",
+      "seconds": 30.024077271999886,
+      "one_core_cpu_percent": 4.196631885087312,
+      "rss_mib_min": 98.03515625,
+      "rss_mib_max": 98.46484375,
+      "gpu_device_nodes": [
+        "/dev/dri/card1",
+        "/dev/dri/renderD128"
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "window-moving",
+      "seconds": 30.012669990000177,
+      "one_core_cpu_percent": 4.698015872862339,
+      "rss_mib_min": 98.296875,
+      "rss_mib_max": 98.296875,
+      "gpu_device_nodes": [
+        "/dev/dri/card1",
+        "/dev/dri/renderD128"
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "outside-paused",
+      "seconds": 30.02019364499938,
+      "one_core_cpu_percent": 4.996636656438966,
+      "rss_mib_min": 98.58203125,
+      "rss_mib_max": 98.58203125,
+      "gpu_device_nodes": [
+        "/dev/dri/card1",
+        "/dev/dri/renderD128"
+      ],
+      "stderr": ""
+    }
+  ]
+}

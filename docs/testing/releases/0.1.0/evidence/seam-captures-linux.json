@@ -1,0 +1,184 @@
+{
+  "reference_size": [
+    931,
+    987
+  ],
+  "pixel": 2,
+  "baseline": 730,
+  "tile_widths": {
+    "sky": 1623,
+    "hills": 2073,
+    "ground": 1925
+  },
+  "cases": [
+    {
+      "name": "outside-bright-linux",
+      "view": "outside",
+      "time": 0,
+      "command": [
+        "target/release/quiet-carriage",
+        "--view",
+        "outside",
+        "--paused",
+        "--scene-time",
+        "0",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/outside-bright-linux.png"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "size": [
+        931,
+        987
+      ]
+    },
+    {
+      "name": "outside-land-join-linux",
+      "view": "outside",
+      "time": 67.0,
+      "command": [
+        "target/release/quiet-carriage",
+        "--view",
+        "outside",
+        "--paused",
+        "--scene-time",
+        "67.0",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/outside-land-join-linux.png"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "size": [
+        931,
+        987
+      ]
+    },
+    {
+      "name": "outside-sky-join-linux",
+      "view": "outside",
+      "time": 193.0,
+      "command": [
+        "target/release/quiet-carriage",
+        "--view",
+        "outside",
+        "--paused",
+        "--scene-time",
+        "193.0",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/outside-sky-join-linux.png"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "size": [
+        931,
+        987
+      ]
+    },
+    {
+      "name": "outside-ground-join-linux",
+      "view": "outside",
+      "time": 15.208333333333334,
+      "command": [
+        "target/release/quiet-carriage",
+        "--view",
+        "outside",
+        "--paused",
+        "--scene-time",
+        "15.208333333333334",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/outside-ground-join-linux.png"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "size": [
+        931,
+        987
+      ]
+    },
+    {
+      "name": "outside-wrap-before-linux",
+      "view": "outside",
+      "time": 20.049479166666668,
+      "command": [
+        "target/release/quiet-carriage",
+        "--view",
+        "outside",
+        "--paused",
+        "--scene-time",
+        "20.049479166666668",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/outside-wrap-before-linux.png"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "size": [
+        931,
+        987
+      ]
+    },
+    {
+      "name": "outside-wrap-after-linux",
+      "view": "outside",
+      "time": 20.0546875,
+      "command": [
+        "target/release/quiet-carriage",
+        "--view",
+        "outside",
+        "--paused",
+        "--scene-time",
+        "20.0546875",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/outside-wrap-after-linux.png"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "size": [
+        931,
+        987
+      ]
+    },
+    {
+      "name": "window-bright-linux",
+      "view": "window",
+      "time": 67,
+      "command": [
+        "target/release/quiet-carriage",
+        "--view",
+        "window",
+        "--paused",
+        "--scene-time",
+        "67",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/window-bright-linux.png"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "size": [
+        931,
+        987
+      ]
+    }
+  ],
+  "wrap_pixel_comparison": {
+    "region": [
+      350,
+      850,
+      740,
+      920
+    ],
+    "expected_shift_pixels": -1,
+    "matching_pixels": 27300,
+    "total_pixels": 27300,
+    "exact_match_fraction": 1.0,
+    "max_channel_delta": 0,
+    "scope": "Opaque verge only, excluding UI; not full-frame smooth-motion or perception acceptance"
+  },
+  "binary_sha256": "6f89ab79177dc619e974571a974401e24f9f2d8c6627dc2a143faac69b95d16c"
+}

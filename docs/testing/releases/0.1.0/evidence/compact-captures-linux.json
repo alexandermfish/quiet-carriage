@@ -1,0 +1,83 @@
+{
+  "binary_sha256": "89fe551960bccd4cefd7527edb96ce85e5466b516bbd6f15ad20cba30ea35a9a",
+  "captures": [
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--scene-time",
+        "0",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/compact-day-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--scene-time",
+        "0.2",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/compact-wheel-phase-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--day-hour",
+        "0",
+        "--board-controls",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/compact-night-controls-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--paused",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/development-day-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--view",
+        "window",
+        "--paused",
+        "--day-hour",
+        "18",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/development-window-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--paused",
+        "--day-hour",
+        "23",
+        "--day-rate",
+        "3600",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/development-fast-day-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ]
+}

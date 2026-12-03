@@ -1,0 +1,103 @@
+use super::*;
+pub fn run(options: RunOptions) -> iced::Result {
+    iced::application(
+        move || Carriage::new(options.clone()),
+        Carriage::update,
+        Carriage::view,
+    )
+    .title("A Quiet Carriage")
+    .theme(|_: &Carriage| ui::theme())
+    .default_font(Font::with_name("Noto Sans"))
+    .font(include_bytes!("../../assets/fonts/NotoSans-Regular.ttf").as_slice())
+    .font(include_bytes!("../../assets/fonts/NotoSerif-Regular.ttf").as_slice())
+    .window(window::Settings {
+        size: iced::Size::new(1120.0, 720.0),
+        min_size: Some(iced::Size::new(760.0, 600.0)),
+        position: window::Position::Centered,
+        ..window::Settings::default()
+    })
+    .subscription(|app: &Carriage| {
+        let keyboard = keyboard::listen().map(Message::Keyboard);
+        let mut subscriptions = vec![keyboard];
+        let animated = (app.moving && !app.journey.stopped())
+            || app.daylight.rate > 60.0
+            || !app.environment.settled();
+        if animated {
+            subscriptions.push(iced::time::every(Duration::from_millis(33)).map(Message::Tick));
+        }
+        if app.journey.running() || (!animated && app.daylight.rate > 0.0) {
+            subscriptions.push(iced::time::every(Duration::from_secs(1)).map(Message::ClockTick));
+        }
+        if app.environment.live {
+            subscriptions
+                .push(iced::time::every(Duration::from_secs(900)).map(|_| Message::WeatherPulse));
+        }
+        iced::Subscription::batch(subscriptions)
+    })
+    .run()
+}
+
+impl Carriage {
+    pub(super) fn new(options: RunOptions) -> (Self, Task<Message>) {
+        let capture = options.capture;
+        let initial = if capture.is_some() {
+            Task::perform(
+                async {
+                    tokio::time::sleep(Duration::from_millis(1800)).await;
+                },
+                |()| Message::Capture,
+            )
+        } else {
+            Task::none()
+        };
+        let mut journey = Journey::default();
+        if options.start_journey {
+            journey.depart(Instant::now());
+        }
+        let mut daylight = Daylight::new(options.day_hour, Instant::now());
+        if options.dev {
+            daylight.set_rate(options.day_rate, Instant::now());
+        }
+        let mut environment = crate::environment::Environment::new(options.anchor);
+        for _ in 0..options.weather_preset {
+            environment.cycle_preset();
+        }
+        environment.weather = environment.target;
+        let weather = if options.anchor != Anchor::Preview && options.weather_preset == 0 {
+            let (anchor, revision) = environment.begin_refresh().expect("capital refresh");
+            Task::perform(crate::environment::provider::fetch(anchor), move |result| {
+                Message::WeatherFetched(anchor, revision, result)
+            })
+        } else {
+            Task::none()
+        };
+        (
+            Self {
+                environment,
+                debug_tab: options.debug_tab,
+                last_environment_tick: Instant::now(),
+                sun_rays: true,
+                shading_mode: options.shading_mode,
+                dev: options.dev,
+                dev_panel: options.dev,
+                daylight,
+                station_hovered: false,
+                station_pinned: options.board_controls,
+                journey,
+                duration_draft: "25".into(),
+                tasks: Vec::new(),
+                draft: String::new(),
+                moving: options.moving,
+                view: options.view,
+                art: ui::Artwork::load(),
+                travel: options.scene_time,
+                pace: 1,
+                speed: crate::motion::target(options.motion_style, options.scene_time, 2.0),
+                motion_style: options.motion_style,
+                last_tick: None,
+                capture,
+            },
+            Task::batch([initial, weather]),
+        )
+    }
+}

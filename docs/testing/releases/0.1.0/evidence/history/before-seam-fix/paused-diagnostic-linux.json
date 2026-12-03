@@ -1,0 +1,96 @@
+{
+  "warmup_seconds": 5,
+  "elapsed_seconds": 30.006588997999643,
+  "threads": [
+    {
+      "tid": "66056",
+      "name": "quiet-carriage",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66057",
+      "name": "tokio-rt-worker",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66058",
+      "name": "tokio-rt-worker",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66059",
+      "name": "tokio-rt-worker",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66060",
+      "name": "tokio-rt-worker",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66061",
+      "name": "tokio-rt-worker",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66062",
+      "name": "tokio-rt-worker",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66063",
+      "name": "tokio-rt-worker",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66064",
+      "name": "tokio-rt-worker",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66069",
+      "name": "quiet-c:disk$0",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66070",
+      "name": "quiet-carr:sh0",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66071",
+      "name": "quiet-:traceq0",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66072",
+      "name": "quiet-ca:gdrv0",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66073",
+      "name": "quiet-c:disk$0",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66074",
+      "name": "quiet-:traceq0",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66075",
+      "name": "quiet-carriage",
+      "average_cpu_percent": 0.0
+    },
+    {
+      "tid": "66076",
+      "name": "smithay-clipboa",
+      "average_cpu_percent": 0.0
+    }
+  ],
+  "stdout": "",
+  "stderr": "",
+  "binary_sha256": "f6b182e4ce1c854ec69b8d878bed20691c7d6e1a50306c685bba51b11e27a36b",
+  "cpu_basis": "100% is one logical core; per-thread tick deltas",
+  "external_input_control": "Desktop input was not isolated or logged; no automation sent input."
+}

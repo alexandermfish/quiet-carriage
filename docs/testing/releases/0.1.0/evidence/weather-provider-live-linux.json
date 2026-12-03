@@ -1,0 +1,22 @@
+[
+  {
+    "command": [
+      "target/release/quiet-carriage",
+      "--weather-probe",
+      "--place",
+      "london"
+    ],
+    "exit": 0,
+    "output": "England \u2194 London | 2026-12-03T08:30 UTC | cloud 1 | rain 0.01 | wind 4.3m/s | WMO 51\n"
+  },
+  {
+    "command": [
+      "target/release/quiet-carriage",
+      "--weather-probe",
+      "--place",
+      "rome"
+    ],
+    "exit": 0,
+    "output": "Italy \u2194 Rome | 2026-12-03T08:30 UTC | cloud 0 | rain 0 | wind 0.92m/s | WMO 0\n"
+  }
+]

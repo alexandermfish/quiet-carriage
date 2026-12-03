@@ -1,0 +1,60 @@
+[
+  {
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "cargo",
+      "clippy",
+      "--offline",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "output": "    Checking quiet-carriage v0.1.0 (/home/al/code/quiet-carriage)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.58s\n"
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "output": "   Compiling quiet-carriage v0.1.0 (/home/al/code/quiet-carriage)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.97s\n     Running unittests src/lib.rs (target/debug/deps/quiet_carriage-9548eef5240c127b)\n\nrunning 27 tests\ntest app::tests::daylight_acceleration_ignores_scenery_pause_and_focus_time ... ok\ntest daylight::tests::acceleration_wraps_midnight_and_rate_changes_do_not_jump ... ok\ntest daylight::tests::scrubbing_keeps_selected_rate_without_accumulating_old_time ... ok\ntest environment::astronomy::tests::capitals_have_different_seasons_and_day_lengths ... ok\ntest environment::astronomy::tests::european_offsets_use_calendar_not_host_timezone ... ok\ntest environment::clouds::tests::field_is_deterministic_and_bounded ... ok\ntest environment::provider::tests::validates_snapshot_and_rejects_missing_conditions ... ok\ntest environment::tests::stale_city_responses_cannot_override_preview_or_another_country ... ok\ntest environment::tests::weather_blends_instead_of_snapping ... ok\ntest journey::tests::countdown_rounds_up_and_pause_at_deadline_does_not_resurrect_leg ... ok\ntest journey::tests::delayed_frames_arrive_once_without_forcing_a_break ... ok\ntest journey::tests::estimate_revisions_change_only_the_explicitly_selected_clock ... ok\ntest journey::tests::pause_and_configuration_preserve_the_committed_leg ... ok\ntest journey::tests::stopping_counts_a_break_then_waits_for_departure ... ok\ntest app::tests::pace_changes_travel_rate_without_changing_offset_or_timer ... ok\ntest app::tests::scenery_pause_and_task_completion_do_not_pause_the_journey ... ok\ntest ui::material::tests::reflected_sprite_coordinates_and_normal_direction_are_encoded_together ... ok\ntest ui::scenery::tests::fractional_viewport_scales_cannot_open_holes_between_tiles ... ok\ntest app::tests::platform_stop_freezes_distance_and_departure_has_no_motion_jump ... ok\ntest ui::scenery::tests::scrolling_keeps_the_next_tile_in_place_when_a_copy_leaves ... ok\ntest ui::material::tests::material_shader_parses_and_validates_without_a_gpu ... ok\ntest app::tests::disabled_debug_mode_rejects_debug_controls ... ok\ntest app::tests::scenery_controls_leave_the_task_list_alone ... ok\ntest app::tests::task_entry_rejects_blanks_and_keeps_literal_unicode ... ok\ntest app::tests::pause_and_resume_do_not_jump_forward_through_elapsed_time ... ok\ntest ui::scenery::tests::material_layout_keeps_track_outside_and_stays_bounded ... ok\ntest ui::art::tests::art_is_bounded_and_the_window_really_has_an_opening ... ok\n\ntest result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.36s\n\n     Running unittests src/main.rs (target/debug/deps/quiet_carriage-e8447560b14fc966)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n   Doc-tests quiet_carriage\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+  },
+  {
+    "command": [
+      "cargo",
+      "check",
+      "--offline",
+      "--locked",
+      "--target",
+      "x86_64-pc-windows-gnu"
+    ],
+    "exit_code": 101,
+    "output": "    Checking smallvec v1.16.6\n    Checking futures-core v0.3.34\n   Compiling syn v3.0.10\n    Checking windows-sys v0.61.2\n    Checking stable_deref_trait v1.2.1\n    Checking itoa v1.0.19\n   Compiling shlex v2.0.1\n   Compiling find-msvc-tools v0.1.16\n    Checking utf_types v1.0.0\n    Checking futures-channel v0.3.34\n   Compiling cc v1.12.0\n    Checking writeable v0.6.4\n    Checking parking_lot_core v0.9.12\n    Checking litemap v0.8.3\n    Checking utf8_iter v1.1.0\n   Compiling icu_properties_data v2.4.0\n   Compiling icu_normalizer_data v2.4.0\n    Checking parking_lot v0.12.5\n    Checking http v1.6.0\n    Checking percent-encoding v2.3.2\n    Checking zeroize v1.9.2\n    Checking getrandom v0.2.17\n   Compiling httparse v1.10.1\n    Checking rustls-pki-types v1.16.0\n    Checking untrusted v0.9.0\n   Compiling serde_core v1.0.229\n    Checking try-lock v0.2.5\n   Compiling rustls v0.23.47\n    Checking tower-service v0.3.3\n    Checking want v0.3.2\n    Checking form_urlencoded v1.2.3\n    Checking subtle v2.6.1\n   Compiling zmij v1.0.23\n    Checking atomic-waker v1.1.2\n   Compiling serde v1.0.229\n    Checking sync_wrapper v1.0.2\n   Compiling serde_json v1.0.154\n    Checking tower-layer v0.3.3\n    Checking http-body v1.1.0\n    Checking base64 v0.23.1\n    Checking ipnet v2.12.3\n    Checking webpki-roots v1.0.12\n    Checking ryu v1.0.23\n    Checking http-body-util v0.1.5\n    Checking base64 v0.22.1\n    Checking chrono v0.4.45\n   Compiling ring v0.17.14\n    Checking mio v1.2.5\n    Checking socket2 v0.6.5\nwarning: ring@0.17.14: Compiler family detection failed due to error: ToolNotFound: failed to find tool \"x86_64-w64-mingw32-gcc\": No such file or directory (os error 2)\nwarning: ring@0.17.14: Compiler family detection failed due to error: ToolNotFound: failed to find tool \"x86_64-w64-mingw32-gcc\": No such file or directory (os error 2)\nwarning: ring@0.17.14: Compiler family detection failed due to error: ToolNotFound: failed to find tool \"x86_64-w64-mingw32-gcc\": No such file or directory (os error 2)\nwarning: ring@0.17.14: Compiler family detection failed due to error: ToolNotFound: failed to find tool \"x86_64-w64-mingw32-gcc\": No such file or directory (os error 2)\nerror: failed to run custom build command for `ring v0.17.14`\n\nCaused by:\n  process didn't exit successfully: `/home/al/code/quiet-carriage/target/debug/build/ring-3b9b845980c9a930/build-script-build` (exit status: 1)\n  --- stdout\n  cargo:rerun-if-env-changed=CARGO_MANIFEST_DIR\n  cargo:rerun-if-env-changed=CARGO_PKG_NAME\n  cargo:rerun-if-env-changed=CARGO_PKG_VERSION_MAJOR\n  cargo:rerun-if-env-changed=CARGO_PKG_VERSION_MINOR\n  cargo:rerun-if-env-changed=CARGO_PKG_VERSION_PATCH\n  cargo:rerun-if-env-changed=CARGO_PKG_VERSION_PRE\n  cargo:rerun-if-env-changed=CARGO_MANIFEST_LINKS\n  cargo:rerun-if-env-changed=RING_PREGENERATE_ASM\n  cargo:rerun-if-env-changed=OUT_DIR\n  cargo:rerun-if-env-changed=CARGO_CFG_TARGET_ARCH\n  cargo:rerun-if-env-changed=CARGO_CFG_TARGET_OS\n  cargo:rerun-if-env-changed=CARGO_CFG_TARGET_ENV\n  cargo:rerun-if-env-changed=CARGO_CFG_TARGET_ENDIAN\n  cargo:rerun-if-env-changed=CC_x86_64-pc-windows-gnu\n  CC_x86_64-pc-windows-gnu = None\n  cargo:rerun-if-env-changed=CC_x86_64_pc_windows_gnu\n  CC_x86_64_pc_windows_gnu = None\n  cargo:rerun-if-env-changed=TARGET_CC\n  TARGET_CC = None\n  cargo:rerun-if-env-changed=CC\n  CC = None\n  cargo:rerun-if-env-changed=CROSS_COMPILE\n  CROSS_COMPILE = None\n  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT\n  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool \"x86_64-w64-mingw32-gcc\": No such file or directory (os error 2)\n  cargo:rerun-if-env-changed=CPATH\n  cargo:rerun-if-env-changed=C_INCLUDE_PATH\n  cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH\n  cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH\n  cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH\n  cargo:rerun-if-env-changed=COMPILER_PATH\n  cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH\n  cargo:rerun-if-env-changed=GCC_EXEC_PREFIX\n  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS\n  CRATE_CC_NO_DEFAULTS = None\n  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT\n  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool \"x86_64-w64-mingw32-gcc\": No such file or directory (os error 2)\n  CRATE_CC_NO_DEFAULTS = None\n  cargo:rerun-if-env-changed=CPPFLAGS\n  CPPFLAGS = None\n  cargo:rerun-if-env-changed=TARGET_CPPFLAGS\n  TARGET_CPPFLAGS = None\n  cargo:rerun-if-env-changed=CPPFLAGS_x86_64_pc_windows_gnu\n  CPPFLAGS_x86_64_pc_windows_gnu = None\n  cargo:rerun-if-env-changed=CPPFLAGS_x86_64-pc-windows-gnu\n  CPPFLAGS_x86_64-pc-windows-gnu = None\n  cargo:rerun-if-env-changed=CFLAGS\n  CFLAGS = None\n  cargo:rerun-if-env-changed=TARGET_CFLAGS\n  TARGET_CFLAGS = None\n  cargo:rerun-if-env-changed=CFLAGS_x86_64_pc_windows_gnu\n  CFLAGS_x86_64_pc_windows_gnu = None\n  cargo:rerun-if-env-changed=CFLAGS_x86_64-pc-windows-gnu\n  CFLAGS_x86_64-pc-windows-gnu = None\n  CPPFLAGS = None\n  TARGET_CPPFLAGS = None\n  CPPFLAGS_x86_64_pc_windows_gnu = None\n  CPPFLAGS_x86_64-pc-windows-gnu = None\n  CFLAGS = None\n  TARGET_CFLAGS = None\n  CFLAGS_x86_64_pc_windows_gnu = None\n  CFLAGS_x86_64-pc-windows-gnu = None\n  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool \"x86_64-w64-mingw32-gcc\": No such file or directory (os error 2)\n  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool \"x86_64-w64-mingw32-gcc\": No such file or directory (os error 2)\n\n  --- stderr\n\n\n  error occurred in cc-rs: failed to find tool \"x86_64-w64-mingw32-gcc\": No such file or directory (os error 2)\n\n\nwarning: build failed, waiting for other jobs to finish...\n"
+  },
+  {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "output": "    Finished `release` profile [optimized] target(s) in 0.26s\n"
+  }
+]

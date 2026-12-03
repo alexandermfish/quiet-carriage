@@ -1,0 +1,23 @@
+{
+  "method": "Single 10 second process CPU/RSS sample per case after 2 second warmup. Desktop input not controlled. Not latency, GPU, minimized or release acceptance evidence.",
+  "samples": [
+    {
+      "case": "scenery-paused",
+      "sample_seconds": 10.00068751100116,
+      "cpu_percent_one_core": 0.09999312536262728,
+      "rss_bytes": 139235328
+    },
+    {
+      "case": "clock-only",
+      "sample_seconds": 10.000557795001441,
+      "cpu_percent_one_core": 1.799899602499863,
+      "rss_bytes": 139554816
+    },
+    {
+      "case": "moving-clock",
+      "sample_seconds": 10.000559465999686,
+      "cpu_percent_one_core": 13.199261546194395,
+      "rss_bytes": 138772480
+    }
+  ]
+}

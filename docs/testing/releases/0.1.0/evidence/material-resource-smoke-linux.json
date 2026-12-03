@@ -1,0 +1,24 @@
+{
+  "binary_sha256": "0542a80c332b98bc8a8b71c047c02d18aa047a19d12b5022f0461284c5fac613",
+  "method": "One 10-second CPU/RSS sample per case after 2-second warmup. Desktop input uncontrolled. No GPU frame timing, GPU memory, minimized or release-budget acceptance.",
+  "samples": [
+    {
+      "case": "clock-only",
+      "sample_seconds": 10.000622541996563,
+      "cpu_percent_one_core": 0.5999626498054127,
+      "rss_bytes": 106680320
+    },
+    {
+      "case": "moving-debug",
+      "sample_seconds": 10.000385867999285,
+      "cpu_percent_one_core": 10.899579420109612,
+      "rss_bytes": 107401216
+    },
+    {
+      "case": "day-fast-scenery-paused",
+      "sample_seconds": 10.000663850998535,
+      "cpu_percent_one_core": 12.299183517474075,
+      "rss_bytes": 107278336
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "base_commit": "6aa8478760bf9b0024e71b3c7ad02f71fde8a609",
+  "worktree": "uncommitted",
+  "source_manifest_sha256": "5e1e3fe191f9b107790d948914d160a11e75be57959c34c8c45d097b86cf52a9",
+  "binary_sha256": "3cf1cbec82694cfb44d54d012f78a2613aac5c7d4c429617cd9b5780f5b16882",
+  "binary_size_bytes": 26071184,
+  "files": {
+    "AGENTS.md": "45348486dab1c83b61d608eadd205580d0f96407a4c72a0e32b24d36013e5250",
+    "Cargo.lock": "8fbb49616e3d2112ac5094544abdecbeb1df1f9d7e2faadc9b74095cf144d7cb",
+    "Cargo.toml": "a358191fca1b25c3502451e199467952fb3beb98ab16c091bf0c3d435eeaeb1c",
+    "assets/art/PROMPTS.md": "83b328486844d0aed12391cacf053b1a03acf9c585000e2978874ce983349d9f",
+    "assets/art/README.md": "31386d88882c83bb8c7895808bbae4b87a88aeed2a70e99e7931109ac894a9dd",
+    "assets/art/ground.png": "4128e823f40395ff403541f085bc33490cbc40fb1702cfbf9e48abbcf5ef4f90",
+    "assets/art/hills.png": "717738224f84a5cb34ef8a0334c30c12da3b99728ab4e7d49e3b71ea933b1e56",
+    "assets/art/sky.png": "45eeb0c1b0d5dbaafe0b4a7fd0051557c3d399e4b8b98b7e8a8cdc98f4c300d4",
+    "assets/art/train.png": "f47b725677fbf333eb26ee0508d17d67ad1fcecf6a85413ec1c023c7951ae361",
+    "assets/art/window.png": "a351e7c6bab6ff2be3f8ddc6fa4778f3fe9354b3c2ffc07e1628ab21a07a720d",
+    "assets/fonts/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "assets/fonts/NotoSans-Regular.ttf": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823",
+    "assets/fonts/README.md": "bd088689f24be7b26954b118bdb7ed9d7203d87b9616ffe93855182829512617",
+    "docs/ART_DIRECTION.md": "211cc30bce4c3b524064c3eca0507d730c0c77119a0575327038c02b85cef435",
+    "src/app.rs": "c33effafc147d697de6d326320f0f4ffc5db30b8012554f416e5a7fa2e686326",
+    "src/lib.rs": "216d62def4df80b3e892d03e77593ed16f7e90a171a1512d1baa09144a40d6b7",
+    "src/main.rs": "4611bb62243cde812cdb35ebea52a31d312b03d7ed532066774b3bb5787f535d",
+    "src/ui/art.rs": "9cd0f50ed4e1881a4ddcbb40baad8afb1f5f226cfa782ade33a6495f72327da4",
+    "src/ui/mod.rs": "99ab2286a4cba8cf0da934f3f32b6c79486a088ae65e5bb1b383e5d811527a03",
+    "src/ui/scenery.rs": "31cd49d7ded6ac8c347504144f68af9d29075afd799fb5782e20c41f5fa32bc4"
+  }
+}

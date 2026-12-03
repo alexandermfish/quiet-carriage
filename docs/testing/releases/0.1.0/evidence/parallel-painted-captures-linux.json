@@ -1,0 +1,102 @@
+{
+  "binary_sha256": "937fe9708738e3d375e3b09581e4a907cef8dcba5fb60debc28fe9690e79c00f",
+  "captures": [
+    {
+      "command": [
+        "timeout",
+        "30s",
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--day-hour",
+        "12",
+        "--capture",
+        "/home/al/code/quiet-carriage/docs/testing/releases/0.1.0/evidence/painted-noon-linux.png"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "30s",
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--day-hour",
+        "18.2",
+        "--board-controls",
+        "--capture",
+        "/home/al/code/quiet-carriage/docs/testing/releases/0.1.0/evidence/painted-twilight-linux.png"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "30s",
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--day-hour",
+        "0",
+        "--scene-time",
+        "1.0",
+        "--capture",
+        "/home/al/code/quiet-carriage/docs/testing/releases/0.1.0/evidence/painted-night-linux.png"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "30s",
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--view",
+        "window",
+        "--day-hour",
+        "15",
+        "--capture",
+        "/home/al/code/quiet-carriage/docs/testing/releases/0.1.0/evidence/painted-window-linux.png"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "30s",
+        "target/release/quiet-carriage",
+        "--paused",
+        "--weather-preview",
+        "rain",
+        "--debug-tab",
+        "weather",
+        "--capture",
+        "/home/al/code/quiet-carriage/docs/testing/releases/0.1.0/evidence/painted-weather-linux.png"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "30s",
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--motion",
+        "express",
+        "--scene-time",
+        "240",
+        "--capture",
+        "/home/al/code/quiet-carriage/docs/testing/releases/0.1.0/evidence/painted-express-linux.png"
+      ],
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

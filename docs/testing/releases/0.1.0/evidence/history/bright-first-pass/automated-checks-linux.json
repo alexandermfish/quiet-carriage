@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-03T05:42:20.757199+00:00",
+  "checks": [
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "cargo clippy --offline --locked --all-targets -- -D warnings",
+      "exit_code": 0,
+      "output": "    Checking quiet-carriage v0.1.0 (/home/al/code/quiet-carriage)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.87s\n"
+    },
+    {
+      "command": "cargo test --offline --locked --all-targets",
+      "exit_code": 0,
+      "output": "\nrunning 6 tests\ntest ui::art::tests::sprite_mirroring_changes_columns_but_never_turns_rows_upside_down ... ok\ntest ui::scenery::tests::scrolling_keeps_the_next_tile_in_place_when_a_copy_leaves ... ok\ntest ui::art::tests::art_is_bounded_and_the_window_really_has_an_opening ... ok\ntest app::tests::scenery_controls_leave_the_task_list_alone ... ok\ntest app::tests::task_entry_rejects_blanks_and_keeps_literal_unicode ... ok\ntest app::tests::pause_and_resume_do_not_jump_forward_through_elapsed_time ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.55s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n   Compiling quiet-carriage v0.1.0 (/home/al/code/quiet-carriage)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.71s\n     Running unittests src/lib.rs (target/debug/deps/quiet_carriage-ec18d5587483abf7)\n     Running unittests src/main.rs (target/debug/deps/quiet_carriage-4107d00f4339662b)\n"
+    },
+    {
+      "command": "cargo check --offline --locked --target x86_64-pc-windows-gnu",
+      "exit_code": 0,
+      "output": "    Checking quiet-carriage v0.1.0 (/home/al/code/quiet-carriage)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s\n"
+    },
+    {
+      "command": "cargo build --release --offline --locked",
+      "exit_code": 0,
+      "output": "    Finished `release` profile [optimized] target(s) in 0.13s\n"
+    }
+  ]
+}

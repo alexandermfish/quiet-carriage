@@ -1,0 +1,24 @@
+{
+  "binary_sha256": "89fe551960bccd4cefd7527edb96ce85e5466b516bbd6f15ad20cba30ea35a9a",
+  "method": "One 10-second sample per case after 2-second warmup; desktop input uncontrolled. Not release-budget, latency, GPU or minimized evidence.",
+  "samples": [
+    {
+      "case": "clock-only",
+      "sample_seconds": 10.000766470000599,
+      "cpu_percent_one_core": 0.4999616794371262,
+      "rss_bytes": 140333056
+    },
+    {
+      "case": "moving-debug",
+      "sample_seconds": 10.000723103001292,
+      "cpu_percent_one_core": 15.798857579866702,
+      "rss_bytes": 141148160
+    },
+    {
+      "case": "day-fast-scenery-paused",
+      "sample_seconds": 10.000711493999916,
+      "cpu_percent_one_core": 15.498897262759224,
+      "rss_bytes": 141766656
+    }
+  ]
+}

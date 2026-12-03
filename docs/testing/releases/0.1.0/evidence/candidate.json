@@ -1,0 +1,31 @@
+{
+  "base_commit": "6aa8478760bf9b0024e71b3c7ad02f71fde8a609",
+  "worktree": "uncommitted",
+  "source_manifest_sha256": "64feb82b25b42ca4f0cd190065c7ff815f3ffd6ca080026e3bf61b781ad9ab51",
+  "binary_sha256": "6f89ab79177dc619e974571a974401e24f9f2d8c6627dc2a143faac69b95d16c",
+  "binary_size_bytes": 25404032,
+  "files": {
+    "AGENTS.md": "8426d7cefbf1f2ab3c4b0754675a64f5ffb7d15dbe44fb407e530ee161afb6e0",
+    "Cargo.lock": "8fbb49616e3d2112ac5094544abdecbeb1df1f9d7e2faadc9b74095cf144d7cb",
+    "Cargo.toml": "a358191fca1b25c3502451e199467952fb3beb98ab16c091bf0c3d435eeaeb1c",
+    "assets/art/PROMPTS.md": "4818da115ed7e2582dfe405d3ac47bfac7b6a190decf567ccf6219dd5b0038bb",
+    "assets/art/README.md": "987158b0630bb345bad116cebb7904d2c58de39ba5483e053cb45818ec6788eb",
+    "assets/art/ground.png": "ed8cf5fe7f761537bf46756cf059528bb1be0ab3398ec04a52ee3a415d7c1cb9",
+    "assets/art/hills.png": "5d699cae75e497d50291be0754f33a2a8ba251a8dd468b0ae2662e8dc01f811a",
+    "assets/art/sky.png": "c5647d879e3d9f51ed04ff65f508c6ccccb810f98e8333c6baf419a47a2f4eae",
+    "assets/art/train.png": "65cb4782ba1f5b545b0a7ff1de7057fc321fc509b8c6c305d5ae0e4d6911f99c",
+    "assets/art/window.png": "a351e7c6bab6ff2be3f8ddc6fa4778f3fe9354b3c2ffc07e1628ab21a07a720d",
+    "assets/fonts/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "assets/fonts/NotoSans-Regular.ttf": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823",
+    "assets/fonts/README.md": "bd088689f24be7b26954b118bdb7ed9d7203d87b9616ffe93855182829512617",
+    "docs/ART_DIRECTION.md": "78029a69e65eec4a476975455a974b8e0327aca6cd436de48a438cf15125938f",
+    "docs/reviews/2026-12-03-modern-steam-reference.md": "c9182c75c62a1154e1c095bf309343690e0bacc176e3dad0eb094c26829c2d63",
+    "docs/reviews/2026-12-03-seams-and-art-pass.md": "fb25f81804787a1735d29bc26966ae2935b7681cd492a80e329de01b492ae597",
+    "src/app.rs": "d25c0b94c8bb1ad0f1aef9949b5720f81bcc97ff1dbea905be79f5b6c6c06ef3",
+    "src/lib.rs": "216d62def4df80b3e892d03e77593ed16f7e90a171a1512d1baa09144a40d6b7",
+    "src/main.rs": "6f20ef3a8ddd3cb28be1ee4d5b31d6acfd1daa5b4bec699a7b09f9f492536aae",
+    "src/ui/art.rs": "180831342525f5f38c0c811fefa63c505ce6b60ec04b634ae52fdf9c8c0647ff",
+    "src/ui/mod.rs": "99ab2286a4cba8cf0da934f3f32b6c79486a088ae65e5bb1b383e5d811527a03",
+    "src/ui/scenery.rs": "12b089d74fceb2ae9d1eadb3c3104b2addedbc51fbeb0ad057527e6b36f835be"
+  }
+}

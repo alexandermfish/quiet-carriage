@@ -1,0 +1,42 @@
+{
+  "binary_sha256": "937fe9708738e3d375e3b09581e4a907cef8dcba5fb60debc28fe9690e79c00f",
+  "conditions": "Linux Wayland, own app; 2s warmup/10s sample; no GPU/frame-time measurement; desktop input uncontrolled. Sequential modes, no compile/capture concurrently.",
+  "samples": [
+    {
+      "mode": "clock-only",
+      "args": [
+        "--paused",
+        "--start-journey",
+        "--no-dev"
+      ],
+      "seconds": 10.000588314997003,
+      "cpu_one_core_percent": 0.5,
+      "rss_bytes": 102023168,
+      "stderr": ""
+    },
+    {
+      "mode": "rolling",
+      "args": [
+        "--no-dev"
+      ],
+      "seconds": 10.000494380001328,
+      "cpu_one_core_percent": 10.0,
+      "rss_bytes": 101793792,
+      "stderr": ""
+    },
+    {
+      "mode": "express",
+      "args": [
+        "--no-dev",
+        "--motion",
+        "express",
+        "--scene-time",
+        "240"
+      ],
+      "seconds": 10.00043531400297,
+      "cpu_one_core_percent": 10.2,
+      "rss_bytes": 101814272,
+      "stderr": ""
+    }
+  ]
+}

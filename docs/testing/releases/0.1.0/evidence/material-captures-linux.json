@@ -1,0 +1,111 @@
+{
+  "binary_sha256": "0542a80c332b98bc8a8b71c047c02d18aa047a19d12b5022f0461284c5fac613",
+  "captures": [
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--day-hour",
+        "12",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/material-noon-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--day-hour",
+        "6.6",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/material-morning-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--day-hour",
+        "18",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/material-sunset-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--day-hour",
+        "0",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/material-night-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--view",
+        "window",
+        "--day-hour",
+        "0",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/material-window-night-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--lighting",
+        "normals",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/material-normals-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--lighting",
+        "albedo",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/material-albedo-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "target/release/quiet-carriage",
+        "--no-dev",
+        "--paused",
+        "--lighting",
+        "emission",
+        "--capture",
+        "docs/testing/releases/0.1.0/evidence/material-emission-linux.png"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ]
+}

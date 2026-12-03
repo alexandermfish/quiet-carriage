@@ -1,0 +1,43 @@
+# Parallel development contracts
+
+This is one Rust package with independently testable modules, not a premature collection of services or crates. App startup/options/update/world/debug/capture are separated under `src/app/`. The coordinator owns state and integration; feature work should stay in its owner area. No worker needs to introduce a web layer.
+
+## Work areas
+
+| Work package | Own these files | Consume / deliver | Independent verification |
+| --- | --- | --- | --- |
+| World and weather | `src/environment/`, `src/daylight.rs` | `Weather`, `Sky`, sampled date/hour; async provider snapshots | `cargo test environment`; `cargo test daylight`; offline fixtures, optional live probe |
+| Journey rules | `src/journey.rs` | monotonic deadline / phase transitions | `cargo test journey`; no renderer/network needed |
+| Journey sensation | `src/motion.rs` | pure style + distance + base pace → target speed | `cargo test motion`; inspect slow/express captures separately |
+| Landscape and cloud art | `assets/art/hills-painted.png`, `ground-painted.png`, `src/environment/clouds.rs`, `src/ui/material/shaders/clouds.wgsl` | transparent layers / bounded cloud quads | asset checks, seam checks, day/night captures |
+| Train art and mechanisms | `assets/art/train-painted.png`, `src/ui/material/shaders/train.wgsl` | sprite plus matching axle/window/lamp anchors | albedo/emission captures, two wheel phases, alpha/contact review |
+| Notes | `src/notes.rs`, `src/ui/notes.rs`, `src/ui/notebook.rs` | temporary `Todo` slice + draft; local `notes::Event` | Unicode/blank task integration tests; native text/keyboard review |
+| UI and arrivals | `src/ui/station.rs`, shared UI tokens | journey presentation + existing actions | compact/expanded, keyboard, contrast and resize review |
+| Renderer infrastructure | `src/ui/material/{mod,gpu}.rs`, world/material shaders, `src/ui/scenery.rs` | immutable `SceneFrame` + `Artwork` → frame | Naga validation, quad bounds, mirror-normal and seam tests |
+| Research / evaluation | `docs/research/`, `docs/testing/` | evidence, hypotheses, reproducible cases | source review and release matrix |
+
+## Shared boundaries
+
+`src/scene.rs` is the integration contract. `SceneFrame` is a copied read-only value: camera, accumulated decorative distance, hour, solar/lunar sample, weather, integrated cloud distance, current speed and diagnostic switches. The renderer receives no `Carriage`, `Environment`, provider client or task list. It cannot mutate the world, change timers or fetch weather. The app samples the frame in one adapter. `ViewMode` belongs here, not to application startup.
+
+`src/motion.rs` does not read wall time, journey deadlines or widgets. A stop suppresses distance integration in the app; its pure speed curve never changes focus duration. Distance is accumulated, not recalculated from the latest pace, so pace changes cannot teleport scenery. A future route director can replace the curve behind the same contract.
+
+Notes UI takes `&[Todo]` and `&str`, returning local events. The composition root maps those events to application actions. Other legacy UI panels still use `&Carriage`; arrivals/debug props are the next contained extraction, not a claim that all UI is already decoupled. `src/ui/mod.rs`, `src/app/mod.rs`, `src/app/update.rs`, `src/scene.rs`, Cargo files and shared UI tokens are integration-owned files: agree interface changes first, then make one small adapter change.
+
+The weather provider returns a validated `Snapshot`; it does not mutate rendering state. Anchor + revision reject stale replies. Requests have bounded size/time and preserve offline/stale status. Simulated time acceleration does not pretend current weather is a future forecast.
+
+## Asset contract v1
+
+Four active RGBA layers: hills, ground, train, interior. Painted replacements use sibling filenames, retaining original provenance. Keep each layer within 2304×1536; preserve original aspect, alpha and contact line. Ground bottom must be opaque; interior centre must be transparent. Hills/ground boundary heights must match when mirrored. Tile parity and shared rounded boundaries are renderer responsibilities. Mirroring flips normal X. Material indices are currently fixed: sky0, cloud1, hills2, ground3, train4, interior5. Instance48 bytes, world uniform96 bytes, maximum128 quads. Uniform `debug.y` carries current speed; rename/repack only with Rust + WGSL changed together.
+
+Train v1 uses normalized anchors in `train.wgsl`: driving axles .7860/.8300/.8740, y .784, coach glazing y .580–.652. These coordinates describe the current canvas including transparent margins. Artist and mechanism changes therefore form one work package. Replacing train geometry while another contributor tweaks masks is not independent work.
+
+## Integration procedure
+
+1. Select disjoint owner areas and name any shared contract change before coding. Use separate branches/worktrees when multiple developers actually work concurrently.
+2. Land contract additions first, preserving existing behaviour with defaults. Consumers then work against the same fields and fixtures. Do not rename a shared enum opportunistically.
+3. Run the work area's checks, then `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, and a release build at integration. Use `--offline --locked` with the cached Cargo home in this environment.
+4. Capture Outside/Window, noon/twilight/night, two travel phases and a visible wrap boundary for art/render changes. Record binary/source hashes. Inspect actual output; passing shader validation cannot approve art.
+5. Reconcile docs and test status after merge. Native Windows/macOS runtime, human input/accessibility and sustained resource budgets remain separate gates.
+
+This makes parallel work practical within the prototype. It does not eliminate every shared file or require microservices, ECS, plugin systems, task persistence or a full game-engine migration.

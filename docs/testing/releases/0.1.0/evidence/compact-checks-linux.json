@@ -1,0 +1,60 @@
+[
+  {
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "cargo",
+      "clippy",
+      "--offline",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "output": "    Checking quiet-carriage v0.1.0 (/home/al/code/quiet-carriage)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s\n"
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "output": "   Compiling quiet-carriage v0.1.0 (/home/al/code/quiet-carriage)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.88s\n     Running unittests src/lib.rs (target/debug/deps/quiet_carriage-ec18d5587483abf7)\n\nrunning 21 tests\ntest app::tests::daylight_acceleration_ignores_scenery_pause_and_focus_time ... ok\ntest daylight::tests::acceleration_wraps_midnight_and_rate_changes_do_not_jump ... ok\ntest daylight::tests::scrubbing_keeps_selected_rate_without_accumulating_old_time ... ok\ntest journey::tests::countdown_rounds_up_and_pause_at_deadline_does_not_resurrect_leg ... ok\ntest journey::tests::delayed_frames_arrive_once_without_forcing_a_break ... ok\ntest journey::tests::estimate_revisions_change_only_the_explicitly_selected_clock ... ok\ntest journey::tests::pause_and_configuration_preserve_the_committed_leg ... ok\ntest journey::tests::stopping_counts_a_break_then_waits_for_departure ... ok\ntest app::tests::task_entry_rejects_blanks_and_keeps_literal_unicode ... ok\ntest app::tests::pause_and_resume_do_not_jump_forward_through_elapsed_time ... ok\ntest ui::art::tests::sprite_mirroring_changes_columns_but_never_turns_rows_upside_down ... ok\ntest ui::scenery::tests::fractional_viewport_scales_cannot_open_holes_between_tiles ... ok\ntest ui::daylight::tests::bright_day_is_unmodified_and_midnight_is_continuous ... ok\ntest ui::scenery::tests::scrolling_keeps_the_next_tile_in_place_when_a_copy_leaves ... ok\ntest ui::train::tests::wheel_phase_is_periodic_and_coupling_pins_stay_aligned ... ok\ntest app::tests::scenery_controls_leave_the_task_list_alone ... ok\ntest app::tests::platform_stop_freezes_distance_and_departure_has_no_motion_jump ... ok\ntest app::tests::scenery_pause_and_task_completion_do_not_pause_the_journey ... ok\ntest app::tests::pace_changes_travel_rate_without_changing_offset_or_timer ... ok\ntest app::tests::disabled_debug_mode_rejects_debug_controls ... ok\ntest ui::art::tests::art_is_bounded_and_the_window_really_has_an_opening ... ok\n\ntest result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.01s\n\n     Running unittests src/main.rs (target/debug/deps/quiet_carriage-4107d00f4339662b)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n   Doc-tests quiet_carriage\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+  },
+  {
+    "command": [
+      "cargo",
+      "check",
+      "--offline",
+      "--locked",
+      "--target",
+      "x86_64-pc-windows-gnu"
+    ],
+    "exit_code": 0,
+    "output": "    Checking quiet-carriage v0.1.0 (/home/al/code/quiet-carriage)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.44s\n"
+  },
+  {
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "output": "   Compiling quiet-carriage v0.1.0 (/home/al/code/quiet-carriage)\n    Finished `release` profile [optimized] target(s) in 7.99s\n"
+  }
+]

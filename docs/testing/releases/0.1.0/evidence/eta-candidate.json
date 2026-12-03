@@ -1,0 +1,30 @@
+{
+  "base_commit": "6aa8478760bf9b0024e71b3c7ad02f71fde8a609",
+  "worktree": "uncommitted",
+  "binary_sha256": "337211f5e5f39346a965c1d937deb04b9ae8c7948f5bfc1fd2369664f0ede936",
+  "binary_size_bytes": 25431248,
+  "files": {
+    "AGENTS.md": "8426d7cefbf1f2ab3c4b0754675a64f5ffb7d15dbe44fb407e530ee161afb6e0",
+    "Cargo.lock": "8fbb49616e3d2112ac5094544abdecbeb1df1f9d7e2faadc9b74095cf144d7cb",
+    "Cargo.toml": "a358191fca1b25c3502451e199467952fb3beb98ab16c091bf0c3d435eeaeb1c",
+    "assets/art/PROMPTS.md": "4818da115ed7e2582dfe405d3ac47bfac7b6a190decf567ccf6219dd5b0038bb",
+    "assets/art/README.md": "987158b0630bb345bad116cebb7904d2c58de39ba5483e053cb45818ec6788eb",
+    "assets/art/ground.png": "ed8cf5fe7f761537bf46756cf059528bb1be0ab3398ec04a52ee3a415d7c1cb9",
+    "assets/art/hills.png": "5d699cae75e497d50291be0754f33a2a8ba251a8dd468b0ae2662e8dc01f811a",
+    "assets/art/sky.png": "c5647d879e3d9f51ed04ff65f508c6ccccb810f98e8333c6baf419a47a2f4eae",
+    "assets/art/train.png": "65cb4782ba1f5b545b0a7ff1de7057fc321fc509b8c6c305d5ae0e4d6911f99c",
+    "assets/art/window.png": "a351e7c6bab6ff2be3f8ddc6fa4778f3fe9354b3c2ffc07e1628ab21a07a720d",
+    "assets/fonts/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "assets/fonts/NotoSans-Regular.ttf": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823",
+    "assets/fonts/README.md": "bd088689f24be7b26954b118bdb7ed9d7203d87b9616ffe93855182829512617",
+    "src/app.rs": "dbec07e2c293f82fefef395d4f0cbbc5f0739b3a5ab9540fb3c2d979b41b431f",
+    "src/journey.rs": "ed7aa915ddb321ea5b4c3ebf44dcf771c7a8ec9a3c4f8ecb84e4c86db25f3788",
+    "src/lib.rs": "a40a6b01244c0809329346b2f0240cb6b34be06071bae406391491ff4749aa95",
+    "src/main.rs": "a4416ded1eee1509c36f3498e216c651530f5acc9d754551d16023d709314474",
+    "src/ui/art.rs": "180831342525f5f38c0c811fefa63c505ce6b60ec04b634ae52fdf9c8c0647ff",
+    "src/ui/mod.rs": "43e51f7f275e3eae4ee6392bd71866b43fa3e3cd09506465efcac3b01b8f8dfe",
+    "src/ui/notebook.rs": "5212a64397d8e0aa2dddde970558688a3ba41ae4382b0154144804c4d502ce00",
+    "src/ui/scenery.rs": "12b089d74fceb2ae9d1eadb3c3104b2addedbc51fbeb0ad057527e6b36f835be",
+    "src/ui/station.rs": "4f6005a67ab2083f287b8bd998c31fe3c6445dc470a95293553fefe9bb1c443f"
+  }
+}

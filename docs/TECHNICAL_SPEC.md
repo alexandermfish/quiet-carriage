@@ -33,8 +33,25 @@ The [narrative roadmap](NARRATIVE_ROADMAP.md) describes future focus legs. Start
 
 Any future browser integration needs an explicit design decision. Session expiry must prevent a lost connection leaving sites blocked indefinitely. There is no browser integration or blocking in this checkpoint.
 
+### Viceroy deposits
+
+In a later release, let players opt in to reporting completed focus legs and qualifying task completions through the shared [Viceroy](https://github.com/alexandermfish/viceroy) activity interface. Use OAuth 2.0 Authorization Code with PKCE and a browser-based consent flow. Request activity-submission permission, store tokens in the OS credential store, and support disconnecting the account. Submit the activity type, completion time, applicable duration, and stable event ID. Keep task text local. Retry failed submissions with the same ID so Viceroy can prevent duplicate credits. Keep the focus session usable while Viceroy is unavailable.
+
+Town spending requires its own authorization. Viceroy owns the balance, earning rules, and timed spending grants. Apply those grants only to sites the player has chosen to gate through Viceroy. Focus-leg blocking still ends on arrival, and the break starts even if Viceroy is offline.
+
+### Persistence across trains
+
+Persist each train's installed upgrades and equipment by stable train ID. Store discovered stops, route changes, and persistent anomalies as shared railway state. Store the checklist and journey log with the player. Save the current stop and active train so resuming at a town allows boarding another available service without losing upgrades or discoveries.
+
 ### Window-only mode
 
 A later fullscreen ride may suppress ordinary input within its own experience. Show **Hold Esc to leave the window** before departure and on incidental input. Leaving restores the desktop immediately and lets the player continue or end the focus leg. Preserve system and accessibility shortcuts. Arrival restores interaction and releases blocking. Do not reinstate suppression automatically after a crash. Stronger desktop-wide restriction needs a separate experiment.
 
-The material renderer uses authored analytic normal fields for train surfaces and broad landscape planes, plus ambient/directional sun/moon light and separate emission masks. Sky colours and sun/moon are procedural; clouds are chroma-separated from the existing sky PNG. No final per-pixel normal-map assets or recovered scene geometry is implied. See [architecture](ARCHITECTURE.md).
+The material renderer uses authored analytic normal fields for train surfaces and broad landscape planes, plus ambient/directional sun/moon light and separate emission masks. Sky colours and sun/moon are procedural; clouds are generated analytically at runtime, with the earlier sky PNG archived. No final per-pixel normal-map assets or recovered scene geometry is implied. See [architecture](ARCHITECTURE.md).
+
+
+## Platform testing carried forward from the remote design update
+
+Keep the core Rust-native, with desktop hosting behind platform interfaces. Test the ordinary app and eventual host separately on Windows, macOS, Hyprland/Wayland and KDE Plasma 6/Wayland; expand coverage to GNOME/Wayland and an X11 session. Record compositor/desktop versions, session type and setup. Do not claim desktop-host support from an ordinary-window run.
+
+Run Rust tests/build checks from the first implementation change. Future host adapters need normal lifecycle tests for failed startup, fallback windows, partial-startup cleanup and quit. Verify stacking, focus, desktop interaction and cleanup on real sessions. Retain the usable ordinary-window experience where host integration is unavailable; report always-on-top and wallpaper placement separately if implemented. Add restart/recovery tests when persistence is actually introduced. The remote document's earlier TypeScript/Tauri implementation direction is superseded by the owner's Rust-only decision.

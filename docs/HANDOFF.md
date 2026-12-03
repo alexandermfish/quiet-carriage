@@ -37,3 +37,5 @@ Linux release build, formatting, warning-free Clippy and **30 tests pass**; six 
 Native Windows/macOS and participant testing have not run. Windows GNU cross-check is blocked locally by missing MinGW C compiler for `ring`; native CI matrix is configured. Clouds remain rejected; train needs refinement. No persistence, desktop wallpaper host, audio, progression/upgrades, route map or space travel is delivered; lore/brainstorm entries are not shipped features.
 
 Run `cargo run --release --locked`; F3 toggles debug, F2 pins arrivals controls. Cached local checks use `CARGO_HOME=/tmp/quiet-carriage-cargo` with `--offline --locked`. Art prompts/provenance remain in `assets/art/`.
+
+Remote design additions for optional Viceroy integration, towns and multiple recurring trains were preserved during integration. They remain later design scope, not authorization to add persistence or replace the current Rust-only/single-surface milestone. Platform test coverage retains Hyprland/KDE and later GNOME/X11.

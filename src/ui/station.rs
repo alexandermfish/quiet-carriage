@@ -128,7 +128,6 @@ pub fn view(app: &Carriage) -> Element<'_, Message> {
                 column![
                     text(status).size(10).color(MUTED),
                     revisions,
-                    action(app.motion_style.label(), Message::CycleMotionStyle),
                     controls,
                     row![
                         action(

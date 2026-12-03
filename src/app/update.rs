@@ -23,6 +23,10 @@ impl Carriage {
             }
             Message::ClockTick(now) => {
                 self.journey.tick(now);
+                if self.journey.stopped() {
+                    self.speed = 0.0;
+                    self.last_tick = None;
+                }
                 if !(self.moving && !self.journey.stopped())
                     && self.daylight.rate > 0.0
                     && self.daylight.rate <= 60.0
@@ -88,7 +92,9 @@ impl Carriage {
                 Task::none()
             }
             Message::CycleMotionStyle => {
-                self.motion_style = self.motion_style.next();
+                if self.dev {
+                    self.motion_style = self.motion_style.next();
+                }
                 Task::none()
             }
             Message::CyclePace => {
@@ -123,7 +129,7 @@ impl Carriage {
                         let target = crate::motion::target(
                             self.motion_style,
                             self.travel,
-                            [1.2, 2.0, 3.2][self.pace],
+                            [1.2, 2.0, 3.2][self.pace] * self.journey.scenery_pace(now),
                         );
                         self.speed += (target - self.speed) * (delta * 0.8);
                         self.travel += delta * self.speed;

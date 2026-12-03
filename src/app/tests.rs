@@ -38,6 +38,39 @@ fn pace_changes_travel_rate_without_changing_offset_or_timer() {
 }
 
 #[test]
+fn long_leg_slows_scenery_without_changing_the_clock_rate() {
+    let (mut standard, _) = Carriage::new(RunOptions::default());
+    let (mut long, _) = Carriage::new(RunOptions::default());
+    let now = Instant::now();
+    long.journey.configure(50);
+    standard.journey.depart(now);
+    long.journey.depart(now);
+    long.journey.configure(25);
+    for step in 0..=100 {
+        let tick = now + Duration::from_millis(step * 100);
+        send(&mut standard, Message::Tick(tick));
+        send(&mut long, Message::Tick(tick));
+    }
+    assert!(long.travel < standard.travel * 0.75);
+    send(&mut long, Message::ClockTick(now + Duration::from_secs(10)));
+    assert_eq!(long.journey.remaining, Duration::from_secs(2990));
+
+    let arrival = now + Duration::from_secs(3000);
+    send(&mut long, Message::ClockTick(arrival));
+    let parked = long.travel;
+    send(&mut long, Message::Tick(arrival + Duration::from_millis(100)));
+    assert_eq!(long.scene_frame().distance, parked);
+    assert_eq!(long.scene_frame().speed, 0.0);
+    send(&mut long, Message::Depart);
+    let departure = Instant::now();
+    send(&mut long, Message::Tick(departure));
+    assert_eq!(long.scene_frame().distance, parked);
+    send(&mut long, Message::Tick(departure + Duration::from_millis(100)));
+    assert!(long.scene_frame().distance > parked);
+    assert!(long.scene_frame().speed < 0.2);
+}
+
+#[test]
 fn daylight_acceleration_ignores_scenery_pause_and_focus_time() {
     let (mut app, _) = Carriage::new(RunOptions::default());
     let now = Instant::now();
@@ -95,9 +128,10 @@ fn platform_stop_freezes_distance_and_departure_has_no_motion_jump() {
     send(&mut app, Message::ClockTick(now + Duration::from_secs(400)));
     assert!(app.journey.stopped());
     send(&mut app, Message::Depart);
-    send(&mut app, Message::Tick(now + Duration::from_secs(500)));
+    let departure = Instant::now();
+    send(&mut app, Message::Tick(departure));
     assert_eq!(app.travel, parked);
-    send(&mut app, Message::Tick(now + Duration::from_millis(500050)));
+    send(&mut app, Message::Tick(departure + Duration::from_millis(50)));
     assert!(app.travel > parked);
 }
 

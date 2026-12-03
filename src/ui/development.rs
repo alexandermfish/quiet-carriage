@@ -97,6 +97,7 @@ pub fn view(app: &Carriage) -> Element<'_, Message> {
         }
         _ => {
             body = body
+                .push(action(app.motion_style.label(), Message::CycleMotionStyle))
                 .push(action(
                     [
                         "Pace: gentle · 1.2×",

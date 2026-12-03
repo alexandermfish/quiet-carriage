@@ -16,6 +16,7 @@ pub struct Journey {
     pub remaining: Duration,
     pub total: Duration,
     deadline: Option<Instant>,
+    committed_minutes: u32,
 }
 impl Default for Journey {
     fn default() -> Self {
@@ -25,6 +26,7 @@ impl Default for Journey {
             remaining: Duration::from_secs(1500),
             total: Duration::from_secs(1500),
             deadline: None,
+            committed_minutes: 25,
         }
     }
 }
@@ -33,7 +35,21 @@ impl Journey {
         self.deadline.is_some()
     }
     pub fn stopped(&self) -> bool {
-        matches!(self.phase, Phase::Break | Phase::AtStation)
+        matches!(self.phase, Phase::Decision | Phase::Break | Phase::AtStation)
+    }
+    pub fn scenery_pace(&self, now: Instant) -> f64 {
+        if self.phase != Phase::Travelling {
+            return 1.0;
+        }
+        let cruise = if self.committed_minutes >= 50 {
+            0.65
+        } else {
+            1.0
+        };
+        let braking = self.deadline.map_or(1.0, |deadline| {
+            (deadline.saturating_duration_since(now).as_secs_f64() / 5.0).min(1.0)
+        });
+        cruise * braking
     }
     pub fn configure(&mut self, minutes: u32) {
         self.minutes = minutes.clamp(1, 240);
@@ -63,6 +79,7 @@ impl Journey {
             Phase::Ready | Phase::Decision | Phase::AtStation
         ) {
             self.phase = Phase::Travelling;
+            self.committed_minutes = self.minutes;
             self.remaining = Duration::from_secs(self.minutes as u64 * 60);
             self.total = self.remaining;
             self.deadline = Some(now + self.remaining);
@@ -137,7 +154,7 @@ mod tests {
         j.depart(now);
         j.tick(now + Duration::from_secs(80));
         assert_eq!(j.phase, Phase::Decision);
-        assert!(!j.stopped());
+        assert!(j.stopped());
         j.depart(now + Duration::from_secs(80));
         assert_eq!(j.phase, Phase::Travelling);
         assert_eq!(j.remaining.as_secs(), 60);

@@ -4,7 +4,7 @@ Night Train is a desktop focus timer with a world unfolding behind your work. A 
 
 ## Version 0.1 desktop foundation
 
-The first milestone is the launch experience. A floating notepad opens automatically above ordinary apps while a placeholder scene sits behind them. The [technical spec](TECHNICAL_SPEC.md) defines the desktop behavior and platform checks.
+The first milestone is the launch experience. A floating notepad opens automatically above ordinary apps while a placeholder scene sits behind them. The initial targets are Windows, Hyprland on Wayland, and KDE Plasma 6 on Wayland, with broader Linux compatibility planned in the [technical spec](TECHNICAL_SPEC.md).
 
 The visual direction is open. Pixel art and the illustrated warmth of Spiritfarer are references for later exploration.
 
@@ -17,7 +17,13 @@ The visual direction is open. Pixel art and the illustrated warmth of Spiritfare
 3. **Arrive.** The scenery comes to a stop and blocking lifts immediately for a five-minute break. The list shows what remains. A short note, a visual oddity, or an upgrade offer may be waiting when you open it.
 4. **Choose the next leg.** Depart when ready. If the break runs out first, the train waits with blocking off. Unfinished work and discoveries persist when you leave and come back.
 
-Focus time advances the world. The checklist helps you decide where to go next. Checking items off earns no extra progress, and leaving work open costs none.
+Focus time advances the railway story. The checklist helps you decide where to go next. Leaving work open costs no story progress. In the later Viceroy mode, completed tasks can earn time credits alongside completed focus legs.
+
+### Get off and spend time in town
+
+An optional Viceroy connection lets players earn time credits by completing Pomodoros and qualifying tasks. At a town stop, step off the train, see what the balance buys, and choose whether to spend credits on a timed window for a feed or other passive pastime. Players choose in advance which sites need a spend. For those sites, arriving in town gives the player a chance to spend their balance. The ordinary break still starts on arrival.
+
+Night Train is one of several focus games that could earn into the same bank. Give each game a loop worth playing on its own, with choices and discoveries that carry across sessions. A player who wants stronger boundaries can choose to make passive browsing something they unlock through active play or focused work. Viceroy carries the balance between games.
 
 ### Routes and the map
 
@@ -43,7 +49,13 @@ Before departure, the crew asks, â€œWill you need your laptop for this stretch?â
 
 The early game feels like a familiar service. Rain on the glass, the same reading lamp, the same platforms. Then the timing drifts, a station appears twice, or a reflection moves out of step. Around 200 accumulated focus hours is the long-form target for the train to reach interstellar space, find a crack in the universe, and pass through it. On the other side, the first station looks familiar. As you pull away, your reflection stays at the platform. Give each universe a subtle new rule the scenery can reveal over time.
 
-Upgrades appear to solve something the player has already noticed. If the train keeps arriving thirteen minutes late, a station receiver can correct the clock. A few trips later it corrects itself out in open country. The next morning a station is there. A recorder could reveal a different clue about the same missing time. These choices affect what appears in the view and on the map, and how the player first encounters the crack.
+Upgrades appear to solve something the player has already noticed. If a service keeps arriving thirteen minutes late, a receiver fitted to that train can correct its clock. A few trips later it corrects itself out in open country. The next morning a station is there. A recorder could reveal a different clue about the same missing time. The equipment stays with its train. The discovered station goes on the shared map and another service can visit it.
+
+### Changing trains
+
+Getting off in town ends the ride. On departure, the player can board a different service when one is available. Plan for three or four recurring trains with their own routes, equipment, and upgrade histories. Keep discovered stops, timetable changes, and recurring anomalies with the railway as a whole, so a strange event on one service can have consequences on another. The checklist and journey log travel with the player.
+
+Working names for four services are **The Last Light**, which runs the main line overnight, **The Wire**, a fast service whose clock picks up signals from closed stations, **The Undertow**, a local that follows the reservoir, and **The Long Return**, a sleeper that calls at places the railway has already lost.
 
 Tell the story in brief glimpses. A pencilled maintenance note, a receipt, a platform sign, a strange reflection in the tunnel. Let offers and notes wait until the player opens the list. Record key sightings and discoveries in a log so the world still makes sense if the desktop was covered.
 
@@ -51,7 +63,7 @@ Tell the story in brief glimpses. A pencilled maintenance note, a receipt, a pla
 
 - One ordinary line to Bellweather, one off-map scenic stop that rejoins it, one curious visual event, and one upgrade whose effect becomes apparent on a later ride.
 - Persistent floating checklist, focus timer, reliable five-minute break, and one supported browser integration for opt-in site blocking.
-- One animated scene that moves and stops with the timer, visible behind real desktop icons on Windows and the first supported Linux desktop.
+- One animated scene that moves and stops with the timer, visible behind ordinary windows on Windows, Hyprland, and KDE Plasma 6. Desktop icons stay usable where the environment provides them.
 - An expandable map, the conductor's route choice, and a window-only ride with a tested escape and automatic return.
 
 Use a short development timer to exercise the whole loop. The slice is ready when a player can finish a leg with an open task, take the break with browsing restored, choose the scenic detour, reach the original destination, and see the discovered branch on reopening the app. Verify that hiding the list leaves the timer running and that escape, arrival, and restart all leave the desktop usable.

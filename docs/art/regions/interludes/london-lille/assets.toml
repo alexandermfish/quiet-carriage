@@ -1,0 +1,48 @@
+owner = "london-lille"
+status = "planned"
+generation_brief = "ASSET_GENERATION.md"
+runtime_layers = ["sky", "weather", "train", "interface"]
+
+[connection]
+from = "london"
+to = "lille"
+forward = ["kent-countryside", "channel-crossing", "lille-countryside"]
+reverse = ["lille-countryside", "channel-crossing", "kent-countryside"]
+
+[groups]
+kent-countryside = ["kent-chalk-far", "kent-fields-middle-a", "kent-fields-middle-b", "london-lille-country-track-bed", "kent-verge"]
+channel-crossing = ["london-lille-channel-portal", "london-lille-tunnel-track-bed"]
+lille-countryside = ["london-lille-country-track-bed"]
+
+# Add the contiguous countryside panels after the Lille profile is researched.
+# Register each portal and any sighting at a route position outside the loop runs.
+
+[assets.kent-chalk-far]
+layer = "far"
+usage = "loop"
+
+[assets.kent-fields-middle-a]
+layer = "middle"
+usage = "loop"
+join = "kent-hedged-fields"
+
+[assets.kent-fields-middle-b]
+layer = "middle"
+usage = "loop"
+join = "kent-hedged-fields"
+
+[assets.london-lille-country-track-bed]
+layer = "track-bed"
+usage = "loop"
+
+[assets.kent-verge]
+layer = "foreground"
+usage = "scatter"
+
+[assets.london-lille-channel-portal]
+layer = "middle"
+usage = "placed"
+
+[assets.london-lille-tunnel-track-bed]
+layer = "track-bed"
+usage = "finite-run"

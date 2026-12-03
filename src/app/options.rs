@@ -1,9 +1,7 @@
-pub use crate::scene::ViewMode;
 use std::path::PathBuf;
 #[derive(Clone)]
 pub struct RunOptions {
     pub capture: Option<PathBuf>,
-    pub view: ViewMode,
     pub moving: bool,
     pub motion_style: crate::motion::MotionStyle,
     pub scene_time: f64,
@@ -23,7 +21,6 @@ impl Default for RunOptions {
     fn default() -> Self {
         Self {
             capture: None,
-            view: ViewMode::Outside,
             moving: true,
             motion_style: crate::motion::MotionStyle::Rolling,
             scene_time: 0.0,
@@ -53,10 +50,12 @@ impl RunOptions {
                     ))
                 }
                 Some("--view") => {
-                    options.view = match args.next().and_then(|v| v.into_string().ok()).as_deref() {
-                        Some("window") => ViewMode::Window,
-                        Some("outside") => ViewMode::Outside,
-                        _ => return Err("--view must be window or outside".into()),
+                    match args.next().and_then(|v| v.into_string().ok()).as_deref() {
+                        Some("outside") => {}
+                        Some("window") => {
+                            return Err("Window view is temporarily disabled".into());
+                        }
+                        _ => return Err("--view must be outside".into()),
                     }
                 }
                 Some("--debug-tab") => {
@@ -151,7 +150,7 @@ impl RunOptions {
                 }
                 Some("--help" | "-h") => {
                     println!(
-                        "A Quiet Carriage — Rust frontend prototype\n\n  --view window|outside  Initial camera (default: outside)\n  --motion STYLE         calm / rolling / express (decorative only)\n  --paused               Start with decorative motion paused\n  --scene-time SECONDS   Initial decorative travel offset (diagnostic)\n  --start-journey        Depart immediately with a 25 minute journey\n  --dev / --no-dev       Enable / disable development tools (currently on)\n  --day-hour HOUR        Initial lighting preview hour, 0–24\n  --day-rate RATE        Initial world clock multiplier, 0–3600 (debug)\n  --lighting MODE        lit / normals / albedo / emission (diagnostic)\n  --board-controls       Pin timer controls open (diagnostic)\n  --place PLACE          preview / london / rome\n  --debug-tab TAB        world / weather / render\n  --weather-probe        Fetch one selected capital snapshot and exit\n  --weather-preview KIND clear / overcast / rain (offline)\n  --capture PATH         Capture this window to PNG and exit\n"
+                        "A Quiet Carriage — Rust frontend prototype\n\n  --view outside         Explicitly select the default Outside view\n  --motion STYLE         calm / rolling / express (decorative only)\n  --paused               Start with decorative motion paused\n  --scene-time SECONDS   Initial decorative travel offset (diagnostic)\n  --start-journey        Depart immediately with a 25 minute journey\n  --dev / --no-dev       Enable / disable development tools (currently on)\n  --day-hour HOUR        Initial lighting preview hour, 0–24\n  --day-rate RATE        Initial world clock multiplier, 0–3600 (debug)\n  --lighting MODE        lit / normals / albedo / emission (diagnostic)\n  --board-controls       Pin timer controls open (diagnostic)\n  --place PLACE          preview / london / rome\n  --debug-tab TAB        world / weather / render\n  --weather-probe        Fetch one selected capital snapshot and exit\n  --weather-preview KIND clear / overcast / rain (offline)\n  --capture PATH         Capture this window to PNG and exit\n"
                     );
                     return Ok(None);
                 }

@@ -1,0 +1,55 @@
+# London EXIT and ENTRY assets
+
+Use the [London profile](city.toml) and the [production guide](../../SCENERY_ASSET_PRODUCTION.md). The brief borrows traits from St Pancras, East London's industrial waterways and the Kent countryside. The fictional line is a composed railway landscape. Use the actual high-speed route for regional order, and check physical placement against the game scene's own plan. [Network Rail HS1](https://www.networkrail.co.uk/our-work/our-routes/network-rail-high-speed/)
+
+## STATION
+
+Use **St Pancras International** as the reference for the London-derived terminal. Block out Barlow's single-span iron-and-glass shed with repeated transverse ribs, a glazed north gable and a clear span across the tracks. The international platforms (5–10 in the reference) extend beneath the lower modern roof as well as the original shed. Keep the platform and rails continuous under both roofs. Put the historic roof's supports at its edges and place any modern canopy columns on platforms clear of trains. Use red brick and pale masonry on the station walls. Keep the hotel frontage at the street end in the plan so it only appears from a plausible sightline. [Network Rail architecture](https://www.networkrail.co.uk/stories/the-architecture-the-railways-built-london-st-pancras-international/) · [RAIB platform layout](https://assets.publishing.service.gov.uk/media/5a7f9640ed915d74e622b5e9/100805_R122010_StPancras.pdf#page=11) · [Camden station elevation](https://www.camden.gov.uk/documents/20142/7870389/KING%27S%2BCROSS%2BCONSERVATION%2BAREA%2BSTATEMENT%2BJUNE%2B2004.pdf/779e839b-9b0f-08ee-f2cd-03ece4857bc8#page=32)
+
+**EXIT.** Start stopped beside a usable platform in Outside, with the coach doors aligned to its edge. On Depart, roll out from beneath the high shed through the lower extension, past the end of the platform and into the rail throat. Let a short surface glimpse of brick roofs and railway walls give way to the London West Tunnel. Use Stratford's open section as a brief daylight beat before the east tunnel, then follow the HS1 sequence through the Thames crossing toward Ebbsfleet and Kent. Compress the distances and tunnel time for the scene. Use East London waterways as references for plausible surface glimpses. [HS1 route diagram](https://stpancras-highspeed.com/wp-content/uploads/2025/08/HS1-Network-Statement-2027-August-2025-update.pdf#page=74)
+
+**ENTRY.** Use the same route positions in reverse, from open Kent approaches through tunnels and the rail throat. Bring the train under the lower roof and into the historic shed, then settle at the recorded platform berth. Check the incoming and outgoing compositions independently so lettering, roof geometry and platform access stay coherent.
+
+For the first blockout, build the stopped platform, the roof transition and the rail throat with the tunnel portal. Draw one track-level plan and one side elevation. Mark the berth, platform edge and end, roof break, portal and transition into the interlude. Keep the modern-steam train and fictional signage. Bellweather retains its Bath architectural reference. Apply any other overrides from the [fictional place map](../../../lore/city-map.toml).
+
+Use muted brick red, soot brown, slate, chalk and olive for the paint study. Try broad overcast daylight and a second blue-hour composite with separate warm station lighting. Treat these as review conditions. The runtime sky and weather come from the assigned anchor.
+
+### Playable departure
+
+The native Outside scene uses a 4352-logical-pixel shed and approach at fixed scale. The inner bays continue the train shed by 2048 logical pixels. The composite joins at a masonry pier and keeps the authored size of each bay. The rail and near platform slide together at 112 logical pixels per travel unit. The shed slides at 92% of track speed, and the countryside drifts more slowly. The near coping sits 27 pixels above railhead and covers the rail and lower running gear. It ends ahead of the grass-free track bed, revealing steel and ballast through the throat. Countryside resumes only after that join.
+
+The rear artwork pairs broad glazed and brick planes with crisp structural iron. The simplified draft is still denser than Reservoir Branch because of its close architectural forms. Compare against the [Reservoir Branch study](../../../../assets/art/drafts/daytime-routes/reservoir-mid-detail.png) for paint density and the [official mechanical train](../../../../assets/art/train-mechanical.png) for line weight and scale. Use the [exact ImageGen prompts and source](../../../../assets/art/drafts/london-station/PROMPTS.md) for provenance. The rail and foreground platform are authored geometric layers, and the hall extension reuses a registered bay from the rear painting. Tunnel travel and a destination station remain open.
+
+### EXIT CITY
+
+After the near platform clears, hold the London city section for 30 seconds of train motion. Give the city a warmer, grander scale with tall red-brick terraces, pale cornices and a substantial arched railway building. The painted city moves at 44% of track speed. The grass-free track remains visible through this entire section.
+
+Fade to black across one second and switch the scenery at full black. Fade up over one second into the open country. The train’s rail position and motion continue, and the UI stays visible. Scenery pause holds the city or the transition. The timer follows the focus deadline independently. Review the cut with `--no-dev --paused --scene-time 60` (city), `89` (fade down), `90` (black), `91` (fade up), and `100` (open country).
+
+## Generate and export
+
+The [London asset map](assets.toml) gives each deliverable a stable ID and assigns it to the station, town or outskirts. EXIT and ENTRY use those same groups in opposite order.
+
+Block out the whole passage before generating plates. Attach the registered blockout and palette to each prompt. Generate one asset per output and save exact prompts and reference URLs with the drafts.
+
+| Layer and deliverables | EXIT from London | ENTRY into London | Generation and placement directive |
+| --- | --- | --- | --- |
+| Runtime sky, clouds and weather | First visible through shed glazing, then open over the roofs. | Open above the skyline, then framed by the shed. | Supply a palette study and clean sky openings in the painted layers. Register glazing separately where it needs an opacity or reflection mask. |
+| Far terrain and skyline · `london-town-far` | Brief roof-and-tree silhouette softens towards the outskirts. | Low profile becomes recognisable before the station. | Group cool roof shapes and trees at one depth. Keep sky transparent and place any identifying silhouette once. |
+| Middle terrain and buildings · `london-town-middle`, `london-waterways-join` | Terraced backs and chimneys give way to a low towpath, bank and quieter ground. | Follow the same banks and roofline towards the station. | Paint brick terraces, slate roofs, brick mill wall, canal and towpath against a shared terrain profile. Keep water level and banks continuous. If the line crosses water, supply the supporting deck and abutments. Include a quiet edge to join the route countryside. |
+| Station rear and roof · `london-station-rear`, `london-station-shed` | Platform backdrop and shed frame the initial view, then pass out of frame. | Roof and rear wall frame the final approach and stop. | Paint brick side walls, repeated long-span iron ribs, long glazed panes and the lower roof extension. Use separate overlapping canopy pieces where the roof sits in front of the train. |
+| Track and support · `london-platform-bed`, `london-open-track-bed`, `london-track-bed-join` | Platform ends into a supported rail throat on the approach to the tunnel portal. | The platform begins at the same open-track join. | Combine rail, sleepers, ballast and platform or earth in level side-on strips. Align the railhead and sleeper rhythm across the transition. Show platform height and usable door clearance. |
+| Rail throat and portal · `london-hs1-portal` | Retaining walls close in and the line enters the London West Tunnel. | The line emerges into the same retaining walls and opens toward the station. | Register the portal, near mask and dark lining to the track bed. Leave wheel and coach clearance and line up the track through the opening. |
+| Near foreground · `london-platform-posts`, `london-verge` | A few short-lived canopy supports or low trackside grasses pass in front. | Low verge gives way to occasional platform posts. | Export transparent individual groups. Place posts under the canopy they support and keep long stretches of the train visible. |
+| Signs, windows and lighting · `london-station-detail` | Platform sign and lamps pass with the station. | Sign and lamps identify the same platform. | Export blank sign faces and station-specific fixtures. Keep lettering in runtime and lamp emission on a registered mask. Attach windows, signs and shadows to the surfaces that carry them. |
+| Shared train, camera and UI | Start stopped at the platform, then move through the town view at the authored scale. | Show the matching town and ease into the platform crop. | Reuse the shared train and UI. Record clearance, camera crop and platform stopping position. Keep the mechanical wheel contact aligned. |
+
+Use one set of world positions for the station, roofs, canal, track and outskirts. Record asset origins, parallax depth, railhead row, platform edge, waterline, transition overlaps and which objects occlude the train. Author direction-specific pieces only when the geometry or sightline calls for them. Expand each painted depth to its required crop and travel span at native density. The long countryside runs and crossing belong to the [London–Lille interlude](../interludes/london-lille/ASSET_GENERATION.md).
+
+## Review the assembled scene
+
+- Read the station in a paused small crop. Verify coach door access, roof supports, platform geometry and the correct depth order of pillars, signs and train.
+- Watch the full departure and approach at the same scale. Check that the wheels and scenery begin together, that cover changes at the registered roof and portal positions, and that arrival stops at the recorded berth. The town should appear briefly and recognisably behind the train. Verify a plausible path from the station to the countryside and keep track clearances consistent.
+- Follow the canal banks and railway bench across adjoining panels. Check that the line stays dry, that crossings have supports and that the background stays connected through parallax.
+- Review the overlap with the interlude at both ends of London's assets. Check the land profile, water and rail alignment at the same travel positions in both directions.
+- Compare daylight and blue hour in narrow and wide crops. Record scene position, asset version, screenshot and finding for each repair. Use the [Reservoir Branch assessment](../../RESERVOIR_BRANCH_REVIEW.md) as the review example.

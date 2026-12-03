@@ -18,9 +18,17 @@ Keep the welcome intact after time away. Discovery can follow travel, observatio
 
 The lasting reward is a personal archive of strange findings and unfinished stories. Gather things with a human source and a reason to revisit them, such as a porter’s note, a timetable with a disputed correction, or a station name remembered by one crew member. Give each entry enough context to make sense weeks later. A later journey can connect entries, change their meaning, or give the player a way to act on what they learned.
 
+Give the archive a physical home as the train grows. Once the [library carriage](../features/ROADMAP.md#a-sleeper-room-and-a-library-carriage) joins the train, the player can walk there to read what they have learned and discover which accounts sit uneasily beside one another.
+
 For example, a porter keeps a platform lamp burning for a service erased from the timetable. Weeks later, the player finds a repair receipt signed by a passenger who remembers arriving on it. Returning with both records opens a conversation about why the porter is still waiting. The player comes away with a place, a person, and a question they might care about.
 
 Take inspiration from *Fallen London*’s short, state-aware episodes and the way a small encounter can belong to a much larger world. Let entries accumulate quietly and make any follow-up available when the player opens the archive or visits the relevant stop. [Failbetter’s writer guidelines](https://www.failbettergames.com/news/fallen-london-writer-guidelines-part-ii) · [Quiet Carriage lore](../lore/README.md)
+
+## Enforce player control in code
+
+- An ordinary session waits for an explicit departure. The app uses a single motion condition for frame subscriptions, distance updates and scene speed. A regression test checks that waiting at the berth keeps distance and speed at zero.
+- The journey owns the focus deadline. Notes and scenery are separate, and the renderer receives a read-only scene frame. Tests exercise the countdown while scenery is paused and tasks are completed. A station plate only observes distance, so its placement and length cannot change the deadline.
+- At arrival, the journey enters a decision phase. The player chooses to stop for a break or continue. Keep that decision in the journey and its controls as destination art is added.
 
 ## How we’ll know it’s working
 

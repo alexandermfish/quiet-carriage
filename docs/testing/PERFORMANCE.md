@@ -9,8 +9,8 @@ Use a release binary at approximately 1120×720 on an integrated-GPU laptop. Rec
 | Condition | Target |
 | --- | --- |
 | Paused, no input, after warm-up | Average process CPU below 1% of one logical core over 30 seconds. No animation timer. |
-| Moving, either camera | Average process CPU below 10% of one logical core over 30 seconds; no sustained core saturation. |
-| Memory | Stable RSS below 200 MiB after warm-up; report GPU memory separately where available. No growth trend during repeated camera switching. |
+| Moving, Outside | Average process CPU below 10% of one logical core over 30 seconds; no sustained core saturation. |
+| Memory | Stable RSS below 200 MiB after warm-up; report GPU memory separately where available. No growth trend during repeated minimize and restore cycles. |
 | Interaction | View toggle, task typing/checking and pause visibly respond within 100 ms in ordinary use; no missed actions. Measure input-to-present when tooling allows, otherwise record this as an observed check rather than a numeric result. |
 | Minimized/covered | Verify resource usage drops or remains modest; do not assume compositor behavior. |
 
@@ -18,8 +18,8 @@ Record actual results even when a target fails. A software graphics adapter is a
 
 ## Method
 
-Warm the real native application for at least a few seconds. Sample process CPU deltas and RSS over a defined interval; CPU percent is relative to one logical core. Repeat for Outside moving, Window moving and paused. Run the longer 30-second cases for release acceptance; short development samples are screening only.
+Warm the real native application for at least a few seconds. Sample process CPU deltas and RSS over a defined interval; CPU percent is relative to one logical core. Repeat for Outside moving and paused. Run the longer 30-second cases for release acceptance; short development samples are screening only.
 
-Then switch cameras repeatedly, type and toggle disposable tasks, pause/resume, minimize/restore and quit on the real window. Track failed/late input and memory growth. A state test proves data rules, not input dispatch or frame delivery. Capture both views from the same candidate and retain the results under its version directory.
+Then type and toggle disposable tasks, pause/resume, minimize/restore and quit on the real window. Track failed/late input and memory growth. A state test proves data rules, not input dispatch or frame delivery. Capture Outside from the tested candidate and retain the results under its version directory.
 
 Do not add saving, telemetry uploads or a benchmark service to perform these checks. Local process sampling and deliberate native interaction are sufficient at this stage.

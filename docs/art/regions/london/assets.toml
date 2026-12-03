@@ -1,0 +1,59 @@
+owner = "london"
+status = "playable-draft"
+generation_brief = "ASSET_GENERATION.md"
+runtime_layers = ["sky", "weather", "train", "interface"]
+
+[scenes]
+exit = ["station", "town", "outskirts"]
+entry = ["outskirts", "town", "station"]
+
+[groups]
+station = ["london-station-rear", "london-station-shed", "london-platform-bed", "london-near-platform", "london-platform-posts", "london-station-detail"]
+town = ["london-town-far", "london-town-middle", "london-open-track-bed"]
+outskirts = ["london-waterways-join", "london-track-bed-join", "london-open-track-bed", "london-verge", "london-hs1-portal"]
+
+[assets.london-station-rear]
+layer = "middle"
+
+[assets.london-station-shed]
+layer = "middle"
+companions = ["near-canopy", "glazing"]
+runtime = ["assets/art/london-station-backdrop.png", "assets/art/london-shed-bays.png"]
+
+[assets.london-platform-bed]
+layer = "track-bed"
+runtime = ["assets/art/london-station-track.png"]
+
+[assets.london-near-platform]
+layer = "foreground"
+runtime = ["assets/art/london-near-platform.png", "assets/art/london-platform-bays.png"]
+
+[assets.london-platform-posts]
+layer = "foreground"
+
+[assets.london-station-detail]
+layer = "station-detail"
+companions = ["emission"]
+
+[assets.london-town-far]
+layer = "far"
+
+[assets.london-town-middle]
+layer = "middle"
+runtime = ["assets/art/london-exit-city.png"]
+
+[assets.london-open-track-bed]
+layer = "track-bed"
+
+[assets.london-waterways-join]
+layer = "middle"
+
+[assets.london-track-bed-join]
+layer = "track-bed"
+
+[assets.london-verge]
+layer = "foreground"
+
+[assets.london-hs1-portal]
+layer = "middle"
+companions = ["near-portal", "tunnel-lining"]

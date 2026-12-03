@@ -8,7 +8,7 @@ mod scenery;
 mod station;
 pub use art::Artwork;
 
-use crate::app::{Carriage, Message, ViewMode};
+use crate::app::{Carriage, Message};
 use iced::{
     Border, Color, Element, Fill, Font, Theme,
     theme::Palette,
@@ -68,11 +68,6 @@ pub fn view(app: &Carriage) -> Element<'_, Message> {
             },
             ..container::Style::default()
         });
-    let cameras = row![
-        camera("Window", ViewMode::Window, app.view),
-        camera("Outside", ViewMode::Outside, app.view),
-    ]
-    .spacing(4);
     let mut header = row![title, space::horizontal()]
         .spacing(8)
         .align_y(iced::Center);
@@ -84,7 +79,6 @@ pub fn view(app: &Carriage) -> Element<'_, Message> {
                 .style(quiet_button),
         );
     }
-    let header = header.push(cameras);
 
     let bottom = row![
         notes::view(&app.tasks, &app.draft).map(|event| match event {
@@ -124,19 +118,4 @@ pub fn view(app: &Carriage) -> Element<'_, Message> {
         );
     }
     layers.into()
-}
-
-fn camera(label: &'static str, view: ViewMode, active: ViewMode) -> Element<'static, Message> {
-    button(text(label).size(12))
-        .padding([9, 15])
-        .on_press(Message::SetView(view))
-        .style(move |theme, status| {
-            let mut style = quiet_button(theme, status);
-            if active == view {
-                style.background = Some(WHITE.into());
-                style.text_color = INK;
-            }
-            style
-        })
-        .into()
 }

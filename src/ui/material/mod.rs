@@ -17,8 +17,8 @@ impl<Message> shader::Program<Message> for Scene<'_> {
             art: self.art.clone(),
             quads: scenery::layout(
                 self.art,
-                self.frame.view,
                 self.frame.distance,
+                self.frame.london,
                 bounds.size(),
                 self.frame.weather,
                 self.frame.cloud_distance,
@@ -31,7 +31,7 @@ impl<Message> shader::Program<Message> for Scene<'_> {
             sky: self.frame.sky,
             weather: self.frame.weather,
             rain_distance: self.frame.distance.rem_euclid(1024.0) as f32,
-            travel: (self.frame.distance.rem_euclid(std::f64::consts::TAU / 4.5)) as f32,
+            distance: self.frame.distance,
         }
     }
 }
@@ -47,7 +47,7 @@ pub struct Primitive {
     sky: crate::environment::astronomy::Sky,
     weather: crate::environment::Weather,
     rain_distance: f32,
-    travel: f32,
+    distance: f64,
 }
 
 fn bytes(values: impl IntoIterator<Item = f32>) -> Vec<u8> {
@@ -74,7 +74,12 @@ impl shader::Primitive for Primitive {
                 &self.art.hills,
                 &self.art.ground,
                 &self.art.train,
-                &self.art.window,
+                &self.art.london_station,
+                &self.art.london_track,
+                &self.art.london_platform,
+                &self.art.london_shed_bays,
+                &self.art.london_platform_bays,
+                &self.art.london_city,
             ] {
                 let size = wgpu::Extent3d {
                     width: picture.width,
@@ -127,6 +132,10 @@ impl shader::Primitive for Primitive {
         }
         let train =
             scenery::train_bounds(iced::Size::new(self.size[0], self.size[1]), &self.art.train);
+        let driver_radius = f64::from(train.width) * 66.7 / f64::from(self.art.train.width);
+        let wheel_phase = (scenery::track_distance(self.distance)
+            .rem_euclid(std::f64::consts::TAU * driver_radius)
+            / driver_radius) as f32;
         queue.write_buffer(
             &pipeline.uniform,
             0,
@@ -134,7 +143,7 @@ impl shader::Primitive for Primitive {
                 self.size[0],
                 self.size[1],
                 self.hour,
-                self.travel,
+                wheel_phase,
                 train.x,
                 train.y,
                 train.width,

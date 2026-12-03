@@ -27,7 +27,7 @@ impl Carriage {
                     self.speed = 0.0;
                     self.last_tick = None;
                 }
-                if !(self.moving && !self.journey.stopped())
+                if !self.scenery_is_moving()
                     && self.daylight.rate > 0.0
                     && self.daylight.rate <= 60.0
                 {
@@ -51,6 +51,7 @@ impl Carriage {
             }
             Message::ResetTimer => {
                 self.journey.reset();
+                self.speed = 0.0;
                 self.last_tick = None;
                 Task::none()
             }
@@ -108,10 +109,6 @@ impl Carriage {
                 self.last_tick = None;
                 Task::none()
             }
-            Message::SetView(view) => {
-                self.view = view;
-                Task::none()
-            }
             Message::Tick(now) => {
                 self.daylight.tick(now);
                 self.environment.tick(
@@ -120,7 +117,7 @@ impl Carriage {
                         .min(0.1),
                 );
                 self.last_environment_tick = now;
-                if self.moving && !self.journey.stopped() {
+                if self.scenery_is_moving() {
                     if let Some(previous) = self.last_tick {
                         let delta = now
                             .saturating_duration_since(previous)
@@ -132,7 +129,9 @@ impl Carriage {
                             [1.2, 2.0, 3.2][self.pace] * self.journey.scenery_pace(now),
                         );
                         self.speed += (target - self.speed) * (delta * 0.8);
+                        let previous_travel = self.travel;
                         self.travel += delta * self.speed;
+                        self.london.advance(previous_travel, self.travel, delta);
                     }
                     self.last_tick = Some(now);
                 }

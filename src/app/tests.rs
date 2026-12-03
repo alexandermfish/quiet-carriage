@@ -11,7 +11,6 @@ fn scenery_pause_and_task_completion_do_not_pause_the_journey() {
     app.journey.configure(1);
     app.journey.depart(now);
     send(&mut app, Message::ToggleMotion);
-    send(&mut app, Message::SetView(ViewMode::Window));
     send(&mut app, Message::DraftChanged("Tea".into()));
     send(&mut app, Message::AddTask);
     send(&mut app, Message::ToggleTask(0, true));
@@ -33,7 +32,7 @@ fn pace_changes_travel_rate_without_changing_offset_or_timer() {
             Message::Tick(now + Duration::from_millis(i * 100)),
         );
     }
-    assert!(app.travel > 28.0 && app.travel < 32.0);
+    assert!(app.travel > 26.0 && app.travel < 30.0);
     assert_eq!(app.journey.remaining.as_secs(), 1500);
 }
 
@@ -161,9 +160,7 @@ fn scenery_controls_leave_the_task_list_alone() {
     send(&mut app, Message::DraftChanged("Make tea".into()));
     send(&mut app, Message::AddTask);
     send(&mut app, Message::ToggleTask(0, true));
-    send(&mut app, Message::SetView(ViewMode::Window));
     send(&mut app, Message::ToggleMotion);
-    assert_eq!(app.view, ViewMode::Window);
     assert!(!app.moving);
     assert_eq!(app.tasks[0].text, "Make tea");
     assert!(app.tasks[0].done);
@@ -175,8 +172,14 @@ fn pause_and_resume_do_not_jump_forward_through_elapsed_time() {
     let now = Instant::now();
     send(&mut app, Message::Tick(now));
     send(&mut app, Message::Tick(now + Duration::from_millis(50)));
+    assert_eq!(app.travel, 0.0);
+    assert_eq!(app.scene_frame().speed, 0.0);
+    send(&mut app, Message::Depart);
+    send(&mut app, Message::Tick(now + Duration::from_millis(100)));
+    send(&mut app, Message::Tick(now + Duration::from_millis(150)));
     let before_pause = app.travel;
-    assert!((before_pause - 0.1).abs() < 0.001);
+    assert!(before_pause > 0.0);
+    assert!(app.scene_frame().speed < 0.2);
     send(&mut app, Message::ToggleMotion);
     send(&mut app, Message::Tick(now + Duration::from_secs(100)));
     assert_eq!(app.travel, before_pause);
@@ -184,7 +187,8 @@ fn pause_and_resume_do_not_jump_forward_through_elapsed_time() {
     send(&mut app, Message::Tick(now + Duration::from_secs(200)));
     assert_eq!(app.travel, before_pause);
     send(&mut app, Message::Tick(now + Duration::from_secs(201)));
-    assert!((app.travel - before_pause - 0.2).abs() < 0.001);
+    assert!(app.travel > before_pause);
+    assert!(app.travel - before_pause < 0.2);
 }
 
 #[test]
@@ -216,4 +220,54 @@ fn expressive_motion_and_render_snapshots_cannot_revise_eta() {
     send(&mut app, Message::ToggleMotion);
     assert_eq!(app.scene_frame().speed, 0.0);
     assert_eq!(frame.distance, app.travel); // copied snapshot stays unchanged
+}
+
+#[test]
+fn london_exit_holds_for_thirty_moving_seconds_and_switches_at_black() {
+    let (mut app, _) = Carriage::new(RunOptions {
+        scene_time: 28.0,
+        ..Default::default()
+    });
+    let now = Instant::now();
+    app.journey.depart(now);
+    send(&mut app, Message::Tick(now));
+    for step in 1..=250 {
+        send(
+            &mut app,
+            Message::Tick(now + Duration::from_millis(step * 100)),
+        );
+    }
+    let before_pause = app.travel;
+    send(&mut app, Message::ToggleMotion);
+    send(&mut app, Message::Tick(now + Duration::from_secs(60)));
+    assert_eq!(app.travel, before_pause);
+    assert!(!app.scene_frame().london.countryside());
+    assert_eq!(app.scene_frame().london.fade(), 0.0);
+
+    send(&mut app, Message::ToggleMotion);
+    for step in 600..=650 {
+        send(
+            &mut app,
+            Message::Tick(now + Duration::from_millis(step * 100)),
+        );
+    }
+    assert!(!app.scene_frame().london.countryside());
+    assert!(app.scene_frame().london.fade() < 0.0001);
+    for step in 651..=661 {
+        send(
+            &mut app,
+            Message::Tick(now + Duration::from_millis(step * 100)),
+        );
+    }
+    assert!(app.scene_frame().london.countryside());
+    assert!(app.scene_frame().london.fade() > 0.95);
+    for step in 662..=671 {
+        send(
+            &mut app,
+            Message::Tick(now + Duration::from_millis(step * 100)),
+        );
+    }
+    assert_eq!(app.scene_frame().london.fade(), 0.0);
+    send(&mut app, Message::ClockTick(now + Duration::from_secs(67)));
+    assert_eq!(app.journey.remaining, Duration::from_secs(1433));
 }

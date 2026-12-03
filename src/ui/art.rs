@@ -4,10 +4,15 @@ use std::sync::Arc;
 
 #[derive(Clone, Debug)]
 pub struct Artwork {
-    pub window: Picture,
     pub train: Picture,
     pub hills: Picture,
     pub ground: Picture,
+    pub london_station: Picture,
+    pub london_track: Picture,
+    pub london_platform: Picture,
+    pub london_shed_bays: Picture,
+    pub london_platform_bays: Picture,
+    pub london_city: Picture,
 }
 
 #[derive(Clone, Debug)]
@@ -15,17 +20,23 @@ pub struct Picture {
     pub pixels: Arc<[u8]>,
     pub width: u32,
     pub height: u32,
-    pub contact: f32,
     pub opaque_top: f32,
 }
 
 impl Artwork {
     pub fn load() -> Self {
         Self {
-            window: picture(include_bytes!("../../assets/art/window.png")),
-            train: picture(include_bytes!("../../assets/art/train-painted.png")),
-            hills: picture(include_bytes!("../../assets/art/hills-painted.png")),
-            ground: picture(include_bytes!("../../assets/art/ground-painted.png")),
+            train: picture(include_bytes!("../../assets/art/train-mechanical.png")),
+            hills: picture(include_bytes!("../../assets/art/downland-open-line.png")),
+            ground: picture(include_bytes!("../../assets/art/drafts/daytime-routes/grassy-track-bed.png")),
+            london_station: picture(include_bytes!("../../assets/art/london-station-backdrop.png")),
+            london_track: picture(include_bytes!("../../assets/art/london-station-track.png")),
+            london_platform: picture(include_bytes!("../../assets/art/london-near-platform.png")),
+            london_shed_bays: picture(include_bytes!("../../assets/art/london-shed-bays.png")),
+            london_platform_bays: picture(include_bytes!(
+                "../../assets/art/london-platform-bays.png"
+            )),
+            london_city: picture(include_bytes!("../../assets/art/london-exit-city.png")),
         }
     }
 }
@@ -56,7 +67,6 @@ fn picture(bytes: &[u8]) -> Picture {
     let (width, height, pixels) = decode(bytes);
     let rows = pixels.chunks_exact(width as usize * 4);
     let mut first_dense = None;
-    let mut last_contact = height - 1;
     for (y, row) in rows.enumerate() {
         let count = row
             .as_chunks::<4>()
@@ -67,12 +77,8 @@ fn picture(bytes: &[u8]) -> Picture {
         if count * 100 >= width as usize * 90 && first_dense.is_none() {
             first_dense = Some(y);
         }
-        if count * 100 >= width as usize * 2 {
-            last_contact = y as u32;
-        }
     }
     Picture {
-        contact: last_contact as f32 / height as f32,
         opaque_top: first_dense.unwrap_or(0) as f32 / height as f32,
         pixels: Arc::from(pixels),
         width,
@@ -85,25 +91,23 @@ mod tests {
     use super::*;
 
     #[test]
-    fn art_is_bounded_and_the_window_really_has_an_opening() {
+    fn scene_textures_are_bounded_and_grassy_track_covers_the_bottom() {
         for bytes in [
-            include_bytes!("../../assets/art/window.png").as_slice(),
-            include_bytes!("../../assets/art/train-painted.png").as_slice(),
-            include_bytes!("../../assets/art/hills-painted.png").as_slice(),
-            include_bytes!("../../assets/art/ground-painted.png").as_slice(),
+            include_bytes!("../../assets/art/train-mechanical.png").as_slice(),
+            include_bytes!("../../assets/art/downland-open-line.png").as_slice(),
+            include_bytes!("../../assets/art/drafts/daytime-routes/grassy-track-bed.png").as_slice(),
+            include_bytes!("../../assets/art/london-station-backdrop.png").as_slice(),
+            include_bytes!("../../assets/art/london-station-track.png").as_slice(),
+            include_bytes!("../../assets/art/london-near-platform.png").as_slice(),
+            include_bytes!("../../assets/art/london-shed-bays.png").as_slice(),
+            include_bytes!("../../assets/art/london-platform-bays.png").as_slice(),
+            include_bytes!("../../assets/art/london-exit-city.png").as_slice(),
         ] {
             let (w, h, pixels) = decode(bytes);
             assert!(w <= 2304 && h <= 1536);
             assert_eq!(pixels.len(), w as usize * h as usize * 4);
         }
-        let (w, h, pixels) = decode(include_bytes!("../../assets/art/window.png"));
-        let center = ((h / 2 * w + w / 2) * 4) as usize;
-        assert_eq!(
-            pixels[center + 3],
-            0,
-            "landscape must show through the window"
-        );
-        let (w, _, ground) = decode(include_bytes!("../../assets/art/ground-painted.png"));
+        let (w, _, ground) = decode(include_bytes!("../../assets/art/drafts/daytime-routes/grassy-track-bed.png"));
         let bottom = &ground[ground.len() - w as usize * 4..];
         let opaque = bottom
             .as_chunks::<4>()

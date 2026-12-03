@@ -8,7 +8,7 @@ The [guiding philosophy](../product/PHILOSOPHY.md) connects focus research, play
 
 ## Version 0.1: the train view first
 
-Evaluate a single Rust-native surface with Window and Outside cameras, illustrated scenery, a pause control and a small shared temporary to-do list. Use the current painterly landscape / bold semi-minimal train art direction, plain rectangular coaches and refined modern steam in sweeping side-on scenery. Verify lightweight responsiveness empirically. This checkpoint includes a temporary journey clock and optional five-minute station break, but no saving or gameplay progression. Notes do not need a separate floating or overlay view.
+Evaluate a single Rust-native surface with the Outside camera, illustrated scenery, a pause control and a small shared temporary to-do list. Use the current painterly landscape / bold semi-minimal train art direction, plain rectangular coaches and refined modern steam in sweeping side-on scenery. Verify lightweight responsiveness empirically. This checkpoint includes a temporary journey clock and optional five-minute station break, but no saving or gameplay progression. Notes do not need a separate floating or overlay view.
 
 The next technical experiment is hosting this same surface as an interactive pseudo-wallpaper. Establish placement, focus, desktop input and cleanup on Windows, macOS and one named Linux desktop/session before claiming compatibility. The [technical spec](../engineering/TECHNICAL_SPEC.md) defines the current boundary. Revisit a separate floating list only if a later workflow needs one.
 
@@ -24,6 +24,14 @@ The current visual direction is painterly scenery with open atmosphere, a bold H
 4. **Choose the next leg.** Depart when ready. If the break runs out first, the train waits with blocking off. Unfinished work and discoveries persist when you leave and come back.
 
 Focus time advances the railway story. The checklist helps you decide where to go next. Leaving work open costs no story progress. In the later Viceroy mode, completed tasks can earn time credits alongside completed focus legs.
+
+### Extending a running timer
+
+Offer **Skip this stop** shortly before arrival as the primary extension. Show the reachable onward destinations and their revised arrival times. When the player picks one, run through the original station and continue the same focus leg. Keep elapsed focus time, open tasks, scenery position and any active blocks. Start the arrival break at the newly chosen destination.
+
+Offer **Slow down** when the player wants more time and still wants to get off at the original destination. Show the revised time before the player confirms. The train settles into a slower pace while the focus clock continues in real time. The next arrival stays at the same station.
+
+Both choices are deliberate. If the player reaches the original stop without confirming a change, use the ordinary arrival flow. The [0.1 clock](../engineering/STEP_ONE.md) describes the existing minute-based prototype controls.
 
 ### Get off and spend time in town
 
@@ -47,7 +55,7 @@ Track works can explain a longer leg. A scenic detour can create useful checkpoi
 
 The map folds out from the list. Early on it resembles an ordinary rail diagram. Later, a local can stop at an unmarked platform and still get you to Bellweather. A discovered branch becomes visible and can be revisited. Its geography may be strange. For example, a siding gets pencilled in on the far side of Bellweather, even though you remember taking it before you arrived.
 
-The larger line crosses fictional geography loosely inspired by Turkey through to western Europe. Some stations and connections are visible from the outset; other parts of the line emerge through travel. Regional landscapes, architecture and light provide direction for backgrounds. Exact map layout, station placement and reveal rules remain design work. Keep the next destination and focus duration clear even when the surrounding route is hidden.
+The larger line crosses fictional geography loosely inspired by Turkey through to western Europe. Some stations and connections are visible from the outset; other parts of the line emerge through travel. Use a shared set of [regional scenery keywords](../art/SCENERY_ASSET_PRODUCTION.md#regional-keywords) for towns and connecting terrain. Exact map layout, station placement and reveal rules remain design work. Keep the next destination and focus duration clear even when the surrounding route is hidden.
 
 ### Becoming a resident
 
@@ -63,15 +71,31 @@ Before departure, the crew asks, â€œWill you need your laptop for this stretch?â
 
 ### How the world changes
 
+The [station gives way to a brief town view and then long stretches of looping countryside](../art/VISUAL_SPEC.md#how-landscapes-connect-along-a-route). Reverse that order on approach. Place rare landmarks and sightings along the journey, with room for quiet legs. Scenery timing fits inside the focus duration the player selected.
+
 The early game feels like a familiar service. Rain on the glass, the same reading lamp, the same platforms. Then the timing drifts, a station appears twice, or a reflection moves out of step. Around 200 accumulated focus hours is the long-form target for the train to reach interstellar space, find a crack in the universe, and pass through it. On the other side, the first station looks familiar. As you pull away, your reflection stays at the platform. Give each universe a subtle new rule the scenery can reveal over time.
 
-Upgrades appear to solve something the player has already noticed. If a service keeps arriving thirteen minutes late, a receiver fitted to that train can correct its clock. A few trips later it corrects itself out in open country. The next morning a station is there. A recorder could reveal a different clue about the same missing time. The equipment stays with its train. The discovered station goes on the shared map and another service can visit it.
+### Upgrading the train
 
-### Changing trains
+The player starts with a working modern-steam train and helps change it one fitting at a time. Early choices can change a familiar part of the carriage, such as its reading lamp. Later equipment can change what the train can detect or where it can go. Show the installed changes in the appropriate camera so the train gradually becomes recognisable as the one the player has helped build.
 
-Getting off in town ends the ride. On departure, the player can board a different service when one is available. Plan for three or four recurring trains with their own routes, equipment, and upgrade histories. Keep discovered stops, timetable changes, and recurring anomalies with the railway as a whole, so a strange event on one service can have consequences on another. The checklist and journey log travel with the player.
+**Proposed repair loop.** The journey takes a toll on the train. Let wear become apparent through a familiar fitting starting to fail, then bring it to the workshop at a stop. The crew explain what they can do. As the traveller becomes a trusted resident, they get more say in whether to restore a part or fit something different. Tie wear to particular stretches of travel and story events so choices arrive at meaningful moments. Taking time away from the game carries no maintenance cost.
 
-Working names for four services are **The Last Light**, which runs the main line overnight, **The Wire**, a fast service whose clock picks up signals from closed stations, **The Undertow**, a local that follows the reservoir, and **The Long Return**, a sleeper that calls at places the railway has already lost.
+If the train keeps arriving thirteen minutes late, a receiver fitted to it can correct its clock. A few trips later it corrects itself out in open country. The next morning a station is there. Fitting a recorder instead could reveal a different clue about the same missing time. The repair stays aboard, and the discovered station goes on the map as somewhere the train can return to.
+
+### Choosing where the train goes
+
+The same train carries the player through the story. A town stop is somewhere to get off and spend time before coming back aboard. On return there may be a coat still hanging by their seat, a repair they chose still in place, or somebody who asks when they got home. By the time the crew ask where to go next, it can feel as though the traveller has been living here for some time.
+
+Early route choices are between stops and detours the crew already offer. Later, the resident can name the next destination for the train itself. Familiar routes, previously discovered branches, and places made reachable by repairs give that choice concrete consequences. The same carriage and the same people go with them.
+
+### A sleeper room and a library carriage
+
+The traveller starts with a seat. Eventually they have a full sleeper room of their own, and that room becomes home. Let the change show in the things that stay there between journeys and the way the crew refer to the room as theirs.
+
+Early discoveries collect in a portable notebook. Later in the progression, a library carriage is coupled to the train and the archive moves aboard it. Bring earlier findings into the library, including observations, crew accounts, route records and reports of unusual phenomena. Returning to an old record can help the resident recognise a new sighting or choose a place to revisit.
+
+Possible ways to discover and stock the library are in the [brainstorm](../lore/BRAINSTORM.md#discovering-and-stocking-the-library).
 
 Tell the story in brief glimpses. A pencilled maintenance note, a receipt, a platform sign, a strange reflection in the tunnel. Let offers and notes wait until the player opens the list. Record key sightings and discoveries in a log so the world still makes sense if the desktop was covered.
 

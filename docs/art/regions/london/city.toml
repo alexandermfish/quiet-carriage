@@ -1,0 +1,34 @@
+id = "london"
+name = "London"
+country = "United Kingdom"
+time_zone = "Europe/London"
+
+[[scenery]]
+id = "terminal"
+keywords = ["high arched iron train shed", "roof glazing", "red brick station mass", "pale stone trim"]
+source = "https://historicengland.org.uk/listing/the-list/list-entry/1342037"
+
+[[scenery]]
+id = "international_platforms"
+keywords = ["international platforms 5–10", "continuous platform deck", "historic Barlow shed", "northward roof extension"]
+source = "https://assets.publishing.service.gov.uk/media/5a7f9640ed915d74e622b5e9/100805_R122010_StPancras.pdf#page=11"
+
+[[scenery]]
+id = "hs1_approach"
+keywords = ["London West Tunnel", "Stratford International", "London East Tunnel", "Thames tunnel", "Ebbsfleet International"]
+source = "https://stpancras-highspeed.com/wp-content/uploads/2025/08/HS1-Network-Statement-2027-August-2025-update.pdf#page=74"
+
+[[scenery]]
+id = "east_london_waterways"
+keywords = ["low river valley", "connected industrial waterways", "brick mill buildings", "lock and towpath edges"]
+source = "https://canalrivertrust.org.uk/canals-and-rivers/bow-back-rivers"
+
+[[scenery]]
+id = "kent_lowlands"
+keywords = ["gently rolling low ground", "open farmland", "wet meadows in low pockets", "slow drainage channels"]
+source = "https://www.medway.gov.uk/download/downloads/id/8412/sustainability_appraisal_of_the_medway_local_plan_-_scoping_report_2023.pdf#page=54"
+
+[[scenery]]
+id = "kent_chalk"
+keywords = ["rolling chalk ridges", "dry valleys", "hedged fields", "wooded upper slopes"]
+source = "https://kentdowns.org.uk/wp-content/uploads/2023/02/Kent-Downs-AONB-Landscape-Character-Assessment-2020.pdf#page=15"

@@ -20,7 +20,7 @@ See the [testing index](../testing/README.md) for native acceptance and the [per
 - **World** controls preview time. Try `--day-hour 18 --day-rate 600` for a fast evening transition or `--day-rate 0` to freeze the sky.
 - **Weather** shows observation status and preview presets. Use `--place london` or `--place rome` to select a real anchor. Use `--weather-preview rain` for a deterministic preview or `--weather-probe --place london` for a one-shot observation. Accelerating world time keeps the current observation as a snapshot. Weather data is from [Open-Meteo](https://open-meteo.com/).
 - **Render** contains the motion and pace presets, material inspection and sun shafts. Use `--motion calm`, `--motion rolling` or `--motion express` to compare route motion.
-- Use `--paused --scene-time 67 --view outside --capture test-results/outside.png` for a repeatable screenshot. Use `--view window` for the other camera. Captures require a graphical desktop and exit after writing the image.
+- Normal launch waits at the station. Hover over the arrivals board or press F2 to reach Depart. Use `--start-journey` for an already-running diagnostic or `--paused --scene-time 67 --view outside --capture test-results/outside.png` for a repeatable open-line screenshot. Captures require a graphical desktop and exit after writing the image.
 
 ## Implementation references
 

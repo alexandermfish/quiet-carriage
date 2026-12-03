@@ -10,7 +10,7 @@ mod world;
 pub use crate::environment::Anchor;
 use crate::{daylight::Daylight, journey::Journey, ui};
 use iced::{Element, Font, Task, keyboard, window};
-pub use options::{RunOptions, ViewMode};
+pub use options::RunOptions;
 pub use startup::run;
 use std::{
     path::PathBuf,
@@ -33,9 +33,9 @@ pub struct Carriage {
     pub(crate) tasks: Vec<Todo>,
     pub(crate) draft: String,
     pub(crate) moving: bool,
-    pub(crate) view: ViewMode,
     pub(crate) art: ui::Artwork,
     pub(crate) travel: f64,
+    london: crate::scene::LondonDeparture,
     pub(crate) pace: usize,
     speed: f64,
     pub(crate) motion_style: crate::motion::MotionStyle,
@@ -73,7 +73,6 @@ pub enum Message {
     ToggleMotion,
     CyclePace,
     CycleMotionStyle,
-    SetView(ViewMode),
     Tick(Instant),
     Quit,
     Keyboard(keyboard::Event),
@@ -83,15 +82,19 @@ pub enum Message {
 }
 
 impl Carriage {
+    fn scenery_is_moving(&self) -> bool {
+        self.moving && !self.journey.stopped() && self.journey.phase != crate::journey::Phase::Ready
+    }
+
     pub(crate) fn scene_frame(&self) -> crate::scene::SceneFrame {
         crate::scene::SceneFrame {
-            view: self.view,
             distance: self.travel,
+            london: self.london,
             hour: self.daylight.hour,
             sky: self.environment.sky(self.daylight.hour, self.daylight.days),
             weather: self.environment.weather,
             cloud_distance: self.environment.cloud_travel,
-            speed: if self.moving && !self.journey.stopped() {
+            speed: if self.scenery_is_moving() {
                 self.speed as f32
             } else {
                 0.

@@ -14,11 +14,13 @@ The traveller boards an ordinary-looking service. They have a seat, a destinatio
 
 Repeated travel becomes familiarity. The crew remember how they take their tea. A seat is kept for them. Something they left beside the window is still there on the next journey. In time, returning feels less like boarding a service and more like coming home.
 
-The traveller gradually becomes a permanent resident of the train. This is the foundation for their growing say in its future. They have lived with its comforts, faults, people and peculiarities long enough for their judgement to matter. The crew begin asking for their opinion, then entrust them with decisions whose consequences will outlast the next stop.
+Let it become apparent that the traveller lives on the train through what the people aboard take for granted. A crew member leaves a letter at their seat. Another asks if they'll be home before supper. Their growing say in the train's future comes from living with its comforts, faults, people and peculiarities long enough for their judgement to matter.
 
-Let that transition take a long time. Show it through changes in everyday relationships and the questions people ask. Exact scenes, titles and thresholds remain to be designed. An early choice might concern the traveller's own corner of a carriage; much later they help determine what the train will become and where it can go.
+Let that transition take a long time. An early choice concerns the traveller's own corner of a carriage. Later, the crew ask what should happen to a part of the train they all depend on. Eventually they turn to the resident and ask where the train should go.
 
 Belonging survives time away. The player can take a break, leave a task unfinished, or stop playing and return. The train's welcome and the crew's trust do not depend on completing a checklist or maintaining a streak.
+
+In time the traveller gets a sleeper room of their own. The room becomes their home. Their books, coat and things brought back from town begin to collect there. Coming back aboard comes to mean returning to that room.
 
 ## A resident changed by the journey
 
@@ -33,6 +35,8 @@ The exact nature of that connection is unresolved. We have not decided what kind
 The traveller's influence grows from personal surroundings to the shared future of the train. Early invitations are small and concrete. Later decisions concern fittings, repairs, alterations, capabilities and routes. Eventually the crew entrust the traveller with choices that can determine the train's fate.
 
 The train remains inhabited. The crew and other residents have memories, needs and expertise. Their reasons for seeking the traveller's judgement should be visible in the story. The player should feel the weight of being trusted by people they have come to know.
+
+One proposed way to show that trust growing is through [wear and repair](../features/ROADMAP.md#upgrading-the-train). At first, the crew ask what the traveller has noticed in the carriage they know best. Later, the fitter lays out two workable repairs and asks which they would live with. The crew bring the skill to do the work, and the resident takes on more responsibility for what gets changed and what is worth keeping.
 
 Aesthetic decisions can have practical consequences. Choosing how a carriage looks, what materials it uses, or which fittings remain aboard may change what the train can do, what it reveals, or which journeys become possible. Its appearance gradually records the traveller's decisions.
 

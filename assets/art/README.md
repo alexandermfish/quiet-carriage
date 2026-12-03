@@ -1,22 +1,14 @@
 # Active prototype artwork
 
-Four active PNG layers, generated/revised with built-in imagegen. Current direction: painterly fresh countryside, bold graphic petrol-blue/ivory modern steam, restrained copper trim. The older pixel-art variants remain provenance only.
-
 | Asset | Role |
 | --- | --- |
-| `hills-painted.png` | Transparent painted river valley and sparse settlement |
-| `ground-painted.png` | Outside-only railway and painted grass bank |
-| `train-painted.png` | Graphic right-facing modern-steam consist |
-| `window.png` | Older white/blue interior, genuine transparent opening; repaint pending |
+| [Official mechanical train](train-mechanical.png) | Slate one-coach steam train with animated drivers and coupling rod. [Generation record](drafts/train-line-art/PROMPTS.md) |
+| [Downland open line](downland-open-line.png) | Quiet looping crop of the [downland study](drafts/daytime-routes/downland.png), with the mill and painted sky omitted. |
+| [Grassy track bed](drafts/daytime-routes/grassy-track-bed.png) | Open-line rail, sleepers and bank. |
+| [London shed exit](london-station-backdrop.png) and [shed bays](london-shed-bays.png) | Registered painted station rear and finite extension. |
+| [City exit](london-exit-city.png) | Warm city approach with a registered wall and skyline used for the 30-second London section. |
+| [London track](london-station-track.png), [platform end](london-near-platform.png) and [platform bays](london-platform-bays.png) | Grass-free rail and a foreground platform above the railhead. |
 
-The user’s references inform composition and visual hierarchy. No third-party game assets, UI, logos or characters are bundled. Sky/clouds are code-generated; `archive/painted-sky.png` is not embedded. Assets remain drafts awaiting owner approval.
+The runtime sky and lighting respond to time and weather. Assets are embedded and decoded once. The [London station brief](../../docs/art/regions/london/ASSET_GENERATION.md#playable-departure) describes registration and draw order. [Current art references](../../docs/art/references/README.md) · [London generation prompts and source](drafts/london-station/PROMPTS.md)
 
-PNGs are embedded and decoded once. GPU textures are reused; horizontal UV mirroring replaces separate image copies, and mirrored normals flip X; three scenery layers pass continuously at different speeds. The train and window preserve proportions. Window excludes the near track/verge entirely; Outside displays the full bank through the lower edge. Runtime alpha-derived anchors align the exterior train with its rails.
-
-Active assets and their named source variants belong here; historical native captures live in versioned test evidence. See [exact generation and edit prompts](PROMPTS.md), [art direction](../../docs/art/DIRECTION.md), and the sibling font directory for its license. Art approval remains pending.
-
-The material renderer lights these PNGs without rewriting their pixels. Explicit UV surface directions, window/lamp masks and a procedural sky live in `src/ui/material/shaders/`. Existing baked highlights/shadows remain a limitation; broad terrain normal fields are approximations. Clouds are procedural. Prefer purpose-authored albedo/normal/emission layers for the future asset revision.
-
-## Painterly pass (3 December 2026)
-
-Active landscape/train inputs are now `hills-painted.png`, `ground-painted.png`, `train-painted.png`, plus the older `window.png`. Original `hills.png`, `ground.png`, `train.png` remain reference/provenance, not additional uploaded textures. The painted variants were edited with built-in imagegen, then inspected as layers and in the native app. Exact prompts are recorded in [PAINTERLY_PROMPTS.md](PAINTERLY_PROMPTS.md). They are generated draft assets, not handmade or owner-approved. Linear sampling and continuous cloud light replace the previous pixel presentation. Interior repaint is still outstanding.
+Earlier prompts and review notes preserve the provenance of superseded artwork. The active references and source files are kept alongside the build assets.

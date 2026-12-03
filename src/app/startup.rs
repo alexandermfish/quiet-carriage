@@ -19,7 +19,7 @@ pub fn run(options: RunOptions) -> iced::Result {
     .subscription(|app: &Carriage| {
         let keyboard = keyboard::listen().map(Message::Keyboard);
         let mut subscriptions = vec![keyboard];
-        let animated = (app.moving && !app.journey.stopped())
+        let animated = app.scenery_is_moving()
             || app.daylight.rate > 60.0
             || !app.environment.settled();
         if animated {
@@ -88,11 +88,11 @@ impl Carriage {
                 tasks: Vec::new(),
                 draft: String::new(),
                 moving: options.moving,
-                view: options.view,
                 art: ui::Artwork::load(),
                 travel: options.scene_time,
+                london: crate::scene::LondonDeparture::at_preview_distance(options.scene_time),
                 pace: 1,
-                speed: crate::motion::target(options.motion_style, options.scene_time, 2.0),
+                speed: 0.0,
                 motion_style: options.motion_style,
                 last_tick: None,
                 capture,

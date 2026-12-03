@@ -1,7 +1,16 @@
 //! Shared scene layout: stable adjacent tile boundaries and explicit material roles.
 use super::art::{Artwork, Picture};
-use crate::scene::ViewMode;
+use crate::scene::LondonDeparture;
 use iced::{Point, Rectangle, Size};
+
+const TRACK_PIXELS_PER_UNIT: f64 = 112.0;
+const LONDON_BACKDROP: u32 = 5;
+const LONDON_TRACK: u32 = 6;
+const LONDON_PLATFORM: u32 = 7;
+const FADE_TO_BLACK: u32 = 8;
+const LONDON_SHED_SPEED: f64 = 0.92;
+const LONDON_EXTENSION_WIDTH: f64 = 2048.0;
+const LONDON_BACKDROP_SEAM: f32 = 255.0;
 
 #[derive(Debug, Clone)]
 pub struct Quad {
@@ -41,8 +50,8 @@ fn strip(
 }
 pub fn layout(
     art: &Artwork,
-    view: ViewMode,
     travel: f64,
+    london: LondonDeparture,
     bounds: Size,
     weather: crate::environment::Weather,
     cloud_travel: f64,
@@ -57,13 +66,7 @@ pub fn layout(
     }];
     // Continuous logical scaling avoids the old speed jump at 800px width.
     let pixel = (bounds.width / 466.0).max(1.0);
-    let baseline = (bounds.height
-        * if view == ViewMode::Outside {
-            0.74
-        } else {
-            0.86
-        })
-    .floor();
+    let baseline = (bounds.height * 0.74).floor();
     let tile_width = 512.0 * pixel;
     for cloud in crate::environment::clouds::field(
         weather.cloud,
@@ -82,20 +85,21 @@ pub fn layout(
             opacity: cloud.opacity,
         });
     }
-    let hills_width =
-        tile_width.max(bounds.height * if view == ViewMode::Outside { 3.0 } else { 2.85 });
-    let hills_h = hills_width * art.hills.height as f32 / art.hills.width as f32;
-    strip(
-        &mut quads,
-        &art.hills,
-        bounds.width,
-        hills_width,
-        baseline - hills_h * 0.95,
-        travel * 12.0 * pixel as f64,
-        0,
-        2,
-    );
-    if view == ViewMode::Outside {
+    let track_offset = track_distance(travel);
+    let terminal_origin = f64::from(bounds.width) * 0.5 - 1320.0 + LONDON_EXTENSION_WIDTH;
+    let station_x = (terminal_origin - track_offset).floor() as f32;
+    let shed_x = (terminal_origin - track_offset * LONDON_SHED_SPEED).floor() as f32;
+    if london.countryside() {
+        strip(
+            &mut quads,
+            &art.hills,
+            bounds.width,
+            art.hills.width as f32,
+            baseline - art.hills.height as f32 * 0.86,
+            travel * 12.0 * pixel as f64,
+            0,
+            2,
+        );
         let fraction = (1.0 - art.ground.opaque_top).max(0.05);
         let width = tile_width.max(
             (bounds.height - baseline) / fraction * art.ground.width as f32
@@ -108,52 +112,140 @@ pub fn layout(
             bounds.width,
             width,
             baseline - h * art.ground.opaque_top,
-            travel * 48.0 * pixel as f64,
+            track_offset,
             1,
             3,
         );
-        quads.push(Quad {
-            rect: train_bounds(bounds, &art.train),
-            image: 2,
-            kind: 4,
-            opacity: 1.0,
-            variant: 0.0,
-            mirrored: false,
-        });
     } else {
-        let scale =
-            (bounds.width / art.window.width as f32).max(bounds.height / art.window.height as f32);
-        let size = Size::new(
-            art.window.width as f32 * scale,
-            art.window.height as f32 * scale,
+        // Keep the city behind the shed as it clears the frame. The retaining-wall
+        // cap and station masonry share the same rail-relative horizon.
+        strip(
+            &mut quads,
+            &art.london_city,
+            bounds.width,
+            art.london_city.width as f32,
+            baseline - 518.0,
+            track_offset * 0.44,
+            8,
+            LONDON_BACKDROP,
         );
-        quads.push(Quad {
-            rect: Rectangle::new(
-                Point::new(
-                    (bounds.width - size.width) * 0.5,
-                    (bounds.height - size.height) * 0.5,
-                ),
-                size,
+        place_london_layer(
+            &mut quads,
+            &art.london_shed_bays,
+            Point::new(shed_x - LONDON_EXTENSION_WIDTH as f32, baseline - 950.0),
+            6,
+            LONDON_BACKDROP,
+            0.0,
+        );
+        place_london_layer(
+            &mut quads,
+            &art.london_station,
+            Point::new(shed_x + LONDON_BACKDROP_SEAM, baseline - 950.0),
+            3,
+            LONDON_BACKDROP,
+            0.0,
+        );
+        let track_start = quads.len();
+        strip(
+            &mut quads,
+            &art.london_track,
+            bounds.width,
+            art.london_track.width as f32,
+            baseline,
+            track_offset,
+            4,
+            LONDON_TRACK,
+        );
+        for tile in &mut quads[track_start..] {
+            tile.rect.height = tile.rect.height.max(bounds.height - baseline);
+        }
+    }
+    quads.push(Quad {
+        rect: train_bounds(bounds, &art.train),
+        image: 2,
+        kind: 4,
+        opacity: 1.0,
+        variant: 0.0,
+        mirrored: false,
+    });
+    if !london.countryside() {
+        // The near coping is above rail height and in front of the running gear.
+        place_london_layer(
+            &mut quads,
+            &art.london_platform_bays,
+            Point::new(
+                station_x - art.london_platform_bays.width as f32,
+                baseline - 27.0,
             ),
-            image: 3,
-            kind: 5,
+            7,
+            LONDON_PLATFORM,
+            bounds.height,
+        );
+        place_london_layer(
+            &mut quads,
+            &art.london_platform,
+            Point::new(station_x, baseline - 27.0),
+            5,
+            LONDON_PLATFORM,
+            bounds.height,
+        );
+    }
+    let fade = london.fade();
+    if fade > 0.0 {
+        quads.push(Quad {
+            rect: Rectangle::new(Point::ORIGIN, bounds),
+            image: 0,
+            kind: FADE_TO_BLACK,
             opacity: 1.0,
-            variant: 0.0,
+            variant: fade,
             mirrored: false,
         });
     }
     quads
 }
+
+fn place_london_layer(
+    quads: &mut Vec<Quad>,
+    picture: &Picture,
+    origin: Point,
+    image: usize,
+    kind: u32,
+    viewport_bottom: f32,
+) {
+    let width = picture.width as f32;
+    if origin.x + width <= 0.0 {
+        return;
+    }
+    quads.push(Quad {
+        rect: Rectangle::new(
+            origin,
+            Size::new(width, (picture.height as f32).max(viewport_bottom - origin.y)),
+        ),
+        image,
+        kind,
+        opacity: 1.0,
+        variant: 0.0,
+        mirrored: false,
+    });
+}
+
 pub(super) fn train_bounds(bounds: Size, train: &Picture) -> Rectangle {
-    let width = (bounds.width * 0.92).floor();
-    let height = (width * train.height as f32 / train.width as f32).floor();
+    // Measured on the mechanical draft. Keep the coach at its reviewed 121px height.
+    const RIGHT_EDGE: f32 = 2074.0;
+    const WHEEL_CONTACT: f32 = 594.0;
+    let scale = (121.0_f32 / (WHEEL_CONTACT - 251.0)).min(bounds.width * 0.9 / train.width as f32);
+    let right = (bounds.width * 0.5 + 396.0).min(bounds.width - 42.0);
     Rectangle::new(
         Point::new(
-            bounds.width * 0.035,
-            ((bounds.height * 0.74).floor() - height * train.contact).floor(),
+            (right - RIGHT_EDGE * scale).floor(),
+            ((bounds.height * 0.74).floor() - WHEEL_CONTACT * scale).floor(),
         ),
-        Size::new(width, height),
+        Size::new(train.width as f32 * scale, train.height as f32 * scale),
     )
+}
+
+pub(super) fn track_distance(travel: f64) -> f64 {
+    (travel * TRACK_PIXELS_PER_UNIT).floor()
 }
 // Quantize the shared width and offset once. Rounding each origin while retaining
 // a fractional image width leaves subpixel holes or overlaps at the joins.
@@ -191,33 +283,92 @@ mod tests {
     use super::*;
 
     #[test]
-    fn material_layout_keeps_track_outside_and_stays_bounded() {
+    fn material_layout_keeps_track_and_train_in_bounds() {
         let art = Artwork::load();
         for size in [
             Size::new(760., 600.),
             Size::new(931., 987.),
             Size::new(1920., 1080.),
         ] {
-            for view in [ViewMode::Outside, ViewMode::Window] {
-                let quads = layout(
-                    &art,
-                    view,
-                    1000.,
-                    size,
-                    crate::environment::Weather::default(),
-                    0.0,
-                );
-                assert!(quads.len() < 128);
-                assert_eq!(quads.iter().any(|q| q.kind == 3), view == ViewMode::Outside);
-                assert_eq!(quads.iter().any(|q| q.kind == 4), view == ViewMode::Outside);
-                assert_eq!(quads.iter().any(|q| q.kind == 5), view == ViewMode::Window);
-                assert!(
-                    quads
-                        .iter()
-                        .all(|q| q.rect.width > 0. && q.rect.height > 0.)
-                );
-            }
+            let quads = layout(
+                &art,
+                1000.,
+                LondonDeparture::at_preview_distance(1000.),
+                size,
+                crate::environment::Weather::default(),
+                0.0,
+            );
+            assert!(quads.len() < 128);
+            assert!(quads.iter().any(|q| q.kind == 3));
+            assert!(quads.iter().any(|q| q.kind == 4));
+            assert!(
+                quads
+                    .iter()
+                    .all(|q| q.rect.width > 0. && q.rect.height > 0.)
+            );
         }
+    }
+
+    #[test]
+    fn station_platform_occludes_the_train_and_rail_then_exposes_the_urban_track() {
+        let art = Artwork::load();
+        let bounds = Size::new(1120.0, 720.0);
+        let outside = |distance| {
+            layout(
+                &art,
+                distance,
+                LondonDeparture::at_preview_distance(distance),
+                bounds,
+                crate::environment::Weather::default(),
+                0.0,
+            )
+        };
+
+        let berth = outside(0.0);
+        let track = berth.iter().position(|quad| quad.kind == LONDON_TRACK).unwrap();
+        let train = berth.iter().position(|quad| quad.kind == 4).unwrap();
+        let platform = berth
+            .iter()
+            .position(|quad| quad.kind == LONDON_PLATFORM)
+            .unwrap();
+        assert!(track < train && train < platform);
+        assert_eq!(berth[track].rect.y, (bounds.height * 0.74).floor());
+        assert!(berth[platform].rect.y < berth[track].rect.y);
+        assert!(berth[platform].rect.x <= 0.0);
+        assert!(berth[platform].rect.x + berth[platform].rect.width >= bounds.width);
+
+        let throat = outside(30.0);
+        assert!(throat.iter().any(|quad| quad.kind == LONDON_TRACK));
+        assert!(throat.iter().all(|quad| quad.kind != LONDON_PLATFORM));
+        assert!(outside(100.0).iter().all(|quad| quad.kind < LONDON_BACKDROP));
+    }
+
+    #[test]
+    fn station_passes_once_and_keeps_its_scale_at_different_window_widths() {
+        let art = Artwork::load();
+        let station = |distance, width| {
+            layout(
+                &art,
+                distance,
+                LondonDeparture::at_preview_distance(distance),
+                Size::new(width, 720.0),
+                crate::environment::Weather::default(),
+                0.0,
+            )
+            .into_iter()
+            .find(|quad| quad.image == 6 || quad.image == 3)
+        };
+        let berth = station(0.0, 1120.0).unwrap();
+        let departure = station(1.0, 1120.0).unwrap();
+        let wide = station(0.0, 1920.0).unwrap();
+        assert_eq!(
+            departure.rect.x,
+            berth.rect.x - (TRACK_PIXELS_PER_UNIT * LONDON_SHED_SPEED).ceil() as f32
+        );
+        assert_eq!(wide.rect.width, berth.rect.width);
+        assert_eq!(wide.rect.y, berth.rect.y);
+        assert!(station(50.0, 1920.0).is_none());
+        assert!(station(1000.0, 1920.0).is_none());
     }
 
     #[test]

@@ -2,6 +2,10 @@
 
 Open questions and candidate ideas for **A Quiet Carriage**. Move agreed world and character direction into the [lore](README.md), player-facing systems and pacing into the [narrative roadmap](../features/ROADMAP.md), and implementation requirements into the [technical spec](../engineering/TECHNICAL_SPEC.md). Ideas below remain proposals unless those documents adopt them.
 
+## Discovering and stocking the library
+
+One possible progression is that the traveller discovers a library carriage after enough time commuting. Its shelves have gaps where books are missing. Each town could offer books for the traveller to buy with cash after getting off the train. Bring the books back aboard to build up the collection. Some might put an earlier sighting in context or suggest a place to revisit. Discovery timing, book prices and where cash comes from are open questions.
+
 ## Earlier title explorations
 
 The game is now called **A Quiet Carriage**. These earlier alternatives remain useful references for possible service, route or chapter names. The naming direction for the railway is a service with a direction and a faraway destination; daylight and time zone crossings matter alongside the opening night-service mood.

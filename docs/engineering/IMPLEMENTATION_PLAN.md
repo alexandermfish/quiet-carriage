@@ -9,7 +9,7 @@ Ordered implementation, 3 December 2026.
 
 Station-specific board themes remain TODO. The daylight preview is an engineering/art iteration tool, not final sunset/night art or a 3D renderer.
 
-Completed in order: compact timer inspected first; wheel/rod overlay aligned and inspected next; daylight panel and debug-only doubled paces added afterward. Final validation and limitations are recorded in [the release results](testing/releases/0.1.0/RESULTS.md). No asset regeneration, engine migration or persistence was introduced.
+Completed in order: compact timer inspected first; wheel/rod overlay aligned and inspected next; daylight panel and debug-only doubled paces added afterward. Final validation and limitations are recorded in [the release results](../testing/releases/0.1.0/RESULTS.md). No asset regeneration, engine migration or persistence was introduced.
 
 ## Follow-up: material lighting, including background
 
@@ -18,7 +18,7 @@ Completed in order: compact timer inspected first; wheel/rod overlay aligned and
 3. Inspect noon/night/sunset; refine glazing masks to avoid lighting coach frames. Add normal/base-colour/emission views in the debug panel.
 4. Validate WGSL without a GPU, check mirrored normals and camera layer roles, capture the lighting states and measure CPU/RSS. Record retained-art/terrain-geometry limitations.
 
-Implemented in that order; current evidence and acceptance limits are in [results](testing/releases/0.1.0/RESULTS.md).
+Implemented in that order; current evidence and acceptance limits are in [results](../testing/releases/0.1.0/RESULTS.md).
 
 ## Parallel foundation and painterly direction — 3 December
 

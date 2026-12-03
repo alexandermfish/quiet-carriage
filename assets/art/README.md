@@ -13,7 +13,7 @@ The user’s references inform composition and visual hierarchy. No third-party 
 
 PNGs are embedded and decoded once. GPU textures are reused; horizontal UV mirroring replaces separate image copies, and mirrored normals flip X; three scenery layers pass continuously at different speeds. The train and window preserve proportions. Window excludes the near track/verge entirely; Outside displays the full bank through the lower edge. Runtime alpha-derived anchors align the exterior train with its rails.
 
-Active assets and their named source variants belong here; historical native captures live in versioned test evidence. See [exact generation and edit prompts](PROMPTS.md), [art direction](../../docs/ART_DIRECTION.md), and the sibling font directory for its license. Art approval remains pending.
+Active assets and their named source variants belong here; historical native captures live in versioned test evidence. See [exact generation and edit prompts](PROMPTS.md), [art direction](../../docs/art/DIRECTION.md), and the sibling font directory for its license. Art approval remains pending.
 
 The material renderer lights these PNGs without rewriting their pixels. Explicit UV surface directions, window/lamp masks and a procedural sky live in `src/ui/material/shaders/`. Existing baked highlights/shadows remain a limitation; broad terrain normal fields are approximations. Clouds are procedural. Prefer purpose-authored albedo/normal/emission layers for the future asset revision.
 

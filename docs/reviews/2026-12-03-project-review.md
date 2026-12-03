@@ -4,7 +4,7 @@ The current structure fits this prototype: one Cargo package, six Rust source fi
 
 ## Source and responsibilities
 
-`main.rs` parses a few diagnostic/startup options. `app.rs` owns temporary tasks, camera and motion state, window lifecycle and screenshot output. `ui/mod.rs` builds controls. `ui/art.rs` decodes embedded PNGs once, prepares horizontal variants and derives sprite anchors. `ui/scenery.rs` composes the moving scene. `lib.rs` connects these modules. The [architecture map](../ARCHITECTURE.md) describes the boundaries.
+`main.rs` parses a few diagnostic/startup options. `app.rs` owns temporary tasks, camera and motion state, window lifecycle and screenshot output. `ui/mod.rs` builds controls. `ui/art.rs` decodes embedded PNGs once, prepares horizontal variants and derives sprite anchors. `ui/scenery.rs` composes the moving scene. `lib.rs` connects these modules. The [architecture map](../engineering/ARCHITECTURE.md) describes the boundaries.
 
 There is no second frontend, local server, JS/TS build chain, webview bridge, save format, recovery journal or platform wallpaper adapter. The former webview implementation was removed. There is no runnable fallback product outside the Rust executable. Browser-target entries in a cross-platform dependency lockfile do not constitute an application browser build.
 

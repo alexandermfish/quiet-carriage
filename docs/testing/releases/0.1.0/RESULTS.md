@@ -18,7 +18,7 @@ Recorded 3 December 2026. Internal prototype candidate; owner art approval, part
 
 ## Delivered and practical limits
 
-Renderer consumes an immutable `SceneFrame`; notebook has data/local-event boundaries; pure motion module supports Calm/Rolling/Express without revising ETA. [Parallel work guide](../../../PARALLEL_DEVELOPMENT.md) names owners, integration files, contracts and focused checks. Arrivals/debug still read coordinator state and can be extracted in their own work package.
+Renderer consumes an immutable `SceneFrame`; notebook has data/local-event boundaries; pure motion module supports Calm/Rolling/Express without revising ETA. [Parallel work guide](../../../engineering/PARALLEL_DEVELOPMENT.md) names owners, integration files, contracts and focused checks. Arrivals/debug still read coordinator state and can be extracted in their own work package.
 
 Painted landscape/foreground and graphic train variants replace three active inputs; originals remain provenance. Linear sampling, continuous cloud silhouettes, smoother boiler normals and painted wheel texture rotation support the new direction. UI uses embedded serif headings and ink/paper/brass styling. Window camera still excludes rails/train. The window interior is the older artwork; clouds remain procedural drafts and terrain still mirrors/repeats. Some generated edges/material regions need further art refinement. No claim of finished Hades/Disco Elysium production quality or owner acceptance is made.
 

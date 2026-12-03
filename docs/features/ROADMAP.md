@@ -2,13 +2,15 @@
 
 A Quiet Carriage is a desktop focus timer with a world unfolding behind your work. The train view is the main surface, with a small to-do list within the carriage. Native pseudo-wallpaper hosting and any later floating companion should support that experience. It starts as an ordinary night service and slowly travels somewhere the timetable can no longer explain.
 
-The [lore](LORE.md) holds agreed setting and character direction; the [brainstorm](BRAINSTORM.md) holds open alternatives. This roadmap describes the experience and its implementation sequence.
+The [lore](../lore/README.md) holds agreed setting and character direction; the [brainstorm](../lore/BRAINSTORM.md) holds open alternatives. This roadmap describes the experience and its implementation sequence.
+
+The [guiding philosophy](../product/PHILOSOPHY.md) connects focus research, player agency, and the design of the discovery archive.
 
 ## Version 0.1: the train view first
 
 Evaluate a single Rust-native surface with Window and Outside cameras, illustrated scenery, a pause control and a small shared temporary to-do list. Use the current painterly landscape / bold semi-minimal train art direction, plain rectangular coaches and refined modern steam in sweeping side-on scenery. Verify lightweight responsiveness empirically. This checkpoint includes a temporary journey clock and optional five-minute station break, but no saving or gameplay progression. Notes do not need a separate floating or overlay view.
 
-The next technical experiment is hosting this same surface as an interactive pseudo-wallpaper. Establish placement, focus, desktop input and cleanup on Windows, macOS and one named Linux desktop/session before claiming compatibility. The [technical spec](TECHNICAL_SPEC.md) defines the current boundary. Revisit a separate floating list only if a later workflow needs one.
+The next technical experiment is hosting this same surface as an interactive pseudo-wallpaper. Establish placement, focus, desktop input and cleanup on Windows, macOS and one named Linux desktop/session before claiming compatibility. The [technical spec](../engineering/TECHNICAL_SPEC.md) defines the current boundary. Revisit a separate floating list only if a later workflow needs one.
 
 The current visual direction is painterly scenery with open atmosphere, a bold Hades-informed train and tactile literary UI. Foreground/background direction is positively reviewed; clouds are rejected and the train needs refinement. See the current handoff.
 
@@ -49,7 +51,7 @@ The larger line crosses fictional geography loosely inspired by Turkey through t
 
 ### Becoming a resident
 
-Across sustained travel, the player slowly moves from passenger to permanent resident. Everyday recognition develops into trust, and the crew increasingly involve the traveller in decisions about the train's future. In parallel, the journey changes the traveller into an unusual being with a special relationship to the train. The [lore](LORE.md) establishes this arc; the exact transformation and milestones are open.
+Across sustained travel, the player slowly moves from passenger to permanent resident. Everyday recognition develops into trust, and the crew increasingly involve the traveller in decisions about the train's future. In parallel, the journey changes the traveller into an unusual being with a special relationship to the train. The [lore](../lore/README.md) establishes this arc; the exact transformation and milestones are open.
 
 This supports a later system of aesthetic and functional choices. Personal surroundings offer an early scale of influence; alterations to the train, its capabilities and routes offer a later one. Some effects are explained when choosing, while others can emerge after further journeys. Specific upgrades, trade-offs, reversibility and hidden consequences need their own feature design and acceptance criteria before implementation.
 

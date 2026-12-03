@@ -20,4 +20,4 @@ The owner’s new painterly direction supersedes earlier pixel-art rules in AGEN
 
 ## Recommended independent next packages
 
-Use [the ownership/contracts guide](../PARALLEL_DEVELOPMENT.md): landscape/interior art; train mechanisms/art; world/weather; route sensation; notes/arrivals usability; focus pilot; platform/resource testing. Keep the core contract stable while those packages proceed. The [focus report](../research/2026-12-03-focus-and-journey.md) recommends preserving optional breaks and low interruption, then testing motion and planning cues rather than adding speculative productivity mechanics.
+Use [the ownership/contracts guide](../engineering/PARALLEL_DEVELOPMENT.md): landscape/interior art; train mechanisms/art; world/weather; route sensation; notes/arrivals usability; focus pilot; platform/resource testing. Keep the core contract stable while those packages proceed. The [focus report](../research/2026-12-03-focus-and-journey.md) recommends preserving optional breaks and low interruption, then testing motion and planning cues rather than adding speculative productivity mechanics.

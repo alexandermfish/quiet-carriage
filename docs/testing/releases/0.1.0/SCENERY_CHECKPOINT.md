@@ -2,7 +2,7 @@
 
 Recorded 3 December 2026. **Internal checkpoint; release acceptance incomplete.** Commands, native captures and process sampling: Codex. Owner art evaluation, formal user sessions and release decision remain pending.
 
-The starting train now uses a longer, lower partially cased modern-steam design following [primary-source research](../../../reviews/2026-12-03-modern-steam-reference.md). This is fictional art, not a production 5AT replica. Steam → electric → maglev remains [brainstorming](../../../BRAINSTORM.md).
+The starting train now uses a longer, lower partially cased modern-steam design following [primary-source research](../../../reviews/2026-12-03-modern-steam-reference.md). This is fictional art, not a production 5AT replica. Steam → electric → maglev remains [brainstorming](../../../lore/BRAINSTORM.md).
 
 The foreground was revised after owner feedback: the flat lawn panel is gone and the inside camera excludes the near track. The sunset image informs a later time-of-day state; daytime remains bright. “Look less AI-generated” is a standing directive for every art decision in [AGENTS.md](../../../../AGENTS.md). Art approval is still pending.
 

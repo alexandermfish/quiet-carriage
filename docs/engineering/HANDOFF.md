@@ -17,10 +17,10 @@ Foreground/background look solid: preserve the painterly direction. **Clouds are
 
 | Request | Finding / reference |
 | --- | --- |
-| Actual focus interventions | [Evidence report and pilot](research/2026-12-03-focus-and-journey.md): optional breaks, low interruption and concrete next-action planning are useful candidates. No universal ideal Pomodoro duration or app-specific focus benefit established. Nature/audio/motion claims need qualification and testing. |
-| Low-cost lighting / time / speed | [Technique research](reviews/2026-12-03-time-of-day-and-speed.md), followed by [implemented material/weather approach](reviews/2026-12-03-material-lighting.md). Reused 2D textures, analytic normals/emission and parallax avoid full 3D or hourly sprite sets. Baked painted lighting remains a limitation. |
-| Modern steam | [Primary-source review](reviews/2026-12-03-modern-steam-reference.md): functional modernization and partial streamlining can retain steam identity. Current train is fictional; improve its steam character without decorative steampunk clutter. |
-| Structure / parallel work | [Current review](reviews/2026-12-03-parallel-foundation.md). World/weather, landscape, train, UI, motion and evaluation can proceed separately once shared contracts are agreed. Train art and its UV masks belong to one work package. |
+| Actual focus interventions | [Evidence report and pilot](../research/2026-12-03-focus-and-journey.md): optional breaks, low interruption and concrete next-action planning are useful candidates. No universal ideal Pomodoro duration or app-specific focus benefit established. Nature/audio/motion claims need qualification and testing. |
+| Low-cost lighting / time / speed | [Technique research](../reviews/2026-12-03-time-of-day-and-speed.md), followed by [implemented material/weather approach](../reviews/2026-12-03-material-lighting.md). Reused 2D textures, analytic normals/emission and parallax avoid full 3D or hourly sprite sets. Baked painted lighting remains a limitation. |
+| Modern steam | [Primary-source review](../reviews/2026-12-03-modern-steam-reference.md): functional modernization and partial streamlining can retain steam identity. Current train is fictional; improve its steam character without decorative steampunk clutter. |
+| Structure / parallel work | [Current review](../reviews/2026-12-03-parallel-foundation.md). World/weather, landscape, train, UI, motion and evaluation can proceed separately once shared contracts are agreed. Train art and its UV masks belong to one work package. |
 
 ## Next, in order
 
@@ -32,7 +32,7 @@ Foreground/background look solid: preserve the painterly direction. **Clouds are
 
 ## Checkpoint evidence and limits
 
-Linux release build, formatting, warning-free Clippy and **30 tests pass**; six native captures inspected. Short samples: about **97 MiB RSS**, paused clock **0.5%**, Rolling **10.0%**, Express **10.2%** of one CPU core. These are screening results, not all-day/low-end acceptance. [Versioned results](testing/releases/0.1.0/RESULTS.md).
+Linux release build, formatting, warning-free Clippy and **30 tests pass**; six native captures inspected. Short samples: about **97 MiB RSS**, paused clock **0.5%**, Rolling **10.0%**, Express **10.2%** of one CPU core. These are screening results, not all-day/low-end acceptance. [Versioned results](../testing/releases/0.1.0/RESULTS.md).
 
 Native Windows/macOS and participant testing have not run. Windows GNU cross-check is blocked locally by missing MinGW C compiler for `ring`; native CI matrix is configured. Clouds remain rejected; train needs refinement. No persistence, desktop wallpaper host, audio, progression/upgrades, route map or space travel is delivered; lore/brainstorm entries are not shipped features.
 

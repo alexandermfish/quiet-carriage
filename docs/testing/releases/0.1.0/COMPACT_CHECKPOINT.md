@@ -1,6 +1,6 @@
 # 0.1.0 compact board / train animation / daylight development results
 
-Recorded 3 December 2026. Internal prototype, not an accepted platform release. Work followed [the ordered plan](../../../IMPLEMENTATION_PLAN.md): compact board, train mechanism, daylight development tools, validation. Debug is currently on by default and can be disabled with `--no-dev`.
+Recorded 3 December 2026. Internal prototype, not an accepted platform release. Work followed [the ordered plan](../../../engineering/IMPLEMENTATION_PLAN.md): compact board, train mechanism, daylight development tools, validation. Debug is currently on by default and can be disabled with `--no-dev`.
 
 ## Current candidate
 

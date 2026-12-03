@@ -2,7 +2,7 @@
 
 ## Current checkpoint: two illustrated views, responsive first
 
-The geometric carriage was rejected for its art and reported unresponsive. The current visual direction is painterly backgrounds, a bold semi-minimal train informed by Hades, and tactile literary UI informed by Disco Elysium/Hades, with long rectangular carriages. The starting train is now steam-powered, with later electrification/maglev kept in brainstorming; the runtime should be lightweight and responsive, with Slay the Spire as an intent reference. See [art direction](ART_DIRECTION.md) and the measurable [performance contract](testing/PERFORMANCE.md). Do not call the renderer lightweight without release-build measurements.
+The geometric carriage was rejected for its art and reported unresponsive. The current visual direction is painterly backgrounds, a bold semi-minimal train informed by Hades, and tactile literary UI informed by Disco Elysium/Hades, with long rectangular carriages. The starting train is now steam-powered, with later electrification/maglev kept in brainstorming; the runtime should be lightweight and responsive, with Slay the Spire as an intent reference. See [art direction](../art/DIRECTION.md) and the measurable [performance contract](../testing/PERFORMANCE.md). Do not call the renderer lightweight without release-build measurements.
 
 Provide two explicit cameras in the same native Rust/Iced surface:
 
@@ -15,7 +15,7 @@ Use original restrained painterly environment/foreground assets, decoded once in
 
 Rust owns input, layout, drawing and application state; Cargo is the only build system. No JS/TS, HTML/CSS, webview shell, preview server or browser tooling. Embed fonts and bounded PNG assets. Use native window controls and Ctrl+Q/Cmd+Q. No saving, recovery system or gameplay progression. A separate monotonic journey clock drives the arrivals board; see [the checkpoint](STEP_ONE.md) for its stop/continue and ETA-revision rules.
 
-Acceptance requires actual release-build runs in both cameras, input/camera/task/resize/exit checks, and CPU/memory measurements while moving and paused. A still capture and state tests are insufficient. Use the [0.1.0 plan](testing/releases/0.1.0/PLAN.md).
+Acceptance requires actual release-build runs in both cameras, input/camera/task/resize/exit checks, and CPU/memory measurements while moving and paused. A still capture and state tests are insufficient. Use the [0.1.0 plan](../testing/releases/0.1.0/PLAN.md).
 
 Windows, macOS and Linux are intended targets with native CI. Native builds and runtime checks are required before compatibility claims. Configured workflows or Linux cross-checks do not establish Windows/Mac runtime behavior.
 
@@ -29,7 +29,7 @@ A floating foreground list can be reconsidered later if useful. It is not requir
 
 ## Later session behavior
 
-The [narrative roadmap](NARRATIVE_ROADMAP.md) describes future focus legs. Starting a leg enables opted-in site blocking. Arrival releases it immediately for the five-minute break. If the break ends before departure, blocking stays off. Introduce persistence when unfinished work and discoveries need to survive restarts, with a separately tested data contract.
+The [narrative roadmap](../features/ROADMAP.md) describes future focus legs. Starting a leg enables opted-in site blocking. Arrival releases it immediately for the five-minute break. If the break ends before departure, blocking stays off. Introduce persistence when unfinished work and discoveries need to survive restarts, with a separately tested data contract.
 
 Any future browser integration needs an explicit design decision. Session expiry must prevent a lost connection leaving sites blocked indefinitely. There is no browser integration or blocking in this checkpoint.
 

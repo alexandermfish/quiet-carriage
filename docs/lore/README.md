@@ -1,8 +1,12 @@
 # A Quiet Carriage — lore
 
-This document holds agreed world and character direction. Use the [brainstorm](BRAINSTORM.md) for alternatives and unresolved explanations, the [narrative roadmap](NARRATIVE_ROADMAP.md) for player-facing systems and pacing, and the [technical spec](TECHNICAL_SPEC.md) for implementation requirements. A premise being settled here does not assign it to the next release.
+This document holds agreed world and character direction. Use the [brainstorm](BRAINSTORM.md) for alternatives and unresolved explanations, the [narrative roadmap](../features/ROADMAP.md) for player-facing systems and pacing, and the [technical spec](../engineering/TECHNICAL_SPEC.md) for implementation requirements. A premise being settled here does not assign it to the next release.
 
 The game is called **A Quiet Carriage**. The train can have its own name, spoken by the crew and painted on its side. **Here Comes Morning** is the current prototype name for the train; its final name remains open.
+
+## Story principles
+
+Start with a railway people rely on. Its routines, ordinary labour and recurring faces give strange events something to disturb. Let the traveller learn through encounters, objects and conflicting recollections. Give discoveries human stakes and leave space for uncertainty. Returning after time away should feel like returning to a place that remembers you.
 
 ## A place to stay
 
@@ -72,5 +76,7 @@ Bellweather and the reservoir branch belong to the planned early gameplay slice.
 ## Earth counterparts and the travelling sky
 
 The train initially travels through a fictional terrestrial world. A region may have a real Earth counterpart for its sky, season and weather without copying that country's geography exactly. The England counterpart uses London; the Italy counterpart uses Rome. Other counterpart pairs will use their capitals when added.
+
+See the [city and stop mapping](CITY_MAPPING.md) for the shared environmental anchors and proposed place assignments.
 
 This correspondence is an environmental anchor, not a literal scale constraint. The expanding world and longer journeys can retain those weather/astronomy anchors independently of how distance changes. A later departure into space can replace the Earth sky/weather rules. That later setting remains a creative direction, not current implemented progression. Fictional country names and the route sequence are not settled by the debug labels.

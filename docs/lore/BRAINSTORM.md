@@ -1,6 +1,6 @@
 # Game brainstorm
 
-Open questions and candidate ideas for **A Quiet Carriage**. Move agreed world and character direction into the [lore](LORE.md), player-facing systems and pacing into the [narrative roadmap](NARRATIVE_ROADMAP.md), and implementation requirements into the [technical spec](TECHNICAL_SPEC.md). Ideas below remain proposals unless those documents adopt them.
+Open questions and candidate ideas for **A Quiet Carriage**. Move agreed world and character direction into the [lore](README.md), player-facing systems and pacing into the [narrative roadmap](../features/ROADMAP.md), and implementation requirements into the [technical spec](../engineering/TECHNICAL_SPEC.md). Ideas below remain proposals unless those documents adopt them.
 
 ## Earlier title explorations
 
@@ -28,11 +28,11 @@ Give the railway a believable geography early. Let stranger names come from thin
 | **Aster Coast** | White cliffs in the afternoon. On a night run, the lighthouse beam passes through the carriage. |
 | **Yesterday Platform** | A pencilled name for a siding that only appears on journeys crossing the date line. |
 
-The [lore](LORE.md) now settles the setting direction: fictional geography loosely inspired by Turkey through to western Europe, with a partly visible, partly hidden railway map. Exact station placement, regional references and the map layout remain open.
+The [lore](README.md) now settles the setting direction: fictional geography loosely inspired by Turkey through to western Europe, with a partly visible, partly hidden railway map. Exact station placement, regional references and the map layout remain open.
 
 ## The traveller's residency and changing nature
 
-The settled premise is in [the lore](LORE.md): the traveller slowly becomes a permanent resident, is changed by sustained travel, and is increasingly trusted with the train's future. Aesthetic choices can also affect capabilities and routes. The following questions are still open:
+The settled premise is in [the lore](README.md): the traveller slowly becomes a permanent resident, is changed by sustained travel, and is increasingly trusted with the train's future. Aesthetic choices can also affect capabilities and routes. The following questions are still open:
 
 - What everyday moments make the progression from passenger to resident feel convincing? A kept seat, somewhere to leave possessions, or being included in a discussion about a repair are possible signals.
 - What sort of being does the traveller become? Does living aboard change their relationship to time or make them an anchor for the train between worlds? These are alternative explanations, not established powers.

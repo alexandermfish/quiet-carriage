@@ -1,47 +1,13 @@
 # A Quiet Carriage
 
-[Current handoff, research summary and next priorities](docs/HANDOFF.md).
-
-A native Rust train companion with two illustrated cameras: **Outside** shows the train in its landscape; **Window** looks out from inside the carriage. A small temporary to-do list is shared between them.
+A desktop focus timer and an illustrated railway that grows stranger as you travel.
 
 ## Run
 
-Install Rust stable (minimum 1.88), then:
+Install stable Rust, then run:
 
 ```sh
 cargo run --release --locked
 ```
 
-Choose **Window** or **Outside** at the top. Add a task with Enter or **+** and tick it on the paper list. **Pause scenery** stops decorative motion. Quit with native controls or Ctrl+Q (Cmd+Q on macOS). **Tasks last only for this visit.** There is no saving. The arrivals board is a journey timer: depart, revise ETA with −/+ in five-minute steps, and choose to stop for a five-minute break or continue without one. Custom leg lengths accept 1–240 minutes; during travel they configure the next leg. Hover the compact destination/clock plaque for controls; click it or press F2 to pin them open. Debug mode is on by default: the Dev panel (F3) contains the pace selector and a world-time scrubber with freeze/accelerated playback. Paces are 1.2×, 2× and 3.2×—double their earlier values—and affect scenery/wheel motion only. `--no-dev` hides debug tools. The scene now uses directional material lighting, a generated sky/cloud field, illuminated train windows and a headlamp. The debug panel can inspect surface directions, base colour and light masks. Existing colour art still contains painted shading; terrain directions are broad approximations, and cast shadows are not implemented.
-
-The previous geometric prototype was rejected for appearance and reported unresponsive. The replacement uses original fine-pixel assets decoded once and composited with Iced's GPU renderer. It needs a working Vulkan, Metal, Direct3D or OpenGL adapter; actual performance results belong in the versioned evidence, not this architectural claim. See the [performance contract](docs/testing/PERFORMANCE.md).
-
-This remains one ordinary native window. Actual desktop wallpaper placement is a later platform-integration step; no separate floating notes surface is required.
-
-Linux needs Iced's native Wayland/X11 libraries, including xkbcommon. Debian/Ubuntu builds need `libxkbcommon-dev` and `libwayland-dev`. Windows and macOS use native window systems. All three are intended targets; native Windows/Mac runtime checks remain pending. No JavaScript tooling, webview or local server is involved.
-
-## Verify
-
-```sh
-cargo fmt --all -- --check
-cargo clippy --locked --all-targets -- -D warnings
-cargo test --locked --all-targets
-cargo build --release --locked
-cargo run --release --locked -- --capture /tmp/quiet-carriage.png
-```
-
-Rust tests cover tasks, camera/state independence, pause/resume and asset alpha/resolution. Use `--paused --scene-time 67` with capture to inspect a later scrolling position without waiting. Capture both cameras with `--view outside` or `--view window`; use `--paused` for an idle measurement. `--capture PATH` needs a graphical desktop and exits after capturing. Neither unit tests nor a still image prove native input responsiveness. Use the [acceptance plan](docs/testing/releases/0.1.0/PLAN.md).
-
-Read [what we have](docs/STEP_ONE.md), [the architecture](docs/ARCHITECTURE.md), [the project review](docs/reviews/2026-12-03-project-review.md) and [the technical spec](docs/TECHNICAL_SPEC.md). [Lore](docs/LORE.md) holds agreed world direction, the [roadmap](docs/NARRATIVE_ROADMAP.md) describes the later experience, and [brainstorm](docs/BRAINSTORM.md) keeps open ideas. Testing policy and versioned evidence live [here](docs/testing/README.md).
-
-Development examples: `cargo run --release -- --dev --day-hour 18 --day-rate 600`; use `--day-rate 0` to freeze time. Default world time is frozen at noon. `--board-controls` pins timer controls for diagnostic captures. See the [ordered plan](docs/IMPLEMENTATION_PLAN.md) and [current results](docs/testing/releases/0.1.0/RESULTS.md).
-
-The debug panel has **World / Weather / Render** tabs. World cycles fictional daylight, England ↔ London and Italy ↔ Rome. Real capitals use seasonal daylight and approximate lunar positions, with optional current conditions. Weather shows live/stale/offline status and offers explicit preview presets; Render holds pace, surface-normal/base-colour/emission views and sun shafts. `--place london|rome` selects a capital; `--weather-preview clear|overcast|rain` forces offline weather. `--weather-probe --place london` fetches one snapshot and exits. World-time acceleration does not forecast future weather.
-
-Weather data: [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); prototype/public endpoint terms apply. Astronomy is approximate, suitable for scene presentation. See [the material/weather implementation note](docs/reviews/2026-12-03-material-lighting.md).
-
-## Current development direction
-
-Painterly backgrounds, a bold semi-minimal train and tactile literary UI supersede the old pixel-art target. See [art direction](docs/ART_DIRECTION.md). Calm / Rolling / Express journey feel is available in the arrivals controls, independently of ETA; `--motion calm|rolling|express` selects it at launch. Debug pace remains a separate diagnostic setting.
-
-[Parallel development contracts](docs/PARALLEL_DEVELOPMENT.md) define separate world, journey, motion, train, landscape, notes, UI and renderer work areas. [Focus research and evaluation plan](docs/research/2026-12-03-focus-and-journey.md) separates published findings from our product hypotheses.
+See the [documentation index](docs/README.md) for platform setup, controls, feature plans, visual references, lore and testing.

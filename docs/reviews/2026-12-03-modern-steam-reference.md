@@ -16,4 +16,4 @@ Keep the starting train steam-powered with plain rectangular white/blue coaches.
 
 This is an original fictional compact interpretation, not a reproduction of the 5AT's wheel arrangement, tender or technical specification. Do not present it as mechanically certified or copy a manufacturer's livery or logo. It must still pass the owner's standing instruction to look less AI-generated at native in-app scale.
 
-Possible future electrification and maglev belong in [brainstorm](../BRAINSTORM.md). They are not required upgrades. The current reference pass adds no fuel system, technology unlock, performance statistic or new gameplay mechanic.
+Possible future electrification and maglev belong in [brainstorm](../lore/BRAINSTORM.md). They are not required upgrades. The current reference pass adds no fuel system, technology unlock, performance statistic or new gameplay mechanic.

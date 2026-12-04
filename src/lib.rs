@@ -8,4 +8,5 @@ mod journey;
 
 pub mod motion;
 pub mod notes;
+pub mod route;
 pub mod scene;

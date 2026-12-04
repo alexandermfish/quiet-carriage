@@ -1,0 +1,2 @@
+# Only art_packet.py needs an external package; the coordinator/cleanup use stdlib.
+Pillow>=10,<14

@@ -80,6 +80,7 @@ impl shader::Primitive for Primitive {
                 &self.art.london_shed_bays,
                 &self.art.london_platform_bays,
                 &self.art.london_city,
+                &self.art.fields,
             ] {
                 let size = wgpu::Extent3d {
                     width: picture.width,

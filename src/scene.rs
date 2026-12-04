@@ -27,8 +27,8 @@ impl LondonDeparture {
         } else {
             1.0
         };
-        self.city_seconds = (self.city_seconds + seconds * city_fraction)
-            .min(CITY_DURATION + 2.0 * FADE_DURATION);
+        self.city_seconds =
+            (self.city_seconds + seconds * city_fraction).min(CITY_DURATION + 2.0 * FADE_DURATION);
     }
 
     pub fn countryside(self) -> bool {

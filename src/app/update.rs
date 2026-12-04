@@ -21,6 +21,10 @@ impl Carriage {
                 self.station_pinned = !self.station_pinned;
                 Task::none()
             }
+            Message::ToggleRouteMap => {
+                self.map_open = !self.map_open;
+                Task::none()
+            }
             Message::ClockTick(now) => {
                 self.journey.tick(now);
                 if self.journey.stopped() {
@@ -36,6 +40,14 @@ impl Carriage {
                 Task::none()
             }
             Message::Depart => {
+                if matches!(
+                    self.journey.phase,
+                    crate::journey::Phase::Ready
+                        | crate::journey::Phase::Decision
+                        | crate::journey::Phase::AtStation
+                ) {
+                    self.scenic_stop = crate::motion::ScenicStop::default();
+                }
                 self.journey.depart(Instant::now());
                 self.last_tick = None;
                 Task::none()
@@ -52,6 +64,7 @@ impl Carriage {
             Message::ResetTimer => {
                 self.journey.reset();
                 self.speed = 0.0;
+                self.scenic_stop = crate::motion::ScenicStop::default();
                 self.last_tick = None;
                 Task::none()
             }
@@ -109,6 +122,13 @@ impl Carriage {
                 self.last_tick = None;
                 Task::none()
             }
+            Message::ToggleScenicStop => {
+                if self.journey.phase == crate::journey::Phase::Travelling && self.moving {
+                    self.scenic_stop.toggle(self.speed);
+                    self.last_tick = None;
+                }
+                Task::none()
+            }
             Message::Tick(now) => {
                 self.daylight.tick(now);
                 self.environment.tick(
@@ -128,16 +148,32 @@ impl Carriage {
                             self.travel,
                             [1.2, 2.0, 3.2][self.pace] * self.journey.scenery_pace(now),
                         );
-                        self.speed += (target - self.speed) * (delta * 0.8);
+                        self.speed = self.scenic_stop.advance(self.speed, target, delta);
                         let previous_travel = self.travel;
                         self.travel += delta * self.speed;
-                        self.london.advance(previous_travel, self.travel, delta);
+                        if self.travel > previous_travel {
+                            self.london.advance(previous_travel, self.travel, delta);
+                        }
                     }
                     self.last_tick = Some(now);
                 }
                 Task::none()
             }
             Message::Quit => iced::exit(),
+            Message::Keyboard(keyboard::Event::KeyPressed {
+                key: keyboard::Key::Named(keyboard::key::Named::F4),
+                ..
+            }) => {
+                self.map_open = !self.map_open;
+                Task::none()
+            }
+            Message::Keyboard(keyboard::Event::KeyPressed {
+                key: keyboard::Key::Named(keyboard::key::Named::Escape),
+                ..
+            }) if self.map_open => {
+                self.map_open = false;
+                Task::none()
+            }
             Message::Keyboard(keyboard::Event::KeyPressed {
                 key: keyboard::Key::Named(keyboard::key::Named::F3),
                 ..

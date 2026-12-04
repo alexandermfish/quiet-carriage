@@ -1,9 +1,22 @@
+// Join quiet source-edge zones in the same orientation. Premultiplied blending
+// avoids introducing colour from transparent pixels at the overlapping skyline.
+fn landscape_texel(uv: vec2<f32>) -> vec4<f32> {
+    let overlap = 0.12;
+    let x = overlap + uv.x * (1. - overlap);
+    let a = textureSample(colour, nearest_sampler, vec2(x, uv.y));
+    let b = textureSample(colour, nearest_sampler, vec2(x - (1. - overlap), uv.y));
+    let weight = smoothstep(1. - overlap, 1., x);
+    let alpha = mix(a.a, b.a, weight);
+    let premultiplied = mix(a.rgb * a.a, b.rgb * b.a, weight);
+    return vec4(premultiplied / max(alpha, 0.0001), alpha);
+}
 @fragment fn fragment(in: Vertex) -> @location(0) vec4<f32> {
     let light=lighting(); let kind=u32(in.material.x);
     if kind==0u { if world.debug.x==3. { return vec4(0.,0.,0.,1.); } return vec4(sky(in.screen,light),1.); }
     if kind==8u { return vec4(0., 0., 0., in.material.w); }
     if kind==1u { let cloud=cloud_material(in.uv,in.material.w,light); return vec4(cloud.rgb,cloud.a*in.material.y); }
     var texel=textureSample(colour,nearest_sampler,in.uv);
+    if kind==9u || kind==10u { texel=landscape_texel(in.uv); }
     if kind==4u { texel=mechanical_drivers(in.uv,texel); }
     if texel.a<0.01 { discard; }
     var normal=vec3(0.,0.,1.); var albedo=texel.rgb; var emission=0.;
@@ -15,6 +28,10 @@
         normal=normalize(vec3(0.,-0.8,0.6));
         if in.uv.y>0.72 { normal=normalize(vec3(sin(in.uv.x*18.85)*0.18,-0.35,0.93)); }
     }
+    // Layer-specific broad planes avoid the former periodic sine-shaped relighting
+    // of a complete painting. True terrain normals/shadow geometry are future work.
+    if kind==9u { normal=normalize(vec3(0.,-0.35,0.94)); }
+    if kind==10u { normal=normalize(vec3(0.,-0.65,0.76)); }
     if kind==4u { normal=train_normal(in.uv); emission=train_emission(in.uv); }
     if kind==6u || kind==7u { normal=normalize(vec3(0.,-0.72,0.70)); }
     normal.x *= in.material.y;

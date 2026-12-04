@@ -8,7 +8,7 @@ Use the production guide for per-layer deliverables, generation briefs, panel re
 
 | Draw order | Layer | What goes in it |
 | --- | --- | --- |
-| 1 | **Sky** | Runtime sky colour, sun, moon and generated clouds. It continues over scenery joins and responds to weather and time. |
+| 1 | **Sky** | Runtime sky colour, sun and moon. Current clouds are procedural and rejected; the proposed replacement selects authored painterly cloud assets by regional weather. Sky continues over scenery joins and responds to weather and time. [Cloud brief](CLOUD_LIBRARY_PROPOSAL.md). |
 | 2 | **Far background** | Distant hills, mountains or a skyline. Separate art with clear alpha above the horizon. It drifts slowly. |
 | 3 | **Background** | Mid-distance terrain, water, streets, buildings and distinct landmarks. Keep skyline openings transparent where the far background should show. Position a named landmark once along the route. |
 | 4 | **Track bed** | Rail, sleepers, ballast and the supporting bank or platform share one repeatable strip. Use transparent space above the rail. Keep the ground continuous from the ballast to the bottom of the view. |
@@ -64,6 +64,8 @@ Treat the route as one continuous view. Start at the station, let the town pass 
 On Reservoir Branch, Bellweather's outskirts give way to broad stretches of fields, hedgerows and wooded hills. Let this countryside carry most of the leg. Open onto water later, then reveal the dam once at a narrow part of the valley. Set both abutments into continuous land on opposite banks. Carry each landform into the adjoining panels so the banks remain legible as the dam enters and leaves the crop. Show the impounded water and a lower outflow where the viewing angle allows.
 
 Keep distinctive landmarks and strange sightings out of the repeating countryside. Place them at finite route positions and leave long intervals of ordinary travel between them. A quiet leg is a valid outcome. Pause, camera switches and viewport resizing preserve the crossing in progress. See the [Reservoir Branch review](RESERVOIR_BRANCH_REVIEW.md) for the physical blockout and full-leg checks.
+
+Random scenic events typically last five minutes. Put much of the landscape far from the railway and use slow, continuous parallax so the view can linger. Plan finite plate coverage for that full viewing time, including the widest crop and supported pace changes. Entrance and departure belong to the same physical landscape. The proposed [route timeline](../features/ROUTE_TIMELINE.md) supplies progress between stations and event timing; its general scheduler is not yet implemented.
 
 Start each station brief with one real place and a few specific traits worth carrying over. Record a source for building material, roof and street forms, and how the buildings sit in their terrain. Make the fictional town's arrangement and distinguishing landmark original. For a **Bellweather study**, Bath suggests pale limestone terraces following the contours of a green valley. Give Bellweather a particular street running down to a small bridge and vary massing around that street. Use selective window and chimney marks so the town has a clear focal group at screen size. [Bath World Heritage Site](https://www.bathworldheritage.org.uk/bath-world-heritage)
 

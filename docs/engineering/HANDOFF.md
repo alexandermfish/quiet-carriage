@@ -1,6 +1,26 @@
 # Development handoff
 
-## Current checkpoint · 4 December 2026
+## Scheduled continuation · 4 December 2026
+
+At the owner's request to leave the project working for a few hours, a local current-chat scheduled continuation is active: `quiet-carriage-bounded-pipeline-pass`, every 15 minutes for at most 12 scheduled continuations. Its work window ends at **04:20 Europe/London on 4 December 2026**. The desktop app and machine must stay running. This is a scheduler invoking the agent session; the repository ledger itself still does not execute models.
+
+The validated [pass plan](../../tools/loops/asset-pipeline-pass.json) is initialized at `test-results/loops/asset-pipeline-pass-2026-12-04`. It permits four tasks and two attempts each: a production-manifest validator, one existing downland-set runtime binding, a Lille regional brief with no generations, and a small daylight cloud-family review packet capped at three candidates plus one repair. The first task is pending for the scheduled runner. The older first-journey run and its completed evidence remain unchanged.
+
+Follow `tools/loops/SKILL.md`. Preserve the current working tree, work serially, verify actual outputs and stop for owner art decisions while allowing independent tasks to proceed. No bulk generation, active-cloud replacement, asset deletion, roadmap expansion, editor installation, subagents, commits or pushes are included. Stop early when remaining work is complete, owner-gated or blocked; record evidence and disable the scheduled continuation when finished or expired. Permission/tool limitations must be recorded rather than bypassed. This entry records setup, not a claim that the four tasks have run.
+
+## Current checkpoint · 4 December 2026 · route foundations and loops
+
+The first playable direction is now **London → Lille**, superseding the earlier Bellweather prototype endpoint. A JSON [map file](../features/ROUTE_MAP.md) supplies place names, real-city/asset-set mappings and directed links per universe. The board and optional F4/Esc progress diagram read an owned selected leg. A later-universe fixture proves an inserted station can replace a direct connection; production still contains only the direct route.
+
+Scenic stopping now brakes over four moving seconds and resumes gradually without changing the focus deadline. Progress stays monotonic through ETA revisions. A pure five-minute event timer is tested; live event scheduling and new event artwork remain unimplemented. [Current checkpoint and verification limits](../testing/releases/0.1.0/ROUTE_MECHANICS_CHECKPOINT.md).
+
+[Development loops](LOOPS.md) coordinate bounded research, Rust mechanics, owner-reviewed artwork and rejected-draft cleanup within the current agent session. They do not run unattended after that session ends. The first run is bounded to its two started tasks. Subsequent feedback on its capture prompted two generated country depth drafts and a renderer correction: no mirrored ridge, independent far/middle travel and same-orientation edge overlaps. Originals and exact prompts are retained; no new art is owner-approved and no project assets were deleted.
+
+Next work is a native depth/seam review, then the missing Lille regional brief/destination composition packet, owner selection, arrival integration and full native ride/resize/accessibility testing. The direct trip is not yet polished. Read the [artwork management and precise-editing assessment](../art/ARTWORK_TOOLING_REVIEW.md) before adding tools: the checkout currently contains flattened PNG art without layered masters. The [Octopath/Spiritfarer comparison](../art/DEPTH_LIGHTING_REVIEW.md) proposes one measured lighting scene. [Proposed improvements](../features/PROPOSED_IMPROVEMENTS.md) remain outside the roadmap, including a weather-informed authored cloud library; no encounter, upgrade, cloud-library or universe-progression runtime was added.
+
+The [pipeline review](../reviews/2026-12-04-asset-pipeline.md) recommends proving one editable repair/export/native-review path before producing the whole Lille kit. The [cloud brief](../art/CLOUD_LIBRARY_PROPOSAL.md) records actual inspection of the Reservoir and downland studies: large sculpted painterly banks, broad warm/cool planes and deliberate empty sky. Current clouds do not meet that target.
+
+## Previous checkpoint · 4 December 2026 · London exit
 
 ### Next
 

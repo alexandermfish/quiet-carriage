@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "default_universe": 0,
+  "places": {
+    "london": {"name": "London", "real_city": "london", "station_assets": "london-station"},
+    "lille": {"name": "Lille", "real_city": "lille", "station_assets": "lille-station"}
+  },
+  "asset_sets": {
+    "london-station": {"manifest": "docs/art/regions/london/assets.toml", "status": "playable-draft"},
+    "lille-station": {"manifest": "docs/art/regions/lille/assets.toml", "status": "planned"},
+    "london-lille-country": {"manifest": "docs/art/regions/interludes/london-lille/assets.toml", "status": "planned"}
+  },
+  "links": {
+    "london-lille": {"from": "london", "to": "lille", "scenery_assets": "london-lille-country"}
+  },
+  "universes": {
+    "0": {"links": ["london-lille"], "default_leg": "london-lille"}
+  }
+}

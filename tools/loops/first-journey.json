@@ -1,0 +1,39 @@
+{
+  "objective": "Establish bounded project loops and begin one complete, quiet station-to-station journey.",
+  "max_tasks": 2,
+  "max_attempts": 2,
+  "tasks": [
+    {
+      "id": "focus-contract",
+      "workflow": "research",
+      "objective": "Turn the existing focus evidence and owner direction into an implementable first-journey contract. Separate supported findings from hypotheses, including slow five-minute scenery and voluntary scenic stops.",
+      "depends_on": [],
+      "context": ["docs/product/PHILOSOPHY.md", "docs/research/2026-12-03-focus-and-journey.md", "docs/features/ROUTE_TIMELINE.md"],
+      "outputs": ["docs/features/FOCUS_MECHANICS.md"]
+    },
+    {
+      "id": "journey-mechanics",
+      "workflow": "mechanics",
+      "objective": "Implement a small two-point London–Lille progress map with configurable place/link/universe data and gradual scenic braking/resuming. Preserve focus deadline independence and integrated distance. Establish pure route/event timing rules with tests; mark unimplemented scenic artwork and native checks honestly.",
+      "depends_on": ["focus-contract"],
+      "context": ["docs/features/FOCUS_MECHANICS.md", "docs/features/ROUTE_MAP.md", "docs/engineering/PARALLEL_DEVELOPMENT.md"],
+      "outputs": ["src/route.rs", "docs/testing/releases/0.1.0/ROUTE_MECHANICS_CHECKPOINT.md"]
+    },
+    {
+      "id": "station-studies",
+      "workflow": "artwork",
+      "objective": "Research Lille and its international station approach, create its regional profile/asset brief and prepare three destination composition studies for the direct London–Lille trip. Use official references, retain prompts and prepare a numbered curation packet; do not replace active assets.",
+      "depends_on": ["focus-contract"],
+      "context": ["docs/features/ROUTE_MAP.md", "docs/art/regions/README.md", "docs/art/SCENERY_ASSET_PRODUCTION.md"],
+      "outputs": ["docs/art/regions/lille/city.toml", "docs/art/regions/lille/ASSET_GENERATION.md", "docs/art/regions/lille/assets.toml", "assets/art/drafts/curation/lille/batch-001/batch.json", "assets/art/drafts/curation/lille/batch-001/review.png", "assets/art/drafts/curation/lille/batch-001/PROMPTS.md"]
+    },
+    {
+      "id": "rejected-drafts",
+      "workflow": "cleanup",
+      "objective": "After owner curation, prepare a reference-aware cleanup plan for explicitly rejected station-study files. Apply deletion only when the user's instruction authorizes it.",
+      "depends_on": ["station-studies"],
+      "context": ["assets/art/drafts/curation/lille/batch-001/batch.json"],
+      "outputs": []
+    }
+  ]
+}

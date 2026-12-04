@@ -17,9 +17,9 @@ pub fn view(app: &Carriage) -> Element<'_, Message> {
         journey.display()
     };
     let destination = if journey.phase == Phase::Break {
-        "Bellweather · break"
+        format!("{} · break", app.route.to.name)
     } else {
-        "Bellweather"
+        app.route.to.name.clone()
     };
     let display = button(
         row![
@@ -52,8 +52,29 @@ pub fn view(app: &Carriage) -> Element<'_, Message> {
         },
         ..Default::default()
     });
-    let expanded = app.station_hovered || app.station_pinned;
+    let expanded = app.station_hovered || app.station_pinned || app.map_open;
     let mut panel = column![].spacing(0).width(250);
+    if app.map_open {
+        panel = panel.push(
+            container(super::route_map::view(
+                &app.route.from.name,
+                &app.route.to.name,
+                journey.progress(),
+                app.scenic_stop.held(),
+            ))
+            .padding(10)
+            .width(250)
+            .style(|_| container::Style {
+                background: Some(iced::color!(0xf4efdf).into()),
+                border: Border {
+                    color: iced::color!(0xb79963),
+                    width: 1.0,
+                    radius: 2.0.into(),
+                },
+                ..Default::default()
+            }),
+        );
+    }
     if expanded {
         let controls = match journey.phase {
             Phase::Decision => row![
@@ -129,6 +150,31 @@ pub fn view(app: &Carriage) -> Element<'_, Message> {
                     text(status).size(10).color(MUTED),
                     revisions,
                     controls,
+                    row![
+                        button(
+                            text(if app.scenic_stop.requested() {
+                                "Resume ride"
+                            } else {
+                                "Stop to look"
+                            })
+                            .size(11)
+                        )
+                        .padding([6, 9])
+                        .on_press_maybe(
+                            (journey.phase == Phase::Travelling && app.moving)
+                                .then_some(Message::ToggleScenicStop)
+                        )
+                        .style(plain_button),
+                        action(
+                            if app.map_open {
+                                "Close map · F4"
+                            } else {
+                                "Route map · F4"
+                            },
+                            Message::ToggleRouteMap
+                        ),
+                    ]
+                    .spacing(5),
                     row![
                         action(
                             if app.moving {

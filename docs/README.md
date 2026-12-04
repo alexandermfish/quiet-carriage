@@ -2,6 +2,12 @@
 
 Choose the area you are working on.
 
+[Proposed improvements](features/PROPOSED_IMPROVEMENTS.md) are separate from the roadmap. The [artwork tooling review](art/ARTWORK_TOOLING_REVIEW.md) assesses generation, precise editing and asset management before further tooling is selected.
+
+The [depth, lighting and effects review](art/DEPTH_LIGHTING_REVIEW.md) records the Octopath Traveler / Spiritfarer comparison and a proposed measured experiment.
+
+The [asset pipeline review](reviews/2026-12-04-asset-pipeline.md) assesses what can safely run today and the missing bridge from studies to editable production assets. The [cloud brief](art/CLOUD_LIBRARY_PROPOSAL.md) records the inspected painterly reference target.
+
 | Area | Start here |
 | --- | --- |
 | Features and controls | [Feature guide](features/README.md) for current behaviour and feature direction. [Roadmap](features/ROADMAP.md) for milestones. |

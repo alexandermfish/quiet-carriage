@@ -1,0 +1,39 @@
+{
+  "objective": "Make the existing London–Lille asset pipeline more reliable during one bounded unattended pass, then leave specific review material for the owner.",
+  "max_tasks": 4,
+  "max_attempts": 2,
+  "tasks": [
+    {
+      "id": "asset-validation",
+      "workflow": "mechanics",
+      "objective": "Specify and implement a small production-manifest validator around existing regional TOML asset IDs and current downland exports. Check references, actual dimensions and hashes, registration/scale, companions and review revision validity. Distinguish planned records from usable exports. Preserve existing files and test meaningful invalid-input cases. Do not build a catalogue UI or install a new editor.",
+      "depends_on": [],
+      "context": ["docs/reviews/2026-12-04-asset-pipeline.md", "docs/art/SCENERY_ASSET_PRODUCTION.md", "docs/art/regions/london/assets.toml", "assets/art/drafts/downland-depth/assets.toml", "docs/engineering/PARALLEL_DEVELOPMENT.md"],
+      "outputs": ["docs/art/ASSET_MANIFEST.md", "tools/assets/validate.py", "tools/assets/tests/test_validate.py"]
+    },
+    {
+      "id": "manifest-binding",
+      "workflow": "mechanics",
+      "objective": "Wire one bounded existing asset set, the downland far/middle layers, through validated manifest bindings at startup so compatible exports can be swapped without changing their stable role IDs. Keep native Rust loading, decode-once textures, current art proportions/anchors, embedded standalone fallback and authoritative errors for explicit invalid input. No hot reload, new artwork, new routes or gameplay progression. Verify clock independence and a compatible alternate fixture; record native checks honestly.",
+      "depends_on": ["asset-validation"],
+      "context": ["docs/art/ASSET_MANIFEST.md", "docs/features/ROUTE_MAP.md", "docs/engineering/TECHNICAL_SPEC.md", "docs/engineering/PARALLEL_DEVELOPMENT.md", "src/ui/art.rs", "src/ui/material/mod.rs"],
+      "outputs": ["docs/testing/releases/0.1.0/ASSET_BINDING_CHECKPOINT.md", "src/ui/art.rs"]
+    },
+    {
+      "id": "lille-production-brief",
+      "workflow": "artwork",
+      "objective": "Phase: regional brief only, zero generation calls. Research Lille's international station and railway approaches using primary sources and follow the regional workflow. Resolve its place mapping, create sourced city keywords, EXIT/ENTRY layout and a sparse asset manifest for the direct London–Lille destination. Describe rail-relative geometry, both directions, native crops, neighboring joins and provenance. Link it in the regional index and leave the brief awaiting owner review. Do not invent approved fiction or generate the whole city kit.",
+      "depends_on": [],
+      "context": ["docs/art/regions/README.md", "docs/lore/city-map.toml", "docs/art/SCENERY_ASSET_PRODUCTION.md", "assets/routes/map.json", "docs/art/regions/interludes/london-lille/ASSET_GENERATION.md"],
+      "outputs": ["docs/art/regions/lille/city.toml", "docs/art/regions/lille/ASSET_GENERATION.md", "docs/art/regions/lille/assets.toml"]
+    },
+    {
+      "id": "cloud-curation",
+      "workflow": "artwork",
+      "objective": "Phase: one daylight cloud-family composition study. Inspect the actual Reservoir Branch and downland reference images first. Prepare at most three deliberate alternatives and one targeted repair, four generation calls total, charged before each call in evidence. Match substantial asymmetric painterly banks, warm cream light, broad blue-lilac shadow and open sky. Use the built-in image-generation skill/tool when available; no CLI/API fallback without user authorization. Prepare one numbered contact/alpha/native-scale review packet with exact prompts, provenance and hashes. Preserve active runtime clouds and all existing assets. Stop for owner curation; do not expand a cloud library or claim precise edit support.",
+      "depends_on": [],
+      "context": ["docs/art/CLOUD_LIBRARY_PROPOSAL.md", "docs/art/VISUAL_SPEC.md", "docs/art/references/README.md", "docs/reviews/2026-12-04-asset-pipeline.md"],
+      "outputs": ["assets/art/drafts/curation/clouds/batch-001/batch.json", "assets/art/drafts/curation/clouds/batch-001/review.png", "assets/art/drafts/curation/clouds/batch-001/PROMPTS.md"]
+    }
+  ]
+}

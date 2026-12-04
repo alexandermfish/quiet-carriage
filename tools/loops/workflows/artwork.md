@@ -1,0 +1,15 @@
+# European station artwork loop
+
+Read the regional profile workflow, visual/scenery specs and asset-production guide. Resolve the city and named international station with primary sources. Keep real architectural references, fictional differences and weather anchors distinct. Reuse the official mechanical train and Reservoir Branch references.
+
+Declare the phase in the task: composition study, named production exports, or a specific repair. The three-study default below is for composition selection. Production consumes a selected layout and needs its own bounded named outputs; do not attempt a whole city kit in a three-concept budget. Preserve layered editable sources when available. If a precise repair cannot protect unrelated geometry with the available tool, record that limitation and prepare an editor handoff rather than repeatedly regenerating approved art. [Observed pipeline gaps](../../../docs/reviews/2026-12-04-asset-pipeline.md).
+
+Create the task's `workflow.md` additions: named station/route, a sourced brief, deliverables, variation axis, relevant references, intended depth and acceptance checks. For connections, include the entry/exit overlaps and finite scenic placements. Default to three distinct assembled studies and at most one targeted repair: four image-generation calls total. Charge that budget in the evidence before each call. Use the available image-generation skill/tool, preserving exact prompts, original outputs and provenance. Read/inspect image references before generation. Do not switch to an API runner merely to automate a batch.
+
+Use `python3 tools/loops/art_packet.py BATCH_DIR IMAGE...` to copy candidates into a new numbered batch and build its contact sheet and decision manifest. For repeatable layer exports, add `--tileable`; add `--mirror` only when that terrain is allowed to reverse. The helper produces seam diagnostics; numerical agreement cannot approve a painted join.
+
+Inspect intended A→A and A→B joins and allowed mirrored transitions at source detail and native scale, then inspect multiple repeats in motion. Reject gaps, unsupported geometry, alpha fringes, slope cusps and obvious alternating mirror patterns. Keep lettering, directional architecture and memorable landmarks out of mirrored loops. Vary compatible authored terrain sequences and depth layers; reserve unique features for finite placements. Do not disguise poor joins with noise or clutter.
+
+Distant scenic events typically remain visible for five minutes with slow parallax. The production packet must account for the widest crop plus their complete movement span. Include neighbouring terrain and entrance/middle/exit previews. If the current renderer cannot exercise a planned scene, provide clearly labelled studies and record that native/motion acceptance is still pending.
+
+Finish with a numbered packet and specific technical findings. The coordinator waits for the owner's keep/revise/reject decisions. Record decisions in `batch.json` only when supplied by the owner. A kept direction guides production; assembled-scene acceptance remains a separate decision. Pending and revised candidates remain available.

@@ -28,7 +28,9 @@ pub struct Carriage {
     pub(crate) daylight: Daylight,
     pub(crate) station_hovered: bool,
     pub(crate) station_pinned: bool,
+    pub(crate) map_open: bool,
     pub(crate) journey: Journey,
+    pub(crate) route: crate::route::network::Leg,
     pub(crate) duration_draft: String,
     pub(crate) tasks: Vec<Todo>,
     pub(crate) draft: String,
@@ -38,6 +40,7 @@ pub struct Carriage {
     london: crate::scene::LondonDeparture,
     pub(crate) pace: usize,
     speed: f64,
+    pub(crate) scenic_stop: crate::motion::ScenicStop,
     pub(crate) motion_style: crate::motion::MotionStyle,
     last_tick: Option<Instant>,
     capture: Option<PathBuf>,
@@ -60,6 +63,7 @@ pub enum Message {
     SetDayRate(f64),
     StationHover(bool),
     ToggleStationControls,
+    ToggleRouteMap,
     ClockTick(Instant),
     Depart,
     StopHere,
@@ -71,6 +75,7 @@ pub enum Message {
     AddTask,
     ToggleTask(usize, bool),
     ToggleMotion,
+    ToggleScenicStop,
     CyclePace,
     CycleMotionStyle,
     Tick(Instant),
@@ -83,7 +88,10 @@ pub enum Message {
 
 impl Carriage {
     fn scenery_is_moving(&self) -> bool {
-        self.moving && !self.journey.stopped() && self.journey.phase != crate::journey::Phase::Ready
+        self.moving
+            && !self.scenic_stop.held()
+            && !self.journey.stopped()
+            && self.journey.phase != crate::journey::Phase::Ready
     }
 
     pub(crate) fn scene_frame(&self) -> crate::scene::SceneFrame {

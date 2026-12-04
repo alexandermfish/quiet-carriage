@@ -30,9 +30,59 @@ pub fn target(style: MotionStyle, distance: f64, base: f64) -> f64 {
         MotionStyle::Express => base * (1.65 + 0.95 * rise),
     }
 }
+
+/// A four-second scenic brake, distinct from the immediate reduced-motion pause.
+#[derive(Default)]
+pub struct ScenicStop {
+    requested: bool,
+    from_speed: f64,
+    elapsed: f64,
+}
+
+impl ScenicStop {
+    pub fn toggle(&mut self, speed: f64) {
+        self.requested = !self.requested;
+        self.from_speed = speed;
+        self.elapsed = 0.0;
+    }
+
+    pub fn requested(&self) -> bool {
+        self.requested
+    }
+
+    pub fn held(&self) -> bool {
+        self.requested && (self.elapsed >= 4.0 || self.from_speed == 0.0)
+    }
+
+    pub fn advance(&mut self, current: f64, target: f64, delta: f64) -> f64 {
+        if self.requested {
+            self.elapsed = (self.elapsed + delta).min(4.0);
+            let t = self.elapsed / 4.0;
+            self.from_speed * (1.0 - t * t * (3.0 - 2.0 * t))
+        } else {
+            current + (target - current) * (delta * 0.8).min(1.0)
+        }
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn scenic_braking_reaches_standstill_and_resume_accelerates_from_it() {
+        let mut stop = ScenicStop::default();
+        stop.toggle(3.0);
+        let mut speed = 3.0;
+        for _ in 0..40 {
+            let previous = speed;
+            speed = stop.advance(speed, 6.0, 0.1);
+            assert!(speed >= 0.0 && speed <= previous);
+        }
+        assert!(stop.held());
+        assert_eq!(speed, 0.0);
+        stop.toggle(speed);
+        speed = stop.advance(speed, 3.0, 0.1);
+        assert!(speed > 0.0 && speed < 0.3);
+    }
     #[test]
     fn rhythms_are_bounded_and_do_not_jump_at_route_boundaries() {
         for style in [

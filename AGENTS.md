@@ -4,13 +4,17 @@ Use the [documentation index](docs/README.md) to find the current direction. Bef
 
 | Work | Read first |
 | --- | --- |
-| Timer, notes, controls, cameras or desktop behaviour | [Feature guide](docs/features/README.md), then the linked feature direction. Read the [technical spec](docs/engineering/TECHNICAL_SPEC.md) when changing state, rendering or native behaviour. |
+| Timer, notes, controls, cameras or desktop behaviour | [Feature guide](docs/features/README.md), then the linked feature direction. For place/link/universe data, read the [map-file contract](docs/features/ROUTE_MAP.md). Read the [technical spec](docs/engineering/TECHNICAL_SPEC.md) when changing state, rendering or native behaviour. |
 | Train, carriage, scenery, lighting, UI styling or effects | [Visual style spec](docs/art/VISUAL_SPEC.md) for what to check across different looks. For landscapes, stations, rail assets or camera framing use the [scenery spec](docs/art/SCENERY_SPEC.md). For generating, extending or exporting painted layers use the [scenery asset production guide](docs/art/SCENERY_ASSET_PRODUCTION.md). Check [art direction](docs/art/DIRECTION.md) and the relevant images in the [reference catalogue](docs/art/references/README.md). For sprite or shader changes, also check the [art asset contract](assets/art/README.md) and [shared engineering contracts](docs/engineering/PARALLEL_DEVELOPMENT.md). |
 | Characters, places, route fiction or archive entries | [Lore](docs/lore/README.md) for agreed fiction. Check [city mapping](docs/lore/CITY_MAPPING.md) for real-world anchors and [art references](docs/art/references/README.md) for candidate settings. The [brainstorm](docs/lore/BRAINSTORM.md) tracks open ideas. |
 | Focus interventions, player incentives or Viceroy | [Product philosophy](docs/product/PHILOSOPHY.md), [focus research](docs/research/2026-12-03-focus-and-journey.md), and the relevant [roadmap section](docs/features/ROADMAP.md). |
 | Build, architecture, performance or release checks | [Development guide](docs/engineering/README.md) for setup and boundaries. [Testing index](docs/testing/README.md) and the relevant versioned test plan for validation. |
 
 Put lasting decisions in the relevant area's docs. Keep the root README to the project introduction, launch instructions and documentation entry point.
+
+## Development loops
+
+For requests to run or continue autonomous project work, use [the coordinator skill](tools/loops/SKILL.md). It creates bounded tasks, routes them to focus research, mechanics, artwork or cleanup, and records verification before moving on. Read only the selected workflow. Owner art decisions and participant testing are human checkpoints. The skill is linked here because this workspace's `.agents/` directory is read-only. [Commands and design sources](docs/engineering/LOOPS.md).
 
 For new or revised scenery, inspect the individual exports and then review them together in the moving native scene. Use the [full-scene checks](docs/art/SCENERY_ASSET_PRODUCTION.md#review-in-the-native-scene) for physical continuity, crops, loops and one-off sightings. Record any checks the current preview cannot exercise.
 

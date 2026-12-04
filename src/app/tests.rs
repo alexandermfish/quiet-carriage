@@ -4,6 +4,117 @@ fn send(app: &mut Carriage, message: Message) {
     let _ = app.update(message);
 }
 
+fn press(app: &mut Carriage, key: keyboard::key::Named) {
+    send(
+        app,
+        Message::Keyboard(keyboard::Event::KeyPressed {
+            key: keyboard::Key::Named(key),
+            modified_key: keyboard::Key::Named(key),
+            physical_key: keyboard::key::Physical::Unidentified(
+                keyboard::key::NativeCode::Unidentified,
+            ),
+            location: keyboard::Location::Standard,
+            modifiers: keyboard::Modifiers::empty(),
+            text: None,
+            repeat: false,
+        }),
+    );
+}
+
+#[test]
+fn configured_endpoints_reach_the_app_without_changing_focus_time() {
+    let mut map = crate::route::network::Network::builtin();
+    map.places.get_mut("lille").unwrap().name = "A renamed destination".into();
+    let (app, _) = Carriage::new(RunOptions {
+        route: map.select(None, None).unwrap(),
+        ..Default::default()
+    });
+    assert_eq!(app.route.to.name, "A renamed destination");
+    assert_eq!(app.route.from.name, "London");
+    assert_eq!(app.journey.remaining.as_secs(), 1500);
+}
+
+#[test]
+fn map_keyboard_actions_and_timer_pause_preserve_the_focus_leg() {
+    let (mut app, _) = Carriage::new(RunOptions::default());
+    let now = Instant::now();
+    app.journey.depart(now);
+    app.journey.tick(now + Duration::from_secs(750));
+    let remaining = app.journey.remaining;
+    press(&mut app, keyboard::key::Named::F4);
+    assert!(app.map_open);
+    press(&mut app, keyboard::key::Named::Escape);
+    assert!(!app.map_open);
+    assert_eq!(app.journey.remaining, remaining);
+    assert_eq!(app.journey.progress(), 0.5);
+
+    app.journey.toggle_pause(now + Duration::from_secs(750));
+    send(
+        &mut app,
+        Message::ClockTick(now + Duration::from_secs(1000)),
+    );
+    assert_eq!(app.journey.progress(), 0.5);
+    app.journey
+        .revise_estimate(5, now + Duration::from_secs(1000));
+    assert_eq!(app.journey.progress(), 0.5);
+    app.journey.toggle_pause(now + Duration::from_secs(1000));
+    send(
+        &mut app,
+        Message::ClockTick(now + Duration::from_secs(2050)),
+    );
+    assert_eq!(app.journey.progress(), 1.0);
+    assert_eq!(app.journey.phase, crate::journey::Phase::Decision);
+    app.journey.depart(now + Duration::from_secs(2050));
+    assert_eq!(app.journey.progress(), 0.0);
+}
+
+#[test]
+fn scenic_stop_brakes_without_jumping_and_focus_continues_at_standstill() {
+    let (mut app, _) = Carriage::new(RunOptions::default());
+    let now = Instant::now();
+    app.journey.depart(now);
+    for i in 0..=100 {
+        send(
+            &mut app,
+            Message::Tick(now + Duration::from_millis(i * 100)),
+        );
+    }
+    let moving_speed = app.scene_frame().speed;
+    let before_braking = app.travel;
+    send(&mut app, Message::ToggleScenicStop);
+    assert_eq!(app.travel, before_braking);
+    assert_eq!(app.scene_frame().speed, moving_speed);
+    for i in 100..=141 {
+        send(
+            &mut app,
+            Message::Tick(now + Duration::from_millis(i * 100)),
+        );
+    }
+    assert!(app.scenic_stop.held());
+    assert!(!app.scenery_is_moving());
+    assert_eq!(app.scene_frame().speed, 0.0);
+    assert!(app.travel > before_braking);
+    let parked = app.travel;
+    send(&mut app, Message::Tick(now + Duration::from_secs(90)));
+    send(&mut app, Message::ClockTick(now + Duration::from_secs(90)));
+    assert_eq!(app.travel, parked);
+    assert_eq!(app.journey.remaining.as_secs(), 1410);
+    assert!(app.journey.progress() > 0.0);
+
+    send(&mut app, Message::ToggleScenicStop);
+    send(&mut app, Message::Tick(now + Duration::from_secs(100)));
+    assert_eq!(app.travel, parked);
+    send(&mut app, Message::Tick(now + Duration::from_millis(100100)));
+    assert!(app.travel > parked);
+    assert!(app.scene_frame().speed > 0.0 && app.scene_frame().speed < 0.3);
+    send(
+        &mut app,
+        Message::ClockTick(now + Duration::from_secs(1500)),
+    );
+    assert_eq!(app.journey.progress(), 1.0);
+    assert_eq!(app.scene_frame().speed, 0.0);
+}
+
 #[test]
 fn scenery_pause_and_task_completion_do_not_pause_the_journey() {
     let (mut app, _) = Carriage::new(RunOptions::default());
@@ -57,14 +168,20 @@ fn long_leg_slows_scenery_without_changing_the_clock_rate() {
     let arrival = now + Duration::from_secs(3000);
     send(&mut long, Message::ClockTick(arrival));
     let parked = long.travel;
-    send(&mut long, Message::Tick(arrival + Duration::from_millis(100)));
+    send(
+        &mut long,
+        Message::Tick(arrival + Duration::from_millis(100)),
+    );
     assert_eq!(long.scene_frame().distance, parked);
     assert_eq!(long.scene_frame().speed, 0.0);
     send(&mut long, Message::Depart);
     let departure = Instant::now();
     send(&mut long, Message::Tick(departure));
     assert_eq!(long.scene_frame().distance, parked);
-    send(&mut long, Message::Tick(departure + Duration::from_millis(100)));
+    send(
+        &mut long,
+        Message::Tick(departure + Duration::from_millis(100)),
+    );
     assert!(long.scene_frame().distance > parked);
     assert!(long.scene_frame().speed < 0.2);
 }
@@ -130,7 +247,10 @@ fn platform_stop_freezes_distance_and_departure_has_no_motion_jump() {
     let departure = Instant::now();
     send(&mut app, Message::Tick(departure));
     assert_eq!(app.travel, parked);
-    send(&mut app, Message::Tick(departure + Duration::from_millis(50)));
+    send(
+        &mut app,
+        Message::Tick(departure + Duration::from_millis(50)),
+    );
     assert!(app.travel > parked);
 }
 

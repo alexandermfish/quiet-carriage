@@ -17,6 +17,7 @@ pub struct Journey {
     pub total: Duration,
     deadline: Option<Instant>,
     committed_minutes: u32,
+    progress: crate::route::Progress,
 }
 impl Default for Journey {
     fn default() -> Self {
@@ -27,15 +28,22 @@ impl Default for Journey {
             total: Duration::from_secs(1500),
             deadline: None,
             committed_minutes: 25,
+            progress: crate::route::Progress::new(Duration::from_secs(1500)),
         }
     }
 }
 impl Journey {
+    pub fn progress(&self) -> f32 {
+        self.progress.position()
+    }
     pub fn running(&self) -> bool {
         self.deadline.is_some()
     }
     pub fn stopped(&self) -> bool {
-        matches!(self.phase, Phase::Decision | Phase::Break | Phase::AtStation)
+        matches!(
+            self.phase,
+            Phase::Decision | Phase::Break | Phase::AtStation
+        )
     }
     pub fn scenery_pace(&self, now: Instant) -> f64 {
         if self.phase != Phase::Travelling {
@@ -56,6 +64,7 @@ impl Journey {
         if self.phase == Phase::Ready {
             self.remaining = Duration::from_secs(self.minutes as u64 * 60);
             self.total = self.remaining;
+            self.progress = crate::route::Progress::new(self.remaining);
         }
     }
     /// An explicit passenger revision, never caused by frame timing or task completion.
@@ -66,6 +75,7 @@ impl Journey {
                 (self.remaining.as_secs() as i64 + i64::from(minutes) * 60).clamp(60, 14400) as u64;
             self.remaining = Duration::from_secs(seconds);
             self.total = self.total.max(self.remaining);
+            self.progress.retime(self.remaining);
             if self.running() {
                 self.deadline = Some(now + self.remaining);
             }
@@ -83,6 +93,7 @@ impl Journey {
             self.remaining = Duration::from_secs(self.minutes as u64 * 60);
             self.total = self.remaining;
             self.deadline = Some(now + self.remaining);
+            self.progress = crate::route::Progress::new(self.remaining);
         }
     }
     pub fn stop(&mut self, now: Instant) {
@@ -96,6 +107,9 @@ impl Journey {
     pub fn tick(&mut self, now: Instant) {
         if let Some(deadline) = self.deadline {
             self.remaining = deadline.saturating_duration_since(now);
+            if self.phase == Phase::Travelling {
+                self.progress.advance(self.remaining);
+            }
             if self.remaining.is_zero() {
                 self.deadline = None;
                 self.phase = match self.phase {

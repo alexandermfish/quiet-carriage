@@ -10,6 +10,8 @@ pub struct RunOptions {
     pub day_hour: f64,
     pub day_rate: f64,
     pub board_controls: bool,
+    pub route_map: bool,
+    pub route: crate::route::network::Leg,
     pub shading_mode: u32,
     pub anchor: super::Anchor,
     pub weather_preset: usize,
@@ -29,6 +31,10 @@ impl Default for RunOptions {
             day_hour: 12.0,
             day_rate: 0.0,
             board_controls: false,
+            route_map: false,
+            route: crate::route::network::Network::builtin()
+                .select(None, None)
+                .expect("built-in default leg"),
             shading_mode: 0,
             anchor: super::Anchor::Preview,
             weather_preset: 0,
@@ -41,6 +47,9 @@ impl Default for RunOptions {
 impl RunOptions {
     pub fn parse_env() -> Result<Option<Self>, Box<dyn std::error::Error>> {
         let mut options = RunOptions::default();
+        let mut map_path = None;
+        let mut universe = None;
+        let mut route_id = None;
         let mut args = std::env::args_os().skip(1);
         while let Some(arg) = args.next() {
             match arg.to_str() {
@@ -49,15 +58,13 @@ impl RunOptions {
                         args.next().ok_or("--capture needs a PNG path")?,
                     ))
                 }
-                Some("--view") => {
-                    match args.next().and_then(|v| v.into_string().ok()).as_deref() {
-                        Some("outside") => {}
-                        Some("window") => {
-                            return Err("Window view is temporarily disabled".into());
-                        }
-                        _ => return Err("--view must be outside".into()),
+                Some("--view") => match args.next().and_then(|v| v.into_string().ok()).as_deref() {
+                    Some("outside") => {}
+                    Some("window") => {
+                        return Err("Window view is temporarily disabled".into());
                     }
-                }
+                    _ => return Err("--view must be outside".into()),
+                },
                 Some("--debug-tab") => {
                     options.debug_tab =
                         match args.next().and_then(|v| v.into_string().ok()).as_deref() {
@@ -92,6 +99,25 @@ impl RunOptions {
                 Some("--dev") => options.dev = true,
                 Some("--no-dev") => options.dev = false,
                 Some("--board-controls") => options.board_controls = true,
+                Some("--route-map") => options.route_map = true,
+                Some("--map") => {
+                    map_path = Some(PathBuf::from(args.next().ok_or("--map needs a JSON path")?))
+                }
+                Some("--universe") => {
+                    universe = Some(
+                        args.next()
+                            .and_then(|v| v.into_string().ok())
+                            .ok_or("--universe needs an iteration number")?
+                            .parse::<u32>()?,
+                    );
+                }
+                Some("--route") => {
+                    route_id = Some(
+                        args.next()
+                            .and_then(|v| v.into_string().ok())
+                            .ok_or("--route needs a link ID")?,
+                    )
+                }
                 Some("--lighting") => {
                     options.shading_mode =
                         match args.next().and_then(|v| v.into_string().ok()).as_deref() {
@@ -150,7 +176,10 @@ impl RunOptions {
                 }
                 Some("--help" | "-h") => {
                     println!(
-                        "A Quiet Carriage — Rust frontend prototype\n\n  --view outside         Explicitly select the default Outside view\n  --motion STYLE         calm / rolling / express (decorative only)\n  --paused               Start with decorative motion paused\n  --scene-time SECONDS   Initial decorative travel offset (diagnostic)\n  --start-journey        Depart immediately with a 25 minute journey\n  --dev / --no-dev       Enable / disable development tools (currently on)\n  --day-hour HOUR        Initial lighting preview hour, 0–24\n  --day-rate RATE        Initial world clock multiplier, 0–3600 (debug)\n  --lighting MODE        lit / normals / albedo / emission (diagnostic)\n  --board-controls       Pin timer controls open (diagnostic)\n  --place PLACE          preview / london / rome\n  --debug-tab TAB        world / weather / render\n  --weather-probe        Fetch one selected capital snapshot and exit\n  --weather-preview KIND clear / overcast / rain (offline)\n  --capture PATH         Capture this window to PNG and exit\n"
+                        "A Quiet Carriage — Rust frontend prototype\n\n  --view outside         Explicitly select the default Outside view\n  --motion STYLE         calm / rolling / express (decorative only)\n  --paused               Start with decorative motion paused\n  --scene-time SECONDS   Initial decorative travel offset (diagnostic)\n  --start-journey        Depart immediately with a 25 minute journey\n  --dev / --no-dev       Enable / disable development tools (currently on)\n  --day-hour HOUR        Initial lighting preview hour, 0–24\n  --day-rate RATE        Initial world clock multiplier, 0–3600 (debug)\n  --lighting MODE        lit / normals / albedo / emission (diagnostic)\n  --board-controls       Pin timer controls open (diagnostic)\n  --route-map            Open the two-point route map (F4 toggles it)\n  --place PLACE          preview / london / rome\n  --debug-tab TAB        world / weather / render\n  --weather-probe        Fetch one selected capital snapshot and exit\n  --weather-preview KIND clear / overcast / rain (offline)\n  --capture PATH         Capture this window to PNG and exit\n"
+                    );
+                    println!(
+                        "  --map PATH             Load an authored route graph\n  --universe NUMBER      Select its universe iteration\n  --route LINK_ID        Select an available leg in that universe"
                     );
                     return Ok(None);
                 }
@@ -158,6 +187,17 @@ impl RunOptions {
             }
         }
 
+        if !options.weather_probe {
+            let default_map = std::path::Path::new("assets/routes/map.json");
+            let map = if let Some(path) = map_path {
+                crate::route::network::Network::load(&path)?
+            } else if default_map.exists() {
+                crate::route::network::Network::load(default_map)?
+            } else {
+                crate::route::network::Network::builtin()
+            };
+            options.route = map.select(universe, route_id.as_deref())?;
+        }
         Ok(Some(options))
     }
 }

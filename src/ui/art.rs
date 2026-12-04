@@ -6,6 +6,7 @@ use std::sync::Arc;
 pub struct Artwork {
     pub train: Picture,
     pub hills: Picture,
+    pub fields: Picture,
     pub ground: Picture,
     pub london_station: Picture,
     pub london_track: Picture,
@@ -27,9 +28,18 @@ impl Artwork {
     pub fn load() -> Self {
         Self {
             train: picture(include_bytes!("../../assets/art/train-mechanical.png")),
-            hills: picture(include_bytes!("../../assets/art/downland-open-line.png")),
-            ground: picture(include_bytes!("../../assets/art/drafts/daytime-routes/grassy-track-bed.png")),
-            london_station: picture(include_bytes!("../../assets/art/london-station-backdrop.png")),
+            hills: picture(include_bytes!(
+                "../../assets/art/drafts/downland-depth/r001/downland-far.png"
+            )),
+            fields: picture(include_bytes!(
+                "../../assets/art/drafts/downland-depth/r001/downland-fields.png"
+            )),
+            ground: picture(include_bytes!(
+                "../../assets/art/drafts/daytime-routes/grassy-track-bed.png"
+            )),
+            london_station: picture(include_bytes!(
+                "../../assets/art/london-station-backdrop.png"
+            )),
             london_track: picture(include_bytes!("../../assets/art/london-station-track.png")),
             london_platform: picture(include_bytes!("../../assets/art/london-near-platform.png")),
             london_shed_bays: picture(include_bytes!("../../assets/art/london-shed-bays.png")),
@@ -94,8 +104,12 @@ mod tests {
     fn scene_textures_are_bounded_and_grassy_track_covers_the_bottom() {
         for bytes in [
             include_bytes!("../../assets/art/train-mechanical.png").as_slice(),
-            include_bytes!("../../assets/art/downland-open-line.png").as_slice(),
-            include_bytes!("../../assets/art/drafts/daytime-routes/grassy-track-bed.png").as_slice(),
+            include_bytes!("../../assets/art/drafts/downland-depth/r001/downland-far.png")
+                .as_slice(),
+            include_bytes!("../../assets/art/drafts/downland-depth/r001/downland-fields.png")
+                .as_slice(),
+            include_bytes!("../../assets/art/drafts/daytime-routes/grassy-track-bed.png")
+                .as_slice(),
             include_bytes!("../../assets/art/london-station-backdrop.png").as_slice(),
             include_bytes!("../../assets/art/london-station-track.png").as_slice(),
             include_bytes!("../../assets/art/london-near-platform.png").as_slice(),
@@ -107,7 +121,9 @@ mod tests {
             assert!(w <= 2304 && h <= 1536);
             assert_eq!(pixels.len(), w as usize * h as usize * 4);
         }
-        let (w, _, ground) = decode(include_bytes!("../../assets/art/drafts/daytime-routes/grassy-track-bed.png"));
+        let (w, _, ground) = decode(include_bytes!(
+            "../../assets/art/drafts/daytime-routes/grassy-track-bed.png"
+        ));
         let bottom = &ground[ground.len() - w as usize * 4..];
         let opaque = bottom
             .as_chunks::<4>()

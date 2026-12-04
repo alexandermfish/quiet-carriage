@@ -8,6 +8,8 @@ const LONDON_BACKDROP: u32 = 5;
 const LONDON_TRACK: u32 = 6;
 const LONDON_PLATFORM: u32 = 7;
 const FADE_TO_BLACK: u32 = 8;
+const FAR_LAND: u32 = 9;
+const MIDDLE_LAND: u32 = 10;
 const LONDON_SHED_SPEED: f64 = 0.92;
 const LONDON_EXTENSION_WIDTH: f64 = 2048.0;
 const LONDON_BACKDROP_SEAM: f32 = 255.0;
@@ -32,8 +34,17 @@ fn strip(
     image: usize,
     kind: u32,
 ) {
-    let tiles = TileRun::new(distance, width);
-    let height = (tiles.width * picture.height as f32 / picture.width as f32).round();
+    let landscape = matches!(kind, FAR_LAND | MIDDLE_LAND);
+    // The shader consumes the outer 12% as a shared join. Shorten the tile period
+    // by that amount instead of stretching the remaining painting horizontally.
+    let period = if landscape { width * 0.88 } else { width };
+    let tiles = TileRun::new(distance, period);
+    let source_width = if landscape {
+        tiles.width / 0.88
+    } else {
+        tiles.width
+    };
+    let height = (source_width * picture.height as f32 / picture.width as f32).round();
     for i in 0..=(viewport / tiles.width).ceil() as u64 {
         quads.push(Quad {
             rect: Rectangle::new(
@@ -44,7 +55,9 @@ fn strip(
             kind,
             opacity: 1.0,
             variant: 0.0,
-            mirrored: (tiles.first + i) % 2 == 1,
+            // Recognisable terrain keeps its orientation. Its shader overlaps quiet
+            // edge zones periodically; reflection must not create paired ridges.
+            mirrored: !matches!(kind, FAR_LAND | MIDDLE_LAND) && (tiles.first + i) % 2 == 1,
         });
     }
 }
@@ -95,10 +108,20 @@ pub fn layout(
             &art.hills,
             bounds.width,
             art.hills.width as f32,
-            baseline - art.hills.height as f32 * 0.86,
-            travel * 12.0 * pixel as f64,
+            baseline - art.hills.height as f32 * 0.75,
+            travel * 0.8,
             0,
-            2,
+            FAR_LAND,
+        );
+        strip(
+            &mut quads,
+            &art.fields,
+            bounds.width,
+            art.fields.width as f32,
+            baseline - art.fields.height as f32 * 0.5,
+            travel * 3.5,
+            9,
+            MIDDLE_LAND,
         );
         let fraction = (1.0 - art.ground.opaque_top).max(0.05);
         let width = tile_width.max(
@@ -219,7 +242,10 @@ fn place_london_layer(
     quads.push(Quad {
         rect: Rectangle::new(
             origin,
-            Size::new(width, (picture.height as f32).max(viewport_bottom - origin.y)),
+            Size::new(
+                width,
+                (picture.height as f32).max(viewport_bottom - origin.y),
+            ),
         ),
         image,
         kind,
@@ -283,6 +309,55 @@ mod tests {
     use super::*;
 
     #[test]
+    fn countryside_depths_move_independently_without_reflected_landmarks() {
+        let art = Artwork::load();
+        let outside = |travel| {
+            layout(
+                &art,
+                travel,
+                LondonDeparture::at_preview_distance(travel),
+                Size::new(1920.0, 1080.0),
+                crate::environment::Weather::default(),
+                0.0,
+            )
+        };
+        let before = outside(100.0);
+        let after = outside(110.0);
+        for kind in [FAR_LAND, MIDDLE_LAND] {
+            let quad = before.iter().find(|quad| quad.kind == kind).unwrap();
+            let picture = if kind == FAR_LAND {
+                &art.hills
+            } else {
+                &art.fields
+            };
+            let horizontal_scale = quad.rect.width / (picture.width as f32 * 0.88);
+            let vertical_scale = quad.rect.height / picture.height as f32;
+            assert!((horizontal_scale - vertical_scale).abs() < 0.002);
+            assert!(before.iter().filter(|quad| quad.kind == kind).count() >= 2);
+            assert!(
+                before
+                    .iter()
+                    .chain(&after)
+                    .filter(|quad| quad.kind == kind)
+                    .all(|quad| !quad.mirrored)
+            );
+        }
+        let x = |quads: &[Quad], kind| quads.iter().find(|quad| quad.kind == kind).unwrap().rect.x;
+        assert_eq!(x(&before, FAR_LAND) - x(&after, FAR_LAND), 8.0);
+        assert_eq!(x(&before, MIDDLE_LAND) - x(&after, MIDDLE_LAND), 35.0);
+        let far = before
+            .iter()
+            .position(|quad| quad.kind == FAR_LAND)
+            .unwrap();
+        let middle = before
+            .iter()
+            .position(|quad| quad.kind == MIDDLE_LAND)
+            .unwrap();
+        let track = before.iter().position(|quad| quad.kind == 3).unwrap();
+        assert!(far < middle && middle < track);
+    }
+
+    #[test]
     fn material_layout_keeps_track_and_train_in_bounds() {
         let art = Artwork::load();
         for size in [
@@ -325,7 +400,10 @@ mod tests {
         };
 
         let berth = outside(0.0);
-        let track = berth.iter().position(|quad| quad.kind == LONDON_TRACK).unwrap();
+        let track = berth
+            .iter()
+            .position(|quad| quad.kind == LONDON_TRACK)
+            .unwrap();
         let train = berth.iter().position(|quad| quad.kind == 4).unwrap();
         let platform = berth
             .iter()
@@ -340,7 +418,11 @@ mod tests {
         let throat = outside(30.0);
         assert!(throat.iter().any(|quad| quad.kind == LONDON_TRACK));
         assert!(throat.iter().all(|quad| quad.kind != LONDON_PLATFORM));
-        assert!(outside(100.0).iter().all(|quad| quad.kind < LONDON_BACKDROP));
+        assert!(
+            outside(100.0)
+                .iter()
+                .all(|quad| !matches!(quad.kind, LONDON_BACKDROP | LONDON_TRACK | LONDON_PLATFORM))
+        );
     }
 
     #[test]

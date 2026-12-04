@@ -4,6 +4,7 @@ mod development;
 mod material;
 mod notebook;
 mod notes;
+mod route_map;
 mod scenery;
 mod station;
 pub use art::Artwork;

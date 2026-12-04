@@ -19,9 +19,8 @@ pub fn run(options: RunOptions) -> iced::Result {
     .subscription(|app: &Carriage| {
         let keyboard = keyboard::listen().map(Message::Keyboard);
         let mut subscriptions = vec![keyboard];
-        let animated = app.scenery_is_moving()
-            || app.daylight.rate > 60.0
-            || !app.environment.settled();
+        let animated =
+            app.scenery_is_moving() || app.daylight.rate > 60.0 || !app.environment.settled();
         if animated {
             subscriptions.push(iced::time::every(Duration::from_millis(33)).map(Message::Tick));
         }
@@ -83,7 +82,9 @@ impl Carriage {
                 daylight,
                 station_hovered: false,
                 station_pinned: options.board_controls,
+                map_open: options.route_map,
                 journey,
+                route: options.route,
                 duration_draft: "25".into(),
                 tasks: Vec::new(),
                 draft: String::new(),
@@ -93,6 +94,7 @@ impl Carriage {
                 london: crate::scene::LondonDeparture::at_preview_distance(options.scene_time),
                 pace: 1,
                 speed: 0.0,
+                scenic_stop: crate::motion::ScenicStop::default(),
                 motion_style: options.motion_style,
                 last_tick: None,
                 capture,

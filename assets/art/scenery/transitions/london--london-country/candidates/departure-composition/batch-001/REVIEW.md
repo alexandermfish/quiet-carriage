@@ -1,0 +1,23 @@
+# Composition review · 4 December 2026
+
+**Internal composition gate passes; owner selection pending. This is not final art.** Review by the same Codex session in a separate inspection pass, not an independent art director. The owner's “sensible” feedback confirms the study approach; it is not recorded as acceptance of these later native views or as approval of a painted scene.
+
+Review [five native views](native-key-views.png), the [sampled native passage](native-motion.mp4), and the [1440p plan overview](crop-plans-1440/overview.png). Open the individual1440p PNGs for scale rather than judging their small contact-sheet thumbnails. The [editable master](source/master.svg) and [production handoff](PRODUCTION_HANDOFF.md) stay separate from exports and evidence.
+
+| Scoped check | Finding |
+| --- | --- |
+| Joined place | Five views show the same shed end → brick backs → smaller structures/trees → ended wall/hedge → fields. World surfaces continue behind the structures; no city cutoff, alpha dissolve or black transition is used in this study. The existing default game's failed city boundary is not silently replaced. |
+| Depth/physical support | Middle earth, wall, buildings and vegetation share one transform. The separate far ridge moves at8 versus49.28 world pixels per travel unit. In reviewed moving samples, structures remain supported and rail contact holds. |
+| Editable repair | One wall-return node changed197 pixels within the declared region. **Zero** changed pixels outside it across13,200,000 compared pixels. SVG edits and deterministic export work; pixel-preserving repair of a painted master is still unproved. |
+| Frame hierarchy | Building density/height recede, fields open into broad quiet planes and the ridge has lower contrast than the train. Geometric trees, simplistic roof forms, flat palette, sky/rays and current grassy track are placeholders. This is not a painterly-style pass. |
+| 1440p direction | Five2560×1440 source-rendered crop plans show the train, clear space ahead and UI footprints. More of the skyline and town/country connection appear together than in the tall native capture. The large sky area needs deliberate cloud/atmosphere composition in the painted master. Actual native1440p remains NOT_TESTED. |
+
+Final native evidence: `test-results/screenshots/2026-12-04-departure-study-final` and `test-results/screenshots/2026-12-04-departure-study-motion-final`. Binary SHA-256 `af2913f6493ae9a8eaa06f0ee163f517c0cf77bf1d7ad01f5a887951bed68513`. Manifest SHA-256 `ca67adca4fa2f186bf74ba41aba1e1b40f1741a2e83c0f5b57ea45ad53ad9cee`. Five held views plus107 successive native frames; first/last receipts1.9097s/31.4853s, travel3.576…119.722. Requested1120×720, actual931×987. All preview processes exited. Current capture tooling produces roughly3–4 samples/second here; it cannot prove full-frame-rate smoothness.
+
+Inspected the five key views, the exposed source shapes and repair detail, the1440p overview/midpoint, and native sequence frames0,10,20,30,40,50,60,70,80,90,100,106. Exact sampled times/travel are in `review-sample-times.json`. The MP4 encodes all107 captured frames using their recorded intervals, plus a final held frame; it is29.76s,932×988 with1px padding for video encoding. It is a low-frame-rate inspection artifact, not a claim that the app runs at that frame rate. Motion smoothness and every intervening rendered frame were not visually reviewed.
+
+Verification: coordinator fixed gate passed formatting, warning-free offline locked all-targets Clippy, **72 Rust tests**, and release build. Two dedicated exporter tests pass. Geometry tests include the2560×1440 logical viewport and stable shared edges throughout travel0…120. Source/export hash and guard checks pass; renderer limits remain explicit. The machine quality report validates evidence integrity, not taste.
+
+Remaining production checks: painted full-screen source native2560×1440 or greater, layered painting/local-repair capability, actual native1440p/minimum/wide captures, final cloud and lighting composition, live pause/resize/input, memory/frame-time/platform checks, both directions and30-minute repetition. The first painted slice is worldx3300…5600 with neighbours visible, as specified in the handoff. No new route, asset approval, editor installation or runtime promotion. **Generation calls:0.**
+
+Owner choices for the composition stage: keep/revise the sequence and town thinning; keep/revise the train scale and sky/land balance shown by the1440p plans. Accepting this stage would guide a painted slice, not approve the shapes as final art or accept the whole journey.

@@ -1,4 +1,12 @@
 //! Decorative journey rhythm; never changes focus time or world time.
+pub const PACES: [f64; 3] = [1.2, 2.4, 3.2];
+
+/// Gentle camera-relative drift, driven by integrated travel so stops hold it.
+pub fn train_offset(distance: f64) -> f32 {
+    let phase = distance * std::f64::consts::TAU;
+    (20.0 * (phase / 240.0).sin() + 4.0 * (phase / 630.0).sin()) as f32
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MotionStyle {
     Calm,
@@ -22,7 +30,7 @@ impl MotionStyle {
     }
 }
 pub fn target(style: MotionStyle, distance: f64, base: f64) -> f64 {
-    // Smooth route sections, continuous at boundaries. Express is explicit opt-in.
+    // Smooth route sections, continuous at boundaries. Startup selects the feel.
     let rise = (0.5 - (distance / 150.0).cos() * 0.5).powi(4);
     match style {
         MotionStyle::Calm => base * 0.45,
@@ -67,6 +75,17 @@ impl ScenicStop {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn horizontal_drift_is_noticeable_smooth_and_holds_with_travel() {
+        assert_eq!(train_offset(0.0), 0.0);
+        assert!(train_offset(60.0) > 20.0);
+        assert!(train_offset(180.0) < -15.0);
+        for i in 0..10000 {
+            let d = i as f64 * 0.1;
+            assert!(train_offset(d).abs() <= 24.0);
+            assert!((train_offset(d + 0.05) - train_offset(d)).abs() < 0.029);
+        }
+    }
     #[test]
     fn scenic_braking_reaches_standstill_and_resume_accelerates_from_it() {
         let mut stop = ScenicStop::default();

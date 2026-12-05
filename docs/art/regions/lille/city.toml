@@ -1,0 +1,71 @@
+id = "lille"
+name = "Lille"
+country = "France"
+time_zone = "Europe/Paris"
+status = "researched-draft-awaiting-owner"
+researched_on = "2026-12-04"
+station_reference = "Lille Europe"
+weather_anchor_status = "proposed-only-not-implemented"
+
+# Real references below. Camera and composition choices belong in
+# ASSET_GENERATION.md, not among these factual keywords.
+
+[[scenery]]
+id = "station-form"
+keywords = ["wave-profile roof", "broad glazing", "concrete structure", "contemporary through-station identity"]
+source = "https://mhc.lille.fr/45-minutes-chrono-les-deux-gares"
+note = "City museum distinguishes Lille-Europe from the stone-fronted Lille-Flandres. Through-route context is supplied by SNCF's LGV Nord project below; do not substitute Flandres architecture."
+
+[[scenery]]
+id = "station-visual"
+keywords = ["long roof ribs", "clear roof crest and trough", "slender dark vertical glazing frames", "large restrained light planes"]
+source = "https://mhc.lille.fr/download/file/2315?key=ZYVHd%2FppR2dwTClOsaLXLQ%3D%3D#page=12"
+note = "Observed in the municipal Euralille discovery booklet photograph on PDF page 12. This exterior photograph does not establish the exact platform-side sightline."
+
+[[scenery]]
+id = "station-layout"
+keywords = ["longitudinal halls 1 to 4", "tracks labelled 43 44 45 46", "Parc Matisse side", "Boulevards de Leeds and de Turin side"]
+source = "https://www.garesetconnexions.sncf/sites/default/files/migrate/station/plan-de-la-gare_0.pdf"
+note = "Official SNCF plan, dated June 2012, visually inspected. Reference for circulation and orientation only; not a current platform allocation or engineering clearance survey."
+
+[[scenery]]
+id = "rail-corridor"
+keywords = ["LGV Nord", "Channel Tunnel connection", "Lille international rail node", "railway infrastructure separate from fields"]
+source = "https://www.sncf-reseau.com/fr/projets/hauts-de-france/renouvellement-lgv-nord"
+note = "Infrastructure owner identifies the high-speed corridor via Lille. The game's approach is compressed and authored; this source does not establish exact visible field order."
+
+[[scenery]]
+id = "terrain-and-fields"
+keywords = ["low relief", "broad open cultivated land", "shallow Weppes undulations", "low tree and hedge groups", "red-brick settlement fabric"]
+source = "https://documents-plu2.lillemetropole.fr/PLU2_en_vigueur/1_RAPPORT_DE_PRESENTATION/Livre_2_ContexteTerritorial/LIVRE_II_PARTIE_1_DIAGNOSTIC_TERRITORIAL.pdf#page=95"
+note = "Metropolitan diagnostic, printed pages 91 and 95 / PDF pages 95 and 99. Regional motifs, not an assertion that every motif is seen from this train. No alpine ridges or steep invented valley."
+
+[[scenery]]
+id = "water-and-vegetation"
+keywords = ["Deule valley context", "lowland water network", "wet ground indicated by vegetation bands", "field margins", "scattered groves"]
+source = "https://www.lillemetropole.fr/sites/plu/files/2018-10/LIVRE-II_PARTIE-2_ETAT-INITIAL-ENVIRONNEMENT.pdf#page=25"
+note = "Regional environmental study supports lowland water and vegetation cues. Do not place a canal beside the station without a separately researched sightline. No species-level vegetation claims."
+
+[[scenery]]
+id = "urban-context"
+keywords = ["Euralille modern massing", "vertical tower accents", "horizontal station roof", "park edge contrast"]
+source = "https://mhc.lille.fr/download/file/2315?key=ZYVHd%2FppR2dwTClOsaLXLQ%3D%3D#page=12"
+note = "Municipal guide photographs and map inspected. An authored skyline arrangement must be recorded as a composition choice, not a surveyed view."
+
+[[sources]]
+id = "station-operator"
+url = "https://www.garesetconnexions.sncf/fr/gares-services/lille-europe/infos-pratiques"
+purpose = "Official station identity and link to the plan; current service/timetable data are outside this art brief."
+accessed = "2026-12-04"
+
+[[sources]]
+id = "service-operator"
+url = "https://www.eurostar.com/us-en/travel-info/your-trip/stations/lille-europe"
+purpose = "Operator identifies Lille-Europe and its London service context. Search extract accessible; full page fetch failed. No procedural/border rules imported into the game."
+accessed = "2026-12-04"
+
+[[sources]]
+id = "regional-rail-map"
+url = "https://www.sncf-reseau.com/fr/cartes/hauts-france/carte-reseau-ferre-hauts-france"
+purpose = "Official regional network context. Exact side-on approach geometry remains to be authored and checked."
+accessed = "2026-12-04"

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "label": "COMPOSITION BLOCKOUT \u00b7 not painted game art",
+  "master": "assets/art/drafts/london-departure/source/master.svg",
+  "master_sha256": "a276a526fdfe8650532e46949d949428c6471044ba04e09e6199a809ceeae19f",
+  "camera_origin": 900.0,
+  "scale": 0.8,
+  "layers": [
+    {
+      "id": "far-00",
+      "path": "assets/art/drafts/london-departure/exports/far-00.png",
+      "sha256": "d9f056915cd14ce7a2f46680fa3da2d3c6370473b54297c90762ae3580b98d37",
+      "x": 0,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 8.0,
+      "padding": 1
+    },
+    {
+      "id": "far-01",
+      "path": "assets/art/drafts/london-departure/exports/far-01.png",
+      "sha256": "2170d6e2236128ea71a26ba007490fee196fa4c24b897501885cdd68d667c3f6",
+      "x": 2000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 8.0,
+      "padding": 1
+    },
+    {
+      "id": "far-02",
+      "path": "assets/art/drafts/london-departure/exports/far-02.png",
+      "sha256": "22d3457926568f8f6c8adff3b59f24b6632b43c374cdb4f6be6cd098abac8b67",
+      "x": 4000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 8.0,
+      "padding": 1
+    },
+    {
+      "id": "far-03",
+      "path": "assets/art/drafts/london-departure/exports/far-03.png",
+      "sha256": "20db50dc24e4d3792adf9f0cf5ee46f62b15e7a2a8324d0d3029eb82d93e5b64",
+      "x": 6000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 8.0,
+      "padding": 1
+    },
+    {
+      "id": "middle-00",
+      "path": "assets/art/drafts/london-departure/exports/middle-00.png",
+      "sha256": "5b54de60e030ca078d271711c91b1920b677ecb2951fa4d88014f68f8712ccba",
+      "x": 0,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 49.28,
+      "padding": 1
+    },
+    {
+      "id": "middle-01",
+      "path": "assets/art/drafts/london-departure/exports/middle-01.png",
+      "sha256": "4efb33ae9dfb0ec17f233868b379a969eb7903a9300ee8eeb3821f079c2555e9",
+      "x": 2000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 49.28,
+      "padding": 1
+    },
+    {
+      "id": "middle-02",
+      "path": "assets/art/drafts/london-departure/exports/middle-02.png",
+      "sha256": "67b874f323b7166aab40b6b59249b8245a82936ee00c1a3ad537551d9d3ce2e1",
+      "x": 4000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 49.28,
+      "padding": 1
+    },
+    {
+      "id": "middle-03",
+      "path": "assets/art/drafts/london-departure/exports/middle-03.png",
+      "sha256": "d538d4a6952b568bf91990060995b3163c9cfdf6ee6820d73ab00c9c4b03827c",
+      "x": 6000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 49.28,
+      "padding": 1
+    }
+  ]
+}

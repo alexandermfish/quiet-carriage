@@ -23,3 +23,7 @@ Warm the real native application for at least a few seconds. Sample process CPU 
 Then type and toggle disposable tasks, pause/resume, minimize/restore and quit on the real window. Track failed/late input and memory growth. A state test proves data rules, not input dispatch or frame delivery. Capture Outside from the tested candidate and retain the results under its version directory.
 
 Do not add saving, telemetry uploads or a benchmark service to perform these checks. Local process sampling and deliberate native interaction are sufficient at this stage.
+
+## Reproducible local sampling
+
+Use the [bounded Linux process harness](../../tools/testing/README.md#cpu-and-resident-memory) for paired offline cloud conditions. It records raw counters, binary/source identities, target verdicts and cleanup. The optional Hyprland adapter sizes only the launched preview. A successful measurement is separate from meeting the target; GPU timing/memory and interaction still need their own evidence. [4 December native resource checkpoint](releases/0.1.0/NATIVE_RESOURCE_CHECKPOINT.md).

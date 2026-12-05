@@ -1,0 +1,23 @@
+{
+  "objective": "Reassess and reconcile the departure composition workflow after the owner-authorized London-first restructuring. Preserve art, historical evidence, owner waits and existing budgets.",
+  "max_tasks": 1,
+  "max_attempts": 2,
+  "tasks": [
+    {
+      "id": "relocated-review-integrity",
+      "workflow": "mechanics",
+      "objective": "Repair the demonstrated failure of historical composition review paths after asset relocation. Explicitly verify identical moved media and path-only diagnostic study metadata, preserve original reports, counters and owner status, add regression tests, and report the revised production path. No art generation or promotion.",
+      "depends_on": [],
+      "context": [
+        "docs/art/ASSET_ORGANIZATION.md",
+        "docs/engineering/QUALITY_LOOPS.md",
+        "assets/art/migrations/2026-12-04-london-layout/README.md"
+      ],
+      "outputs": [
+        "tools/loops/relocation.py",
+        "tools/loops/tests/test_relocation.py",
+        "docs/testing/releases/0.1.0/RELOCATED_REVIEW_CHECKPOINT.md"
+      ]
+    }
+  ]
+}

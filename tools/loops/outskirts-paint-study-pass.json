@@ -1,0 +1,26 @@
+{
+  "objective": "Owner-resumed single painted outskirts study using the current joined layout as guide; no artwork approval, active replacement or bulk regional generation.",
+  "max_tasks": 1,
+  "max_attempts": 1,
+  "tasks": [
+    {
+      "id": "outskirts-paint-study",
+      "workflow": "artwork",
+      "objective": "Create and review one native-1440p flattened paint study for the London-country transition, at most one built-in generation call charged before submission. Inspect with actual train/UI through existing optional study preview if feasible. Keep original/provenance and honest production limits; do not claim editable painted layers or accepted moving seams.",
+      "depends_on": [],
+      "context": [
+        "docs/art/SCENERY_ASSET_PRODUCTION.md",
+        "docs/art/regions/london/ASSET_GENERATION.md",
+        "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/PRODUCTION_HANDOFF.md"
+      ],
+      "outputs": [
+        "assets/art/scenery/transitions/london--london-country/candidates/outskirts-paint/batch-001/REVIEW.md",
+        "assets/art/scenery/transitions/london--london-country/candidates/outskirts-paint/batch-001/generation.json"
+      ],
+      "quality": {
+        "contract": "docs/art/quality/london-outskirts-paint-study-v1.json",
+        "review": "test-results/loops/outskirts-paint-study-2026-12-04/quality-review.json"
+      }
+    }
+  ]
+}

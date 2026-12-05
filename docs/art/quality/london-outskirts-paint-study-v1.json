@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "london-outskirts-paint-study",
+  "version": 1,
+  "scope": "One flattened colour/composition study using the joined departure guide. This is not registered layered production, source edge repair, native 1440p acceptance or owner approval. Existing old gates remain unchanged.",
+  "references": [
+    {
+      "path": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/03-outskirts.png",
+      "sha256": "6d4fd237f0095ebd0ea7d0331d7cdde0c0c8dbdf9015d08432b577702a380e8b",
+      "role": "constraint",
+      "purpose": "Side-on composition, falling town density, ground and future rail corridor."
+    },
+    {
+      "path": "assets/art/drafts/daytime-routes/reservoir-mid-detail.png",
+      "sha256": "760935489cd7d908b7162d2097b08e2fb24533ff5182bb50241d93d640844e8a",
+      "role": "style-reference",
+      "purpose": "Broad paint planes, cloud massing, light and selective edges."
+    },
+    {
+      "path": "docs/art/references/rolling-meadows-owner-reference.png",
+      "sha256": "b47d42bc13fc44643ef8ebeee5cbd7aceb880ed6d447c02e38cdf8d233858e0a",
+      "role": "style-reference",
+      "purpose": "Rolling overlap and distant landscape; exclude its locomotive."
+    },
+    {
+      "path": "assets/art/train-mechanical.png",
+      "sha256": "0156b31df6969d7373ac5f9b472cd7d6299b2ad3f2d9e7194e4df466d6ad9671",
+      "role": "constraint",
+      "purpose": "Actual native train for diagnostic composition review; not an image-generation target."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "source-resolution",
+      "group": "technical",
+      "requirement": "Untouched original is at least 2560x1440, 16:9, with actual dimensions/hash/provenance recorded; no upscale substitute.",
+      "evidence_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "id": "joined-composition",
+      "group": "visual",
+      "requirement": "View contains descending London brick massing, a supported completed wall end, grounded vegetation and open fields; clear continuous future rail corridor and both neighbours remain in frame. No train/UI painted into the background.",
+      "evidence_kinds": [
+        "inspection"
+      ]
+    },
+    {
+      "id": "painterly-hierarchy",
+      "group": "visual",
+      "requirement": "Compare against Reservoir and meadow references: broad intentional shapes, fresh daylight, quiet distant land, complete irregular vegetation, coherent restrained architecture, no repetitive noise/mirroring or smeared edges.",
+      "evidence_kinds": [
+        "inspection"
+      ]
+    },
+    {
+      "id": "native-context",
+      "group": "integration",
+      "requirement": "Inspect an opt-in native crop with actual train/rail/UI. Record actual/requested size and cropped coverage. Clearly label flattened study; no layered-motion or final-art acceptance is claimed.",
+      "evidence_kinds": [
+        "native-still",
+        "inspection"
+      ]
+    }
+  ]
+}

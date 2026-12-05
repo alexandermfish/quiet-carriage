@@ -2,15 +2,15 @@
 
 ## First slice and boundary
 
-Polish **London → Lille** first. The earlier London–Bellweather prototype label is superseded for this playable slice; Bellweather remains a fictional place in the lore. A larger network is authored data we can add later, rather than a requirement to build more cities now.
+Polish **London → Lille** first, using the actual cities and names. Start with London itself and its surrounding country. A larger network and later strangeness can be authored when needed; fictional-city counterparts are not a required layer.
 
-The game's map is a versioned directed graph in [`assets/routes/map.json`](../../assets/routes/map.json). It owns playable place IDs, display names, real-city mapping, asset-set references and available links per universe iteration. Existing lore mappings remain proposals for places outside the playable map. Do not independently hardcode playable names in UI or duplicate the network in artwork filenames.
+The game's map is a versioned directed graph in [`assets/routes/map.json`](../../assets/routes/map.json). It owns playable place IDs, display names, real-city mapping, asset-set references and available links per universe iteration. There is no separate fictional-place alias table. Do not independently hardcode playable names in UI or duplicate the network in artwork filenames.
 
 ## Data ownership
 
 | Record | Responsibility | Stable across ordinary edits |
 | --- | --- | --- |
-| Place | Stable ID, displayed name, real-city profile ID and station asset-set ID. Fictional names can map to real European city profiles. | Place ID, even when its name or artwork changes. |
+| Place | Stable ID, displayed name, real-city profile ID and station asset-set ID. Current names identify the real cities directly; `real_city` selects their research profile. | Place ID, even when its name or artwork changes. |
 | Link | From/to place IDs and a scenery asset-set ID. A return link is explicit and can share art with direction-specific placement. | Link ID for that connection; an inserted station creates new links. |
 | Universe | Explicit list of available link IDs and a default leg. The full list makes removed connections unambiguous. | Iteration number and its authored topology. |
 | Asset set | Reference to a regional/connection `assets.toml` manifest and its production status. Those manifests own stable layer IDs, source/export revisions and registration. | Asset IDs; image paths and revisions can change independently. |

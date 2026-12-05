@@ -1,5 +1,6 @@
 use super::*;
 pub fn run(options: RunOptions) -> iced::Result {
+    let [width, height] = options.window_size;
     iced::application(
         move || Carriage::new(options.clone()),
         Carriage::update,
@@ -11,7 +12,7 @@ pub fn run(options: RunOptions) -> iced::Result {
     .font(include_bytes!("../../assets/fonts/NotoSans-Regular.ttf").as_slice())
     .font(include_bytes!("../../assets/fonts/NotoSerif-Regular.ttf").as_slice())
     .window(window::Settings {
-        size: iced::Size::new(1120.0, 720.0),
+        size: iced::Size::new(width as f32, height as f32),
         min_size: Some(iced::Size::new(760.0, 600.0)),
         position: window::Position::Centered,
         ..window::Settings::default()
@@ -19,8 +20,10 @@ pub fn run(options: RunOptions) -> iced::Result {
     .subscription(|app: &Carriage| {
         let keyboard = keyboard::listen().map(Message::Keyboard);
         let mut subscriptions = vec![keyboard];
-        let animated =
-            app.scenery_is_moving() || app.daylight.rate > 60.0 || !app.environment.settled();
+        let animated = app.scenery_is_moving()
+            || app.atmosphere_is_moving()
+            || app.daylight.rate > 60.0
+            || !app.environment.settled();
         if animated {
             subscriptions.push(iced::time::every(Duration::from_millis(33)).map(Message::Tick));
         }
@@ -61,8 +64,15 @@ impl Carriage {
         for _ in 0..options.weather_preset {
             environment.cycle_preset();
         }
+        if let Some(cover) = options.cloud_cover {
+            environment.live = false;
+            environment.target.cloud = cover;
+        }
         environment.weather = environment.target;
-        let weather = if options.anchor != Anchor::Preview && options.weather_preset == 0 {
+        let weather = if options.anchor != Anchor::Preview
+            && options.weather_preset == 0
+            && options.cloud_cover.is_none()
+        {
             let (anchor, revision) = environment.begin_refresh().expect("capital refresh");
             Task::perform(crate::environment::provider::fetch(anchor), move |result| {
                 Message::WeatherFetched(anchor, revision, result)
@@ -89,7 +99,7 @@ impl Carriage {
                 tasks: Vec::new(),
                 draft: String::new(),
                 moving: options.moving,
-                art: ui::Artwork::load(),
+                art: options.artwork.unwrap_or_else(ui::Artwork::load),
                 travel: options.scene_time,
                 london: crate::scene::LondonDeparture::at_preview_distance(options.scene_time),
                 pace: 1,
@@ -98,6 +108,12 @@ impl Carriage {
                 motion_style: options.motion_style,
                 last_tick: None,
                 capture,
+                capture_frames: options.capture_frames,
+                capture_index: 0,
+                capture_interval_ms: options.capture_interval_ms,
+                capture_stop_distance: options.capture_stop_distance,
+                capture_started: Instant::now(),
+                capture_requested_size: options.window_size,
             },
             Task::batch([initial, weather]),
         )

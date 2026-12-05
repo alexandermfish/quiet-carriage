@@ -1,0 +1,23 @@
+{
+  "objective": "Continue the owner-authorized direct London–Lille polish with existing artwork: coherent smaller railway framing, then data-driven authored middle-layer composition. Keep the game closed and preserve pending artwork decisions.",
+  "max_tasks": 2,
+  "max_attempts": 2,
+  "tasks": [
+    {
+      "id": "shared-framing",
+      "workflow": "mechanics",
+      "objective": "Implement roughly 20% smaller shared train/rail/station geometry with more visible track and landscape, one rail-relative camera transform and fixed logical asset scale through resize. Preserve wheel/rod-to-rail displacement and departure/focus timing. Fill tall lower crops by extending only the bottom support texel row, never stretching railway geometry. Verify minimum, reference, wide and tall layouts plus shader/UV contracts. Keep the game closed; record native visual checks NOT_TESTED.",
+      "depends_on": [],
+      "context": ["docs/art/SCENERY_SPEC.md", "docs/art/VISUAL_SPEC.md", "docs/engineering/PARALLEL_DEVELOPMENT.md", "docs/reviews/2026-12-04-main-loop.md", "src/ui/scenery.rs", "src/ui/material/mod.rs"],
+      "outputs": ["src/ui/scenery.rs", "docs/testing/releases/0.1.0/FRAMING_CHECKPOINT.md"]
+    },
+    {
+      "id": "authored-composition",
+      "workflow": "mechanics",
+      "objective": "Add a bounded Rust middle-layer composition path consumed by the existing startup manifest and renderer: stable role bindings select compatible exports with explicit finite placements, source scale, rail-relative origin, layer order and shared travel. Preserve loop support for quiet terrain, default embedded fallback and existing drafts. Reject invalid geometry/references/unsupported companion claims rather than silently looping a landmark. Prove several distinct transparent diagnostic pieces overlap in order, cull without wrapping, retain placement through pause/resize/pace changes and leave focus timing untouched. No new painted assets, active-cloud replacement, native window, routes, event pool, persistence, roadmap changes or art approval.",
+      "depends_on": ["shared-framing"],
+      "context": ["docs/art/ASSET_MANIFEST.md", "docs/art/SCENERY_ASSET_PRODUCTION.md", "docs/features/ROUTE_TIMELINE.md", "docs/engineering/PARALLEL_DEVELOPMENT.md", "src/ui/art/binding.rs", "src/ui/material/mod.rs"],
+      "outputs": ["src/ui/composition.rs", "docs/testing/releases/0.1.0/COMPOSITION_CHECKPOINT.md"]
+    }
+  ]
+}

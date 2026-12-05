@@ -1,0 +1,20 @@
+{
+  "objective": "Owner-authorized roughly ten-minute validation and publication checkpoint, 5 December 2026 01:10\u201301:20 UTC. Audit pending project changes, validate and document a next-work schedule, then commit/push only after code/tool gates pass. Known art and CPU defects remain explicit; no new generation or roadmap expansion.",
+  "max_tasks": 1,
+  "max_attempts": 2,
+  "tasks": [
+    {
+      "id": "checkpoint",
+      "workflow": "mechanics",
+      "objective": "Audit pending asset relocations and publishable files, execute Python/manifest and fixed Rust gates, record ordered next-work items and limitations. Preserve existing work and approval budgets. Publication is a development checkpoint, not release or art acceptance.",
+      "depends_on": [],
+      "context": [
+        "docs/engineering/HANDOFF.md",
+        "docs/testing/README.md"
+      ],
+      "outputs": [
+        "docs/engineering/NEXT_WORK.md"
+      ]
+    }
+  ]
+}

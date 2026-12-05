@@ -6,7 +6,7 @@ The wide-plate workflow is the production target. The sizes and coordinates belo
 
 ## City asset packet
 
-Start with a brief for the place and a labelled sketch of the line through it. Mark rail and ground levels, which side of the track buildings stand on, the platform edge, road and water connections, dominant roof shapes, and where the town skyline becomes visible. Choose a few distinguishing motifs and a shared palette. Record architectural references separately from the [weather anchor](../lore/CITY_MAPPING.md).
+Start with a brief for the place and a labelled sketch of the line through it. Mark rail and ground levels, which side of the track buildings stand on, the platform edge, road and water connections, dominant roof shapes, and where the town skyline becomes visible. Choose a few distinguishing motifs and a shared palette. Record architectural references separately from the [weather anchor](../lore/PLACES.md).
 
 | Part | Produce | Check in context |
 | --- | --- | --- |
@@ -20,13 +20,13 @@ Compose the same authored place in both directions. Departure starts at the stat
 
 List every visible layer in the city's EXIT and ENTRY inventories, including shared runtime layers and any directional pieces. Give the connection its own sparse INTERLUDE inventory for countryside loops, city overlaps and finite features. These labels define the asset sets for a continuous journey. See the [regional index](regions/README.md) for the London and London–Lille examples.
 
-For Bellweather, start with the station platform and building, a short run of limestone terraces on the slope behind it, a cool wooded skyline, and a garden-to-hedgerow join. Block out the station and skyline together before commissioning individual pieces. The reservoir dam belongs farther along the line. [Reservoir Branch review](RESERVOIR_BRANCH_REVIEW.md)
+For London, start with St Pancras, the lower roof extension and brick railway approach, then compose the outskirts and London country together. Block out their shared ground, rail support and thinning skyline before commissioning individual pieces. [London brief](regions/london/ASSET_GENERATION.md)
 
 ## Regional keywords
 
-Store these in the [real-city profiles](regions/README.md), with a TOML keyword profile and a separate asset-generation brief per city. The [fictional place map](../lore/city-map.toml) assigns the profile and records local overrides.
+Store these in the [real-city profiles](regions/README.md), with a TOML keyword profile and a separate asset-generation brief per city. The [route map](../../assets/routes/map.json) selects the actual city profile directly.
 
-For each fictional place, identify which real-city traits make the setting recognisable and specify a few small, deliberate departures in the generation brief. Keep regional terrain, material palette and building scale recognisable. Adjust local details such as the roof rhythm, the position of a lane, the arrangement of station bays or the bend of a canal. Record the chosen differences with the fictional place so they carry through the station, skyline and views in both directions. Check the assembled scene against the real references and verify that the revised streets, water and railway still connect plausibly.
+For each city, identify the researched terrain, materials, architecture and railway forms that make the place recognisable. Record framing, scale compression and necessary simplifications in the brief, keeping streets, water and rail support physically coherent. Do not invent a renamed counterpart or require fictional visual differences. London is London; later strangeness remains separate direction.
 
 Start every scenery brief with a short, source-backed keyword set for a real landscape region. Tag a city kit and its connecting route with the regional profile, then add keywords local to the town or stretch. Use observable features that a painter can place. Give each keyword a reference and a job in the scene.
 
@@ -37,7 +37,7 @@ Start every scenery brief with a short, source-backed keyword set for a real lan
 | Settlement and railway | Building materials, roof forms, density, street layout, platforms and embankments. | Station, town massing and the town-to-country join. |
 | Light and weather | Typical atmospheric character and the local effect of water, exposure or altitude. | Palette and weather review. Resolve live conditions through the separate weather anchor. |
 
-For Bellweather, the starting brief uses Bath-inspired pale limestone and hillside terraces for the town. The neighbouring country can use a shallow wooded valley, hedged fields and a dry railway bench as draft landscape keywords. Verify those choices with regional references before locking the kit. London remains the weather anchor. Each generated asset inherits only the keywords relevant to its layer. Check the assembled scenery against the regional brief and the physical plan before accepting the set. [Place and weather mapping](../lore/CITY_MAPPING.md)
+For London and London country, use the sourced St Pancras/railway approach and Kent keyword groups in the [London profile](regions/london/city.toml). Each asset inherits the traits relevant to its layer. Use London conditions for the first weather preview and check the assembled scene against the physical plan. [Places and weather](../lore/PLACES.md)
 
 ## Deliver the scene in layers
 
@@ -45,20 +45,27 @@ Paint one small assembled study first. Mark the clear rail corridor, intended cr
 
 | Layer | Deliverable and transparency | Register to the scene | Motion |
 | --- | --- | --- | --- |
-| Sky | Runtime sky, clouds and weather. Provide a palette swatch and an assembled study to convey the effect. Keep every painted opening above the terrain transparent. | Align the horizon in the study with the terrain profiles. | Continuous across panels and sections, with wind-driven motion. |
+| Sky / deepest backdrop | Runtime sky and weather, optionally a painted deepest cloud mass in the backdrop. Add separate medium-far, mid and close cloud planes above it; see the cloud brief. Ordinary terrain openings stay transparent. | Align the horizon; preserve the backdrop's weather/light compatibility and terrain occlusion. | Deepest mass lingers; overlay planes have distinct camera parallax and independent wind drift. |
 | Far background | Wide RGBA ridge, hills or distant skyline strip. Keep clean alpha above its silhouette and paint a solid underlap wherever the midground edge could expose it. Use broad cool shapes with sparse detail. | Record the strip origin and the silhouette height where it joins the next panel. | Slow continuous drift. Repeat low-information stretches when useful. |
 | Middle background | Wide RGBA panels for the shore, fields, streets or town massing. Keep openings clear for the far ridge and sky. Carry the land or water well below the track's visible edge. Place the finer brushwork around changes in material. | Record each panel's origin, overlap and shared features. Match shorelines, contours and roof profiles at joins. | Continuous passage at a higher rate than the far background. Compose distinct panels where the player should notice progress. |
 | Landmark | Individual RGBA cutout for a spillway, bridge, pump house or other named feature. Keep the surrounding layer intact behind it. Export separate material or emission masks when they have a clear use. | Record the placement point both inside the cutout and in the scene, usually its base at the waterline or on the ground. | Passes once at its authored position and moves with its depth layer. |
 | Track bed | Repeatable RGBA strip containing the rail, sleepers, ballast and supporting ground or platform. Keep the air above the visible bed clear. Opaque supporting earth continues through the bottom of the crop. | Record railhead row in source pixels, its fraction of image height, the tile's horizontal period and visible depth below the rail. Keep railhead position and sleeper spacing continuous across a full repeat. | Moves with train travel. The train and bed share a wheel contact line. |
 | Verge | Individual RGBA silhouettes for low grasses, reeds or a brief trackside post. Keep the shapes sparse, low and separate from the bed. | Record each cutout's bottom anchor and visible bounds. Keep groups out of the wheel and rod area at the reference crop. | Passes faster than the bed in irregular groups. |
 
-Use the same material colours and restrained, broadly diffuse daylight across plates. Paint the value changes needed to describe the shape of a hill or building. Leave time-of-day shadows, glowing windows, clouds, precipitation and transient effects to their dedicated material masks or runtime layers. Keep the train, characters, signage with live text, interface and journey machinery separate from the paints. An encounter or story sighting can have its own cutout and position so its discovery logic stays with the route.
+Use the same material colours and restrained, broadly diffuse daylight across plates. Paint the value changes needed to describe the shape of a hill or building. Leave time-of-day shadows, glowing windows, precipitation and transient effects to their dedicated material masks or runtime layers. Owner clarification permits clouds in the deepest backdrop, with additional independent cloud planes for parallax; do not bake the whole moving atmosphere into the middle terrain. Keep the train, characters, signage with live text, interface and journey machinery separate from the paints. An encounter or story sighting can have its own cutout and position so its discovery logic stays with the route.
 
 ## Plan for viewport and travel
 
+The first local resampling/export path is implemented in
+[`tools/assets/upscale.py`](../../tools/assets/README.md#local-upscale-and-bounded-export).
+It produces a complete review plane plus registered, guarded tiles without
+new generation calls. Inspect the enlarged painting before native integration.
+
+Owner requirement, clarified 4 December 2026: full-screen artwork must support a good **2560×1440 result**. Compare upscaling cost/quality before regenerating a useful lower-resolution source solely to meet that size. Earlier agent-authored wording banned upscaling too broadly. A conservatively upscaled export is eligible for review, not automatically accepted: preserve original dimensions and provenance, record the enlargement/crop, and inspect paint, geometry and alpha at actual target size and native scene scale. [Cost comparison and acceptance method](../reviews/2026-12-04-upscale-and-cloud-depth.md). Small components need the density/coverage of their placed rectangle, not necessarily a full 16:9 canvas. Source size, export size, requested window size and actual native capture size are distinct. The [departure blockout](../../assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/README.md) contains planning renders, not native 1440p acceptance or finished paintings.
+
 Use one scene coordinate system for all layers, with x increasing along the line and y increasing down from the railhead. Register each asset's top-left in logical scene pixels. At export, record its dimensions, source pixels per logical scene pixel and any trim offset. Keep colour and material masks aligned at the same dimensions. The placement note belongs with the art packet and uses plain text or a table.
 
-Plan middle and far source runs wider than 5120 px. Start with a joined **8192 × 3072 px** study per depth layer at **2 source px per logical scene px**. That supplies a 4096 × 1536 logical painting. If the generator delivers smaller images, build width by extending the composition in adjacent passes and painting through the joins. Repainting or extending the view earns the extra coverage. Upscaling a narrow painting preserves its existing coverage.
+Plan middle and far source runs wider than 5120 px. Start with a joined **8192 × 3072 px** study per depth layer at **2 export px per logical scene px**. That supplies a 4096 × 1536 logical painting. Treat this as a registration/coverage target, not proof of genuine detail or a mandate to regenerate. If more world coverage is needed, extend the composition in adjacent passes and paint through the joins. If only pixel density is short, trial upscaling and inspect it. Upscaling a narrow painting preserves its existing world coverage; it cannot create new scenery. Enhance a shared plane before cutting runtime tiles, retaining exact guard samples and registration.
 
 For each finite layer, size the joined width in logical pixels to at least the widest crop plus its full signed-motion span (maximum offset minus minimum offset) plus edge margins on both sides. For example, a 2560 px wide crop, 1300 px of middle-layer travel and a 64 px margin per side need 3988 logical pixels, or 7976 source pixels at 2×. Give the far layer its own span. Check the full vertical extent around the rail anchor for the tallest crop. For long stretches of countryside, reuse compatible low-detail panels between placed landmarks. Add unique width for a town approach or a departure reveal that would expose a repeated skyline.
 
@@ -103,11 +110,11 @@ Map the asset once and reference its ID from every scene that uses it. Put direc
 
 The Reservoir Branch registration study joins Shallows, Spillway and Reeds at native pixel scale. Two 128 px overlaps combine 6514 source pixels of panel width into 6258 px of scenery. The waterline registers around master source y = 466 px and a separate far ridge drifts behind it. Use the draft to review registration and movement. The dam geometry needs a new landmark pass with continuous banks. [Source files and exact prompts](../../assets/art/drafts/daytime-routes/PROMPTS.md#wide-reservoir-branch-layer-studies)
 
-**Bellweather to Reservoir Branch**, a proposed study. Begin on limestone terraces, then spend most of the leg in open countryside. Later, bring the reservoir into view and pass the dam once at a valley narrows.
+**Historical Bellweather to Reservoir Branch study**, retained as a production-method example only. It is not an active city mapping or the current London brief. Begin on limestone terraces, then spend most of the leg in open countryside. Later, bring the reservoir into view and pass the dam once at a valley narrows.
 
 | Packet item | Example |
 | --- | --- |
-| Direction | Matte limestone, cool blue-grey water, fresh muted grass and a simple cool ridge. Borrow terrace rhythm and the shape of the hillside from Bath. Check the route's weather anchor in the [city mapping](../lore/CITY_MAPPING.md). |
+| Direction | Matte limestone, cool blue-grey water, fresh muted grass and a simple cool ridge. Borrow terrace rhythm and the shape of the hillside from Bath. Check the route's weather anchor in the [city mapping](../lore/PLACES.md). |
 | Painted depths | Start each painted depth at 8192 × 3072 source px at 2×. Build adjoining or repeatable countryside panels to cover long countryside travel. Keep the valley banks continuous across the dam section and its neighbours. |
 | Travel | Let the terraces roll away after departure. Use a restrained drift through fields, hedgerows and wooded hills. Place the dam on a late, finite section after the countryside and the first view of water. |
 | Individual cutouts | Register `reservoir-dam` to both abutment points on the middle master and to the upstream waterline and downstream outflow. Record those anchors on the colour export and the terrain it joins. `grassy-track-bed` registers its railhead to y = 0. |

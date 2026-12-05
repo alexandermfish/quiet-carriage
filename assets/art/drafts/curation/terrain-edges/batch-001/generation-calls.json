@@ -1,0 +1,17 @@
+{
+  "task": "terrain-edge-study",
+  "limit": 2,
+  "calls": [
+    {
+      "call": 1,
+      "kind": "built-in edit",
+      "status": "returned",
+      "prompt": "PROMPTS.md",
+      "transparent_background": true,
+      "original_path": "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-b7a4fcb1-89e2-4687-9c5a-54279dfa89a8.png",
+      "saved_path": "assets/art/drafts/curation/terrain-edges/batch-001/01-edge-study-original.png",
+      "sha256": "46c5d90763926e5bccb6fec01776969b8604475afc391b9bf21dabb0285fdda8"
+    }
+  ],
+  "remaining": 1
+}

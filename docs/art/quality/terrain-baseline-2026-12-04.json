@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "contract_sha256": "66c6686abd452bb7ca616880f913dd74d2dcc60593f23c1a21cf5f7d391b13ab",
+  "reviewer": "Codex current session; deliberate visual baseline review, not an independent agent or owner decision",
+  "candidates": [
+    {
+      "path": "assets/art/drafts/downland-depth/r001/downland-fields.png",
+      "sha256": "55e9c03299bcfcc539796a5a5265d77c302cd9568ac2fe32573a332fa324c6e1"
+    },
+    {
+      "path": "assets/art/drafts/downland-depth/r001/downland-far.png",
+      "sha256": "3091767af52bd19cf0efbf488013de6e81124c00f2c8e47a28bb498aac87a4a4"
+    },
+    {
+      "path": "assets/art/drafts/downland-depth/assets.toml",
+      "sha256": "af068a875b849a056e3e5c365380dc67318fc40fc4f0bedd71fbecd64625417b"
+    },
+    {
+      "path": "test-results/screenshots/2026-12-04-harness/captures.json",
+      "sha256": "53e344f1852cb15422723f8774a1368bc0fc86cbd91cc36c2d9416e61e4e93dd"
+    }
+  ],
+  "checks": [
+    {
+      "id": "pair-integrity",
+      "status": "fail",
+      "finding": "The default manifest binds one repeating middle export. RGBA dimensions are valid but there is no distinct production A/B pair or editable pair master.",
+      "evidence": [
+        {
+          "path": "assets/art/drafts/downland-depth/assets.toml",
+          "sha256": "af068a875b849a056e3e5c365380dc67318fc40fc4f0bedd71fbecd64625417b",
+          "kind": "inspection",
+          "locator": "bindings.middle and assets.downland-fields"
+        },
+        {
+          "path": "docs/art/quality/terrain-baseline-measurements.json",
+          "sha256": "d96ee1a80380bfb67e2124b6507a8444a40026c482e6a9030affb5ac0af7effb",
+          "kind": "measurement",
+          "locator": "dimensions,mode,bound_middle_count"
+        }
+      ],
+      "repair": "Prepare two distinct named compatible source/export revisions with registration and validated manifest.",
+      "defect": "missing-pair"
+    },
+    {
+      "id": "repair-preservation",
+      "status": "not_tested",
+      "finding": "No repaired candidate is supplied in this baseline. Earlier separate study failed preservation; it is not adopted as this pair.",
+      "evidence": [],
+      "repair": "Produce a declared repair with exact centre comparison, or explicitly review a replacement composition."
+    },
+    {
+      "id": "complete-painted-edges",
+      "status": "fail",
+      "finding": "The source field/hedge reaches opaque lateral cuts. Native position100 exposes a vertical material jump near x116,y585-695.",
+      "evidence": [
+        {
+          "path": "assets/art/drafts/downland-depth/r001/downland-fields.png",
+          "sha256": "55e9c03299bcfcc539796a5a5265d77c302cd9568ac2fe32573a332fa324c6e1",
+          "kind": "inspection",
+          "locator": "left/right image terminations"
+        },
+        {
+          "path": "docs/art/quality/references/current-hard-join-2026-12-04.png",
+          "sha256": "bb6585166f84f469aaafdfa4b76d165ee2792dedb5d7b85056d0ba92ff1c80b1",
+          "kind": "native-still",
+          "locator": "x116,y585-695;931x987;distance100;hour15;clear"
+        },
+        {
+          "path": "docs/art/quality/terrain-baseline-measurements.json",
+          "sha256": "d96ee1a80380bfb67e2124b6507a8444a40026c482e6a9030affb5ac0af7effb",
+          "kind": "measurement",
+          "locator": "left_edge_opaque_pixels=563,right_edge_opaque_pixels=543"
+        }
+      ],
+      "repair": "Complete both painted side silhouettes and transparent margins in a master while preserving the declared centre.",
+      "defect": "sharp-lateral-cut"
+    },
+    {
+      "id": "painterly-depth",
+      "status": "pass",
+      "finding": "The existing terrain has broad olive field planes and grouped hedge shapes against quieter cool blue far ridges. This narrow style/depth finding does not approve its edges, repetition, clouds or the whole scene.",
+      "evidence": [
+        {
+          "path": "assets/art/drafts/downland-depth/r001/downland-fields.png",
+          "sha256": "55e9c03299bcfcc539796a5a5265d77c302cd9568ac2fe32573a332fa324c6e1",
+          "kind": "inspection",
+          "locator": "broad fields and grouped vegetation, compared with official Reservoir planes"
+        },
+        {
+          "path": "docs/art/quality/references/current-hard-join-2026-12-04.png",
+          "sha256": "bb6585166f84f469aaafdfa4b76d165ee2792dedb5d7b85056d0ba92ff1c80b1",
+          "kind": "native-still",
+          "locator": "ridge y460-575 versus middle y575-700; official train beneath"
+        }
+      ]
+    },
+    {
+      "id": "physical-join",
+      "status": "fail",
+      "finding": "An exposed vertical hedge/field boundary is already visible in a still. No native motion passage was reviewed; the later distance430 still cannot override this failure.",
+      "evidence": [
+        {
+          "path": "docs/art/quality/references/current-hard-join-2026-12-04.png",
+          "sha256": "bb6585166f84f469aaafdfa4b76d165ee2792dedb5d7b85056d0ba92ff1c80b1",
+          "kind": "native-still",
+          "locator": "x116,y585-695"
+        }
+      ],
+      "repair": "Repair the complete pair, then inspect every declared adjacency through at least three normal-speed passages.",
+      "defect": "visible-ground-boundary"
+    },
+    {
+      "id": "crop-coverage",
+      "status": "not_tested",
+      "finding": "All eight existing captures are931x987. Requested default/minimum/wide sizes were overridden; tall stills alone do not cover the criterion.",
+      "evidence": [
+        {
+          "path": "test-results/screenshots/2026-12-04-harness/captures.json",
+          "sha256": "53e344f1852cb15422723f8774a1368bc0fc86cbd91cc36c2d9416e61e4e93dd",
+          "kind": "measurement",
+          "locator": "captures[*].requested_logical_size,actual_pixel_size,requested_crop"
+        }
+      ],
+      "repair": "Capture and inspect actual requested sizes on a suitable existing native desktop; record display scaling and exact join positions."
+    },
+    {
+      "id": "pause-resize-stability",
+      "status": "not_tested",
+      "finding": "There are pure composition/state tests, but no actual native pause/resize/resume clip at this join.",
+      "evidence": [],
+      "repair": "Record native pause, resize and resume with candidate/binary hashes and corroborating clock/placement tests."
+    },
+    {
+      "id": "long-view-variation",
+      "status": "not_tested",
+      "finding": "No30-minute native sequence was watched or recorded; one repeated middle painting cannot establish a varied regional kit.",
+      "evidence": [
+        {
+          "path": "docs/art/quality/terrain-baseline-measurements.json",
+          "sha256": "d96ee1a80380bfb67e2124b6507a8444a40026c482e6a9030affb5ac0af7effb",
+          "kind": "measurement",
+          "locator": "tested_motion_seconds=0,bound_middle_count=1"
+        }
+      ],
+      "repair": "Assemble compatible variation and review an actual30-minute seeded sequence, retaining duration/travel/clip evidence."
+    }
+  ]
+}

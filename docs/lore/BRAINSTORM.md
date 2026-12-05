@@ -1,5 +1,7 @@
 # Game brainstorm
 
+Current direction (4 December 2026): start in London itself. Earlier fictional city names and counterpart proposals below are historical ideas, not active place mappings. Later strangeness can grow from familiar real places. [Places](PLACES.md).
+
 Open questions and candidate ideas for **A Quiet Carriage**. Move agreed world and character direction into the [lore](README.md), player-facing systems and pacing into the [narrative roadmap](../features/ROADMAP.md), and implementation requirements into the [technical spec](../engineering/TECHNICAL_SPEC.md). Ideas below remain proposals unless those documents adopt them.
 
 ## Discovering and stocking the library
@@ -32,7 +34,7 @@ Give the railway a believable geography early. Let stranger names come from thin
 | **Aster Coast** | White cliffs in the afternoon. On a night run, the lighthouse beam passes through the carriage. |
 | **Yesterday Platform** | A pencilled name for a siding that only appears on journeys crossing the date line. |
 
-The [lore](README.md) now settles the setting direction: fictional geography loosely inspired by Turkey through to western Europe, with a partly visible, partly hidden railway map. Exact station placement, regional references and the map layout remain open.
+The [lore](README.md) now starts with London itself and the direct London–Lille route. The earlier fictional-geography premise is superseded for the opening world; named ideas here remain possible later explorations.
 
 ## The traveller's residency and changing nature
 
@@ -177,4 +179,4 @@ These concepts are for later design. The current proof is the train view with a 
 
 ## Weather, celestial light and later space travel
 
-Use a real capital for each fictional-country counterpart's weather/seasonal daylight: England → London, Italy → Rome, extend with the world's other pairs. Keep the lookup independent of expanding geography and travel distance. Sun/moon position should drive actual material illumination; restrained rays and layered generated clouds can make twilight expressive without a heavy renderer. The eventual space setting can stop using terrestrial weather altogether. Exact fictional country names, route progression and space-weather rules remain open.
+Use the actual location for weather and seasonal daylight. London and Rome are current preview anchors; route-driven selection remains future integration. Keep this independent of changing journey distances. A later space setting can introduce other sky/weather rules, without a fictional-country counterpart table.

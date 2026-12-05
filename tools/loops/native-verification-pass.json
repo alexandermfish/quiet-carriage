@@ -1,0 +1,22 @@
+{
+  "objective": "Owner-authorized 30-minute native verification pass, 2026-12-04 23:26\u201323:56 UTC. Add reproducible bounded Linux resource sampling and investigate compositor-forced capture sizing; retain honest native evidence. Zero generations, no art replacement or roadmap expansion; preserve all dirty work and older ledgers. Stop by 23:56 UTC.",
+  "max_tasks": 1,
+  "max_attempts": 2,
+  "tasks": [
+    {
+      "id": "native-verification",
+      "workflow": "mechanics",
+      "objective": "Provide a bounded local process CPU/RSS probe with explicit failure/cleanup evidence and tests. Measure paused and moving exact cloud coverage with the existing release. Investigate actual native crop sizing using only the launched preview window; add an opt-in diagnostic adapter if supported. Inspect resulting captures, report actual sizes, GPU limitations and performance failures honestly; no art acceptance or runtime visual change.",
+      "depends_on": [],
+      "context": [
+        "docs/testing/PERFORMANCE.md",
+        "docs/engineering/README.md",
+        "docs/engineering/PARALLEL_DEVELOPMENT.md"
+      ],
+      "outputs": [
+        "tools/testing/resources.py",
+        "docs/testing/releases/0.1.0/NATIVE_RESOURCE_CHECKPOINT.md"
+      ]
+    }
+  ]
+}

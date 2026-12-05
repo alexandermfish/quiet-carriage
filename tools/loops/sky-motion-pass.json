@@ -1,0 +1,46 @@
+{
+  "objective": "New owner-authorized post-reset pass: cloud density and noticeably drifting train with sparse close foreground. Preserve dirty work and all older exhausted budgets. No automation extension, routes, roadmap changes, deletion, subagents or commits.",
+  "max_tasks": 2,
+  "max_attempts": 2,
+  "tasks": [
+    {
+      "id": "cloud-coverage",
+      "workflow": "mechanics",
+      "objective": "Make 50% coverage show large distant painted banks and 100% coverage a continuous painted cloud ceiling, using existing cloud sources with zero generation calls. Preserve stable identity, independent wind/journey inputs, alpha and depth; bounded variants and renderer budget. Add exact offline coverage diagnostics and inspect actual native day/twilight/night and sampled motion. No terrain replacement or final-art claim.",
+      "depends_on": [],
+      "context": [
+        "docs/art/SCENERY_SPEC.md",
+        "docs/engineering/PARALLEL_DEVELOPMENT.md",
+        "docs/art/CLOUD_LIBRARY_PROPOSAL.md"
+      ],
+      "outputs": [
+        "src/environment/clouds.rs",
+        "docs/testing/releases/0.1.0/SKY_COVERAGE_CHECKPOINT.md"
+      ],
+      "quality": {
+        "contract": "docs/art/quality/cloud-coverage-v1.json",
+        "review": "test-results/loops/sky-motion-pass-2026-12-04/cloud-coverage-review.json"
+      }
+    },
+    {
+      "id": "train-and-verge",
+      "workflow": "mechanics",
+      "objective": "Implement the owner clarification: more noticeable slow train horizontal drift with all mechanism anchors following and no movement at stops. Add occasional rapid near-camera grass passes, using at most one built-in generation plus one targeted repair (two total calls in this new task), charged before each call; exact prompts/originals/hashes retained. Region profile placement must be stable, sparse, culled, stop with travel and draw below UI. Inspect individual exports plus actual native movement. Keep art draft and do not repair terrain through fades or pretend seams are solved.",
+      "depends_on": [],
+      "context": [
+        "docs/art/SCENERY_SPEC.md",
+        "docs/engineering/PARALLEL_DEVELOPMENT.md",
+        "docs/art/CLOUD_LIBRARY_PROPOSAL.md"
+      ],
+      "outputs": [
+        "src/motion.rs",
+        "src/ui/verge.rs",
+        "docs/testing/releases/0.1.0/TRAIN_VERGE_CHECKPOINT.md"
+      ],
+      "quality": {
+        "contract": "docs/art/quality/train-and-verge-v1.json",
+        "review": "test-results/loops/sky-motion-pass-2026-12-04/train-and-verge-review.json"
+      }
+    }
+  ]
+}

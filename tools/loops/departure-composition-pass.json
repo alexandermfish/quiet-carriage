@@ -1,0 +1,43 @@
+{
+  "objective": "Execute the approved whole-scene assessment on one London departure: joined composition, native moving blockout and editable master/repair proof before painted regional production. New direct authorization; old automation remains paused.",
+  "max_tasks": 2,
+  "max_attempts": 2,
+  "tasks": [
+    {
+      "id": "registered-scene-proof",
+      "workflow": "mechanics",
+      "objective": "Create a named layered vector blockout master, deterministic registered exports and an opt-in Rust-native study preview with actual train/UI. Add bounded native sequence capture and record exact frames/timing/crop. Demonstrate a pixel-preserving local source repair. Do not replace live art or claim the blockout is painting. Fixed checks required.",
+      "depends_on": [],
+      "context": [
+        "docs/reviews/2026-12-04-scene-production.md",
+        "docs/art/SCENERY_ASSET_PRODUCTION.md",
+        "docs/engineering/TECHNICAL_SPEC.md"
+      ],
+      "outputs": [
+        "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/source/master.svg",
+        "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/study.json",
+        "docs/testing/releases/0.1.0/DEPARTURE_STUDY_CHECKPOINT.md"
+      ]
+    },
+    {
+      "id": "composition-review",
+      "workflow": "artwork",
+      "objective": "Inspect the connected master, five actual native key views and bounded sampled native motion, then review against the scoped composition contract. Make the editable-master boundary explicit. Zero image generations in this composition gate: owner-selected composition precedes production paint; no artwork approval inferred. Prepare the exact production slice handoff rather than generate unrelated panels.",
+      "depends_on": [
+        "registered-scene-proof"
+      ],
+      "context": [
+        "docs/art/quality/london-departure-composition-v1.json",
+        "docs/art/VISUAL_SPEC.md",
+        "docs/art/regions/london/ASSET_GENERATION.md"
+      ],
+      "outputs": [
+        "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/REVIEW.md"
+      ],
+      "quality": {
+        "contract": "docs/art/quality/london-departure-composition-v1.json",
+        "review": "test-results/loops/departure-composition-2026-12-04/composition-review.json"
+      }
+    }
+  ]
+}

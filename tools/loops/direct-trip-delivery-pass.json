@@ -1,0 +1,91 @@
+{
+  "objective": "Deliver the direct London\u2013Lille core across the remaining authorized window, correcting visible terrain joins and long-view repetition without blocking independent engineering on owner art decisions. Ordinary city countryside should be researched autonomously; distinctive geography gets deliberate direction.",
+  "max_tasks": 5,
+  "max_attempts": 2,
+  "tasks": [
+    {
+      "id": "terrain-overlap",
+      "workflow": "mechanics",
+      "objective": "Implement geometric terrain overlap with stable alternating over/under order, never crossfading or mirrored recognisable landmarks. Provide authored seam-cover placement using compatible existing/diagnostic pieces, tied to the same displacement as the seam. Bound visible work and texture residency. Add deterministic journey variation/placement foundations for a 30-minute non-repeating composition without claiming that the current single painting is varied or its opaque cut edges are repaired. Preserve source art, clocks, route topology and no new event scheduler. Capture actual diagnostic integration if native preview permissions allow; keep finite landmarks finite.",
+      "depends_on": [],
+      "context": [
+        "docs/engineering/HANDOFF.md",
+        "docs/art/SCENERY_SPEC.md",
+        "docs/art/ASSET_MANIFEST.md",
+        "docs/engineering/PARALLEL_DEVELOPMENT.md",
+        "src/ui/composition.rs",
+        "docs/art/SCENERY_ASSET_PRODUCTION.md"
+      ],
+      "outputs": [
+        "docs/testing/releases/0.1.0/TERRAIN_OVERLAP_CHECKPOINT.md"
+      ]
+    },
+    {
+      "id": "regional-research-guide",
+      "workflow": "research",
+      "objective": "Find primary landscape-character, countryside, rail-approach or regional design guides for countryside outside London and Lille; use Lake Como only as a deliberately exceptional setting, not a new playable route. Build a reusable sourced method for ordinary city-adjacent countryside: terrain, vegetation, agriculture/field boundaries, materials, dispersed buildings, rail constraints, subtle regional differences and exclusions. Ordinary researched briefs should not require owner direction at every step; reserve explicit composition choices for distinctive landmarks or ambiguity. Preserve manual approval of final artwork. No generations or invented real-world facts.",
+      "depends_on": [],
+      "context": [
+        "docs/art/regions/README.md",
+        "docs/art/SCENERY_ASSET_PRODUCTION.md",
+        "assets/routes/map.json",
+        "docs/art/regions/lille/city.toml"
+      ],
+      "outputs": [
+        "docs/art/regions/COUNTRYSIDE_RESEARCH.md"
+      ]
+    },
+    {
+      "id": "terrain-edge-study",
+      "workflow": "artwork",
+      "objective": "Prepare one bounded edge-completion/overlap study for the existing downland middle export, not a whole regional asset kit. Inspect source at native scale and official scenery reference first; write exact prompts and preserve originals/hashes/provenance. At most one built-in image generation edit plus one repair, two calls in this NEW task only, charged before submission; old cloud budget stays exhausted. Seek irregular complete painted silhouettes with transparent side margins, continuity of broad slope/hedge forms and a stable interior; no fades, mirrored geography, new editor or API/CLI. Inspect exports together over quiet support; quantify any unintended interior changes. Produce review evidence and leave awaiting_owner without activating or deleting anything. If built-in generation is unavailable, record the limitation and finish independent work.",
+      "depends_on": [
+        "terrain-overlap"
+      ],
+      "context": [
+        "docs/engineering/HANDOFF.md",
+        "docs/art/SCENERY_SPEC.md",
+        "docs/art/ASSET_MANIFEST.md",
+        "docs/engineering/PARALLEL_DEVELOPMENT.md",
+        "docs/art/references/README.md",
+        "assets/art/scenery/london-country/production/assets.toml"
+      ],
+      "outputs": [
+        "assets/art/drafts/curation/terrain-edges/batch-001/review.md",
+        "assets/art/drafts/curation/terrain-edges/batch-001/generation-calls.json"
+      ]
+    },
+    {
+      "id": "direct-trip-state",
+      "workflow": "mechanics",
+      "objective": "Verify and repair direct-trip state integration without destination artwork: departure, quiet travel, arrival, ETA changes, scenic stop and timer pause near expiry; consumed geography does not replay on continuing a leg and explicit reset has documented semantics. Keep focus/world/weather/decorative clocks independent, preserve temporary notes and no new routes/persistence/event pool. Use meaningful app-level sequences and fixed gates; do not claim Lille arrival art exists.",
+      "depends_on": [],
+      "context": [
+        "docs/features/FOCUS_MECHANICS.md",
+        "docs/features/ROUTE_TIMELINE.md",
+        "docs/engineering/TECHNICAL_SPEC.md",
+        "src/app/update.rs",
+        "src/app/tests.rs"
+      ],
+      "outputs": [
+        "docs/testing/releases/0.1.0/DIRECT_TRIP_CHECKPOINT.md"
+      ]
+    },
+    {
+      "id": "native-capture-harness",
+      "workflow": "mechanics",
+      "objective": "Create a small reproducible native screenshot/inspection harness using the existing Rust capture path and release binary, bounded runs, timeouts and guaranteed child cleanup. Record requested vs actual dimensions, position/hour/weather, source/binary hashes and exact commands. Support several scene/crop cases without leaving windows running; do not claim screenshots prove input, 30-minute motion, performance or art approval. Current user explicitly requested screenshots; native capture is authorized. Preserve game default diagnostics and no web server or external editor.",
+      "depends_on": [],
+      "context": [
+        "docs/testing/README.md",
+        "docs/testing/releases/0.1.0/PLAN.md",
+        "docs/testing/PERFORMANCE.md",
+        "src/app/capture.rs",
+        "src/app/options.rs"
+      ],
+      "outputs": [
+        "docs/testing/releases/0.1.0/NATIVE_CAPTURE_CHECKPOINT.md"
+      ]
+    }
+  ]
+}

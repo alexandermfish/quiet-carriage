@@ -2,6 +2,14 @@
 
 The [coordinator skill](../../tools/loops/SKILL.md), routed by root `AGENTS.md`, uses the current coding-agent session to synthesize and execute task-specific workflows. Four leaf workflows cover focus research, Rust mechanics, European station artwork and rejected-draft cleanup. The command-line helper validates dependencies, enforces task/attempt budgets, records evidence hashes, runs fixed Rust gates and holds artwork for owner review. It does not run models or continue after the agent session ends.
 
+## Delivery loop and execution
+
+The owner identified a real orchestration defect on 4 December: the asset batch stopped at owner review, then a two-task mechanics batch finished and left no background work despite known ready delivery tasks. Child budgets worked, but the scheduled prompt targeted a single child rather than the direct-trip objective.
+
+`tools/loops/delivery-session.json` now names the approved child runs and the original 04:20 UTC stop time. `python3 tools/loops/delivery.py tools/loops/delivery-session.json` reads their actual states, prioritizes any running attempt, then chooses the next ready task across children. It does not mutate ledgers, execute models, grant art approval or replenish budgets. A completed child or art wait cannot hide independent ready mechanics. Missing state/path or checkout mismatch fails visibly. Tests exercise these cases and the hard deadline.
+
+The existing thread heartbeat supplies scheduled execution. Its prompt must read the delivery selector, execute actual selected work, record verification and select again. It must not stop merely because an old art child is waiting. If approved work is exhausted or time expires, it reports the exact remaining gates and pauses; that is not automatic product acceptance. New scope still needs owner authorization. [Official scheduled-task documentation](https://learn.chatgpt.com/docs/automations) confirms local-project tasks require the computer and desktop app to remain running.
+
 ## Run and resume
 
 Python 3.11+ runs the coordinator and cleanup. The artwork packet helper also needs Pillow (`python3 -m pip install -r tools/loops/requirements.txt` in a development environment). These are development tools, outside the Rust app and its Cargo build.
@@ -29,7 +37,11 @@ No runtime service or graph framework is needed for this small dependency graph.
 
 The [asset pipeline review](../reviews/2026-12-04-asset-pipeline.md) identifies a current limit: these tools coordinate draft preparation and curation, but do not yet provide editable production masters, validated runtime manifest binding or reliable precise image edits. The artwork workflow now distinguishes composition selection from named production/repair tasks. Do not treat this procedural improvement as an implemented asset editor or automatically approved production pipeline.
 
+The [main-loop review](../reviews/2026-12-04-main-loop.md) distinguishes the direct-trip delivery loop from its asset-pipeline child run. Keep mechanics ready around owner art waits: validate and bind existing exports, then verify shared framing, authored placements and journey state. The coordinator session supplies the higher-level planning; another orchestration service is not currently needed. Its next-run candidates do not extend an active run's task budget.
+
 ## Order and future loops
+
+The [quality-loop contract](QUALITY_LOOPS.md) now adds opt-in hash-bound standards and reviews to `loop.py`. Quality-gated tasks cannot finish on failed or untested criteria; repeated identical defects stop for a method change. Existing plans and art budgets remain intact. The [terrain standard](../art/quality/TERRAIN_PAIR.md) is the first proving ground, with a deliberately failing current-scene baseline rather than an invented approval.
 
 Polish the direct London → Lille journey first: a coherent departure, optional map/progress, sustained country, scenic stopping and an identifiable arrival. Use the current official reference assets and deliberate replacements only where that trip needs them. Additional European city packets, branches and creative event pools require a later scope decision after this acceptance gate. The separate [proposed improvements](../features/PROPOSED_IMPROVEMENTS.md) are not scheduled roadmap work.
 

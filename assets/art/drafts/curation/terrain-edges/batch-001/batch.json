@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "status": "awaiting_owner",
+  "tileable": false,
+  "mirroring_allowed": false,
+  "candidates": [
+    {
+      "id": "candidate-01",
+      "file": "packet/candidate-01.png",
+      "source": "/home/al/code/quiet-carriage/assets/art/drafts/curation/terrain-edges/batch-001/01-edge-study-original.png",
+      "sha256": "46c5d90763926e5bccb6fec01776969b8604475afc391b9bf21dabb0285fdda8",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "decision": "pending",
+      "decision_by": "",
+      "feedback": ""
+    }
+  ],
+  "joins": [],
+  "cleanup": [],
+  "limits": "Edge metrics and static previews do not approve joins, repetition or native motion.",
+  "phase": "edge-completion and overlap study; not approved production",
+  "generation_calls": 1,
+  "generation_limit": 2,
+  "remaining_calls": 1,
+  "native_review": {
+    "captures": [
+      "test-results/loops/direct-trip-delivery-pass-2026-12-04/terrain-edge-study/attempt-1/native-edge-study-100.png",
+      "test-results/loops/direct-trip-delivery-pass-2026-12-04/terrain-edge-study/attempt-1/native-edge-study-430.png"
+    ],
+    "actual_size": [
+      931,
+      987
+    ],
+    "positions": [
+      100,
+      430
+    ],
+    "hour": 15,
+    "weather": "clear",
+    "loop_step": 1629,
+    "alternate_overlap": true,
+    "motion": "NOT_TESTED"
+  },
+  "precision": "FAIL: 91.94% of original protected opaque centre pixels differ by >2 in at least one RGBA channel"
+}

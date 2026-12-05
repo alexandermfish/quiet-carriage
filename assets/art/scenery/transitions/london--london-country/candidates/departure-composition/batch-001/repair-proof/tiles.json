@@ -1,0 +1,66 @@
+{
+  "tile_pairs": [
+    {
+      "plane": "far",
+      "left": 0,
+      "right": 1,
+      "matching_padding": true
+    },
+    {
+      "plane": "far",
+      "left": 1,
+      "right": 2,
+      "matching_padding": true
+    },
+    {
+      "plane": "far",
+      "left": 2,
+      "right": 3,
+      "matching_padding": true
+    },
+    {
+      "plane": "far",
+      "left": 3,
+      "right": 4,
+      "matching_padding": true
+    },
+    {
+      "plane": "far",
+      "left": 4,
+      "right": 5,
+      "matching_padding": true
+    },
+    {
+      "plane": "middle",
+      "left": 0,
+      "right": 1,
+      "matching_padding": true
+    },
+    {
+      "plane": "middle",
+      "left": 1,
+      "right": 2,
+      "matching_padding": true
+    },
+    {
+      "plane": "middle",
+      "left": 2,
+      "right": 3,
+      "matching_padding": true
+    },
+    {
+      "plane": "middle",
+      "left": 3,
+      "right": 4,
+      "matching_padding": true
+    },
+    {
+      "plane": "middle",
+      "left": 4,
+      "right": 5,
+      "matching_padding": true
+    }
+  ],
+  "total_decoded_bytes": 105705600,
+  "source_density": "1px/world unit; diagnostic only. Full-screen production minimum2560x1440 native, with extra margins."
+}

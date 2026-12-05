@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "owner_decision": "pending",
+  "generation_calls": 0,
+  "method": "Pillow Lanczos, premultiplied alpha, whole plane before tiling",
+  "pillow_version": "13.0.0",
+  "tool_sha256": "224a53653eafb128c879d06f60c9b27b51114d9b38ac00deca7be81d76ed40ae",
+  "source": "assets/art/scenery/transitions/london--london-country/candidates/outskirts-paint/batch-001/originals/london-outskirts-colour-01.png",
+  "source_sha256": "fba032f8dde85e0100ea5088f09af06f2e3c0ddea45bdb96a9ce6a28bad98c48",
+  "source_dimensions": [
+    1672,
+    941
+  ],
+  "source_mode": "RGB",
+  "nominal_uniform_scale": 1.5311004784688995,
+  "rounded_scaled_dimensions": [
+    2560,
+    1441
+  ],
+  "crop_box": [
+    0,
+    0,
+    2560,
+    1440
+  ],
+  "crop_anchor": "centre; odd excess removed at right/bottom",
+  "output": "upscaled.png",
+  "output_sha256": "fcab6019273983e8784b4726f044c66c496fdca7c585ec2c84322bcf06c6409a",
+  "dimensions": [
+    2560,
+    1440
+  ],
+  "mode": "RGBA",
+  "icc_profile_preserved": false,
+  "tile_limit": [
+    2304,
+    1536
+  ],
+  "guard_pixels": 1,
+  "tiles": [
+    {
+      "path": "tile-000.png",
+      "sha256": "67b12865b86143b2c4ec1018b4c82d4e0f1bfbb7f927cc4242ea51b37082444f",
+      "dimensions": [
+        2303,
+        1440
+      ],
+      "source_box": [
+        0,
+        0,
+        2303,
+        1440
+      ],
+      "content_rect": [
+        0,
+        0,
+        2302,
+        1440
+      ],
+      "uv": [
+        0.0,
+        0.0,
+        0.9995657837603127,
+        1.0
+      ]
+    },
+    {
+      "path": "tile-001.png",
+      "sha256": "c0b98f7a7b2a7c6437c3918a2e3d1d1e189b4ef67b7578f5975cc8e477e015da",
+      "dimensions": [
+        259,
+        1440
+      ],
+      "source_box": [
+        2301,
+        0,
+        2560,
+        1440
+      ],
+      "content_rect": [
+        2302,
+        0,
+        258,
+        1440
+      ],
+      "uv": [
+        0.003861003861003861,
+        0.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "runtime_rgba8_bytes": 14757120,
+  "limitations": "Resampling adds no authored detail or world coverage. Not native-scene or owner acceptance."
+}

@@ -8,7 +8,7 @@
       "workflow": "mechanics",
       "objective": "Specify and implement a small production-manifest validator around existing regional TOML asset IDs and current downland exports. Check references, actual dimensions and hashes, registration/scale, companions and review revision validity. Distinguish planned records from usable exports. Preserve existing files and test meaningful invalid-input cases. Do not build a catalogue UI or install a new editor.",
       "depends_on": [],
-      "context": ["docs/reviews/2026-12-04-asset-pipeline.md", "docs/art/SCENERY_ASSET_PRODUCTION.md", "docs/art/regions/london/assets.toml", "assets/art/drafts/downland-depth/assets.toml", "docs/engineering/PARALLEL_DEVELOPMENT.md"],
+      "context": ["docs/reviews/2026-12-04-asset-pipeline.md", "docs/art/SCENERY_ASSET_PRODUCTION.md", "docs/art/regions/london/assets.toml", "assets/art/scenery/london-country/production/assets.toml", "docs/engineering/PARALLEL_DEVELOPMENT.md"],
       "outputs": ["docs/art/ASSET_MANIFEST.md", "tools/assets/validate.py", "tools/assets/tests/test_validate.py"]
     },
     {
@@ -24,7 +24,7 @@
       "workflow": "artwork",
       "objective": "Phase: regional brief only, zero generation calls. Research Lille's international station and railway approaches using primary sources and follow the regional workflow. Resolve its place mapping, create sourced city keywords, EXIT/ENTRY layout and a sparse asset manifest for the direct London–Lille destination. Describe rail-relative geometry, both directions, native crops, neighboring joins and provenance. Link it in the regional index and leave the brief awaiting owner review. Do not invent approved fiction or generate the whole city kit.",
       "depends_on": [],
-      "context": ["docs/art/regions/README.md", "docs/lore/city-map.toml", "docs/art/SCENERY_ASSET_PRODUCTION.md", "assets/routes/map.json", "docs/art/regions/interludes/london-lille/ASSET_GENERATION.md"],
+      "context": ["docs/art/regions/README.md", "assets/routes/map.json", "docs/art/SCENERY_ASSET_PRODUCTION.md", "assets/routes/map.json", "docs/art/regions/interludes/london-lille/ASSET_GENERATION.md"],
       "outputs": ["docs/art/regions/lille/city.toml", "docs/art/regions/lille/ASSET_GENERATION.md", "docs/art/regions/lille/assets.toml"]
     },
     {

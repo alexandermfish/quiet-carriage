@@ -1,0 +1,39 @@
+schema = 1
+owner = "downland-depth-prototype"
+status = "runtime-draft-awaiting-owner"
+generation_brief = "source/downland-prototype/r001/PROMPTS.md"
+
+[bindings]
+far = "downland-far"
+middle = "downland-fields"
+
+[assets.downland-far]
+state = "draft"
+sha256 = "3091767af52bd19cf0efbf488013de6e81124c00f2c8e47a28bb498aac87a4a4"
+layer = "far"
+usage = "loop"
+revision = "r001"
+runtime = ["assets/art/scenery/london-country/production/exports/downland-prototype/r001/downland-far.png"]
+dimensions = [1881, 836]
+mirror = false
+source_scale = 1.0
+top_relative_to_rail = -627.0
+travel_factor = 0.8
+edge_overlap_fraction = 0.0
+
+[assets.downland-fields]
+state = "draft"
+sha256 = "55e9c03299bcfcc539796a5a5265d77c302cd9568ac2fe32573a332fa324c6e1"
+layer = "middle"
+usage = "loop"
+revision = "r001"
+runtime = ["assets/art/scenery/london-country/production/exports/downland-prototype/r001/downland-fields.png"]
+dimensions = [2172, 724]
+mirror = false
+source_scale = 1.0
+top_relative_to_rail = -362.0
+travel_factor = 3.5
+edge_overlap_fraction = 0.0
+
+# Startup-bound technical drafts, not owner-approved. No shader crossfade.
+# Multiple compatible authored middle pieces remain a separate production need.

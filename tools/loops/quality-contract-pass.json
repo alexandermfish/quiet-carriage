@@ -1,0 +1,23 @@
+{
+  "objective": "Make review against pinned quality standards executable in bounded project loops, then establish an honest terrain-pair baseline without generating or activating art.",
+  "max_tasks": 2,
+  "max_attempts": 2,
+  "tasks": [
+    {
+      "id": "quality-gate",
+      "workflow": "mechanics",
+      "objective": "Add opt-in versioned quality contracts and hash-bound reviews to the existing coordinator. Require complete per-criterion technical/visual/integration findings and matching evidence; fail and untested checks cannot complete a quality-gated task. Retry actionable failures within existing attempt budgets; stop repeated identical failures for a method change. Preserve owner art approval, old ledgers, and independent ready work. Document the review process and verify meaningful gate tests plus fixed checks. No new runtime framework or model spawning.",
+      "depends_on": [],
+      "context": ["docs/engineering/LOOPS.md", "tools/loops/loop.py", "tools/loops/workflows/mechanics.md", "docs/reviews/2026-12-04-main-loop.md"],
+      "outputs": ["docs/testing/releases/0.1.0/QUALITY_GATE_CHECKPOINT.md", "docs/engineering/QUALITY_LOOPS.md"]
+    },
+    {
+      "id": "terrain-standard-baseline",
+      "workflow": "research",
+      "objective": "Create the first versioned terrain-pair quality standard using official style references, explicit non-approved negative examples and fixed comparison conditions. Inspect reference/source exports and existing native captures. Produce a machine-validated baseline review that honestly fails current edges and leaves moving/crop checks untested. Distinguish diagnosing the current pair from producing an accepted replacement pair. Specify one exact next repair and the editable-source/tooling prerequisite. Zero generations, no asset changes/approval, no reset of earlier art budgets, no new routes or roadmap changes.",
+      "depends_on": ["quality-gate"],
+      "context": ["docs/art/SCENERY_SPEC.md", "docs/art/SCENERY_ASSET_PRODUCTION.md", "docs/art/references/README.md", "docs/art/VISUAL_SPEC.md", "assets/art/drafts/curation/terrain-edges/batch-001/review.md", "docs/testing/releases/0.1.0/NATIVE_CAPTURE_CHECKPOINT.md"],
+      "outputs": ["docs/art/quality/terrain-pair-v1.json", "docs/art/quality/TERRAIN_PAIR.md", "docs/art/quality/terrain-baseline-2026-12-04.json"]
+    }
+  ]
+}

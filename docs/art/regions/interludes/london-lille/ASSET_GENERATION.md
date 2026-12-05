@@ -1,10 +1,12 @@
 # London–Lille INTERLUDE assets
 
-This connection owns the countryside and crossing between the city kits. Join the [London EXIT](../../london/ASSET_GENERATION.md) at its outskirts to the future Lille ENTRY. Use compatible assets in reverse order on the return crossing. Keep sky, track and distance continuous through the joins. London and Lille are real-world references for the authored route. [Network Rail HS1](https://www.networkrail.co.uk/our-work/our-routes/network-rail-high-speed/)
+This connection owns the countryside and crossing between the city kits. Join the [London EXIT](../../london/ASSET_GENERATION.md) at its outskirts to the [draft Lille ENTRY](../../lille/ASSET_GENERATION.md). Use compatible assets in reverse order for a future return composition; this does not add a reverse playable link. Keep sky, track and distance continuous through the joins. London and Lille are real-world references for the authored route. [Network Rail HS1](https://www.networkrail.co.uk/our-work/our-routes/network-rail-high-speed/)
 
 ## Sparse inventory
 
-The [connection asset map](assets.toml) records the IDs, order and repeat behavior. The continental countryside inventory is open pending the Lille study.
+The [connection asset map](assets.toml) records the IDs, order and repeat behavior. The continental countryside inventory remains sparse; the [Lille profile](../../lille/city.toml) now supplies sourced low-relief field/brick/vegetation keywords, with planned city-owned middle pieces in its own inventory. No continental exports are approved or generated. Do not duplicate those city IDs in this manifest before a cross-packet composition contract exists.
+
+At the continental handoff, carry quiet low-relief land and the same railhead/sleeper scale into Lille's outskirts. Let authored field silhouettes overlap over far support, without terrain crossfade or reflected slopes. Register the city-owned `lille-open-track-join` against this connection's `london-lille-country-track-bed`; the latter remains connection-owned. A road, bank or water feature crossing that boundary requires matched endpoints and one transform where surfaces touch. Different scenery depth may change at the occluded boundary; the rail itself cannot jump scale or height. Both entry and exit are design checks, not implemented travel here.
 
 | Layer | First-pass assets | Direction |
 | --- | --- | --- |

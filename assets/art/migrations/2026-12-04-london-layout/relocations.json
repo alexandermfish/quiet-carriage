@@ -1,0 +1,504 @@
+{
+  "schema": 1,
+  "scope": "London-first asset relocation; no art promotion or pixel edits",
+  "historical_paths": "Exact prompts, pinned review JSON, old study manifests and capture receipts retain their recorded paths. Resolve moved files through this table.",
+  "files": [
+    {
+      "old": "assets/art/london-station-backdrop.png",
+      "new": "assets/art/scenery/london/production/exports/station/r001/london-station-backdrop.png",
+      "sha256_before": "90c1bd8a519685b833b67098977f30112143f2fedd545714412fca47b315d22f",
+      "sha256_after": "90c1bd8a519685b833b67098977f30112143f2fedd545714412fca47b315d22f",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/london-shed-bays.png",
+      "new": "assets/art/scenery/london/production/exports/station/r001/london-shed-bays.png",
+      "sha256_before": "ebac716bca2015f6b8c7b0d392d92d3c8f64a78b695c1cc66ee3bcb8dad5be35",
+      "sha256_after": "ebac716bca2015f6b8c7b0d392d92d3c8f64a78b695c1cc66ee3bcb8dad5be35",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/london-station-track.png",
+      "new": "assets/art/scenery/london/production/exports/station/r001/london-station-track.png",
+      "sha256_before": "f1d756108ff31b68b33b7beebb571ff293814f36d77ae6e83086e043131c93d2",
+      "sha256_after": "f1d756108ff31b68b33b7beebb571ff293814f36d77ae6e83086e043131c93d2",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/london-near-platform.png",
+      "new": "assets/art/scenery/london/production/exports/station/r001/london-near-platform.png",
+      "sha256_before": "63100fbdf24635b62b768481a7ae61aef6126661afcb32c69c41a74dcabd8fc4",
+      "sha256_after": "63100fbdf24635b62b768481a7ae61aef6126661afcb32c69c41a74dcabd8fc4",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/london-platform-bays.png",
+      "new": "assets/art/scenery/london/production/exports/station/r001/london-platform-bays.png",
+      "sha256_before": "ec69e640166b41a9c135e34ee7a4cd8b02c4473916af5185dd586c2ea5210eb6",
+      "sha256_after": "ec69e640166b41a9c135e34ee7a4cd8b02c4473916af5185dd586c2ea5210eb6",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/london-exit-city.png",
+      "new": "assets/art/scenery/london/production/exports/town/r001/london-exit-city.png",
+      "sha256_before": "9dd56c1959a4078d1b731ed136d222aefb717b5a99303b1fb723ef1902d8f82e",
+      "sha256_after": "9dd56c1959a4078d1b731ed136d222aefb717b5a99303b1fb723ef1902d8f82e",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-station/PROMPTS.md",
+      "new": "assets/art/scenery/london/production/source/legacy-r001/PROMPTS.md",
+      "sha256_before": "1c2b5eb2e92d4d7491c56e16617ed9c5fafd03f90024630b08a8875edfa6cc93",
+      "sha256_after": "d93243dfefe302fdef4759a2bb991c89634dfcc15ff86ceacf2df73627a3f554",
+      "bytes_preserved": false
+    },
+    {
+      "old": "assets/art/drafts/london-station/city-exit-grand-source.png",
+      "new": "assets/art/scenery/london/production/source/legacy-r001/city-exit-grand-source.png",
+      "sha256_before": "feece404947b646ad057503638a1963e010b0d5d727fec65f85d97720360e9ea",
+      "sha256_after": "feece404947b646ad057503638a1963e010b0d5d727fec65f85d97720360e9ea",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-station/shed-simplified-source.png",
+      "new": "assets/art/scenery/london/production/source/legacy-r001/shed-simplified-source.png",
+      "sha256_before": "59951a01150b7ff09edfed81d5fbed4b67aaf9e104015f841d1d28012184d5cb",
+      "sha256_after": "59951a01150b7ff09edfed81d5fbed4b67aaf9e104015f841d1d28012184d5cb",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/PRODUCTION_HANDOFF.md",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/PRODUCTION_HANDOFF.md",
+      "sha256_before": "7197bab528f666b16e391105f74d2f35028237fae71bb8d3e550a7914856a4cc",
+      "sha256_after": "1514389cb7229ca76a8f486a812edabd8afe53049b25ba891f8d01323dc700ad",
+      "bytes_preserved": false
+    },
+    {
+      "old": "assets/art/drafts/london-departure/README.md",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/README.md",
+      "sha256_before": "302ccab0bb20ea991a46c659270e2865c22594a0e0a1d76e290644fc52d81246",
+      "sha256_after": "56de7a3348d3e5f1789e61f96a06c6521dce2f85b64293a61fd3f7ce1d59e5be",
+      "bytes_preserved": false
+    },
+    {
+      "old": "assets/art/drafts/london-departure/REVIEW.md",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/REVIEW.md",
+      "sha256_before": "ebe0e20e3286dc1d528beeb20c0a33514c9a2152f5adbcb6470aa2293044372d",
+      "sha256_after": "ebe0e20e3286dc1d528beeb20c0a33514c9a2152f5adbcb6470aa2293044372d",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/01-shed.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/01-shed.png",
+      "sha256_before": "b8d07b4f4bb132f6de17275c4e773624d0de150a867b3327be5b38ba7412f27b",
+      "sha256_after": "b8d07b4f4bb132f6de17275c4e773624d0de150a867b3327be5b38ba7412f27b",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/01-shed.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/01-shed.svg",
+      "sha256_before": "b2eafc43be0dcb41556a7d36911ef2da02d79ca1e54cebcbceefff6780e9ce7f",
+      "sha256_after": "b2eafc43be0dcb41556a7d36911ef2da02d79ca1e54cebcbceefff6780e9ce7f",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/02-city.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/02-city.png",
+      "sha256_before": "61d9d8361e1d9e9b32d1a8f132c70a729dba18b72e4346b71a11389e6090ccc0",
+      "sha256_after": "61d9d8361e1d9e9b32d1a8f132c70a729dba18b72e4346b71a11389e6090ccc0",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/02-city.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/02-city.svg",
+      "sha256_before": "60ef67a81ab66370053cc15da2f4ac04d8916fb07aeb6f2edffd7e55eedd2b4a",
+      "sha256_after": "60ef67a81ab66370053cc15da2f4ac04d8916fb07aeb6f2edffd7e55eedd2b4a",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/03-outskirts.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/03-outskirts.png",
+      "sha256_before": "6d4fd237f0095ebd0ea7d0331d7cdde0c0c8dbdf9015d08432b577702a380e8b",
+      "sha256_after": "6d4fd237f0095ebd0ea7d0331d7cdde0c0c8dbdf9015d08432b577702a380e8b",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/03-outskirts.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/03-outskirts.svg",
+      "sha256_before": "2470cc7b811405c0ff64e5a500bf30b720e25290987d65fbabaa2cf2763d5789",
+      "sha256_after": "2470cc7b811405c0ff64e5a500bf30b720e25290987d65fbabaa2cf2763d5789",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/04-wall-end.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/04-wall-end.png",
+      "sha256_before": "be17ea372d1cc2390d6ae8e7a0475103300d1bcb5dfb172f5399d2a70c144d21",
+      "sha256_after": "be17ea372d1cc2390d6ae8e7a0475103300d1bcb5dfb172f5399d2a70c144d21",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/04-wall-end.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/04-wall-end.svg",
+      "sha256_before": "cfe2d6d85df520419de322f87d2e13050f0f102b530687dc6b1797c2bbf428dd",
+      "sha256_after": "cfe2d6d85df520419de322f87d2e13050f0f102b530687dc6b1797c2bbf428dd",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/05-fields.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/05-fields.png",
+      "sha256_before": "eccf8dc010f0aaab74055ed6f1f7bb5680752256a29830f6d705822f7ff03ea2",
+      "sha256_after": "eccf8dc010f0aaab74055ed6f1f7bb5680752256a29830f6d705822f7ff03ea2",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/05-fields.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/05-fields.svg",
+      "sha256_before": "9080584ac2fba0c4ba8fed861ea621183fee9a10d438f34f044091fb00803310",
+      "sha256_after": "9080584ac2fba0c4ba8fed861ea621183fee9a10d438f34f044091fb00803310",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/overview.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/overview.png",
+      "sha256_before": "5f2b8e76b4c48a88435a06653832bbc9738b51ff5e27415520ab173e555c5b3c",
+      "sha256_after": "5f2b8e76b4c48a88435a06653832bbc9738b51ff5e27415520ab173e555c5b3c",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/crop-plans-1440/overview.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/crop-plans-1440/overview.svg",
+      "sha256_before": "a7e4931b535bd58e555c40866feff092c62a5a0107b556eeb193f248bfc03a1b",
+      "sha256_after": "a7e4931b535bd58e555c40866feff092c62a5a0107b556eeb193f248bfc03a1b",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/far-00.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/far-00.png",
+      "sha256_before": "03b5dfab6312f40e7d77072ee93ccbc78173a6724518d68cf651e3f50c0e9723",
+      "sha256_after": "03b5dfab6312f40e7d77072ee93ccbc78173a6724518d68cf651e3f50c0e9723",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/far-01.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/far-01.png",
+      "sha256_before": "57ed4aaf6998a89fc2bee65eb74716dcdf082c10e831fb9f77b5425895fff11b",
+      "sha256_after": "57ed4aaf6998a89fc2bee65eb74716dcdf082c10e831fb9f77b5425895fff11b",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/far-02.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/far-02.png",
+      "sha256_before": "80f3f8a3dde7f99f87cbc569ce9c2c76b23097b33f409b92ccc8b14ff146b108",
+      "sha256_after": "80f3f8a3dde7f99f87cbc569ce9c2c76b23097b33f409b92ccc8b14ff146b108",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/far-03.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/far-03.png",
+      "sha256_before": "1e5244c805e1fa5c2053ad4bca1c46d2b745fd02458cee145a76d99bdd6f4851",
+      "sha256_after": "1e5244c805e1fa5c2053ad4bca1c46d2b745fd02458cee145a76d99bdd6f4851",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/far-04.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/far-04.png",
+      "sha256_before": "04c5a4d1531daaff298cc71d6b81153f66dea9694b6662657c2b335332528600",
+      "sha256_after": "04c5a4d1531daaff298cc71d6b81153f66dea9694b6662657c2b335332528600",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/far-05.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/far-05.png",
+      "sha256_before": "f271b9d492c2c66c8bcbbc6362a7abf43585d68d675498adf49135e88d269576",
+      "sha256_after": "f271b9d492c2c66c8bcbbc6362a7abf43585d68d675498adf49135e88d269576",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/middle-00.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/middle-00.png",
+      "sha256_before": "7f78e6829ca2c9402b000d311e2d446661e49c9984fe1ada96d7c6859c27c815",
+      "sha256_after": "7f78e6829ca2c9402b000d311e2d446661e49c9984fe1ada96d7c6859c27c815",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/middle-01.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/middle-01.png",
+      "sha256_before": "2bfd7e9786db40ada0dcdd2368875c70bc2e76aba53ce13f4b935d198263f7c9",
+      "sha256_after": "2bfd7e9786db40ada0dcdd2368875c70bc2e76aba53ce13f4b935d198263f7c9",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/middle-02.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/middle-02.png",
+      "sha256_before": "0224cc2688500587e7ad6bffeaef71803cdd0950040c4207dc10a5561a21c9af",
+      "sha256_after": "0224cc2688500587e7ad6bffeaef71803cdd0950040c4207dc10a5561a21c9af",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/middle-03.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/middle-03.png",
+      "sha256_before": "03359e662bc714f5f49214357ec541980a18bf78f7a0c7f943e8281c597b3cf5",
+      "sha256_after": "03359e662bc714f5f49214357ec541980a18bf78f7a0c7f943e8281c597b3cf5",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/middle-04.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/middle-04.png",
+      "sha256_before": "319957c3623cfae573cf86c0d44d50e56a86313429782d6982baa7bc4f0bc31d",
+      "sha256_after": "319957c3623cfae573cf86c0d44d50e56a86313429782d6982baa7bc4f0bc31d",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports/middle-05.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports/middle-05.png",
+      "sha256_before": "ae423ba8eb116a5a0c3639b205835839b6223d5bda315f32ee5dad6758037bba",
+      "sha256_after": "ae423ba8eb116a5a0c3639b205835839b6223d5bda315f32ee5dad6758037bba",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports-r0/far-00.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports-r0/far-00.png",
+      "sha256_before": "d9f056915cd14ce7a2f46680fa3da2d3c6370473b54297c90762ae3580b98d37",
+      "sha256_after": "d9f056915cd14ce7a2f46680fa3da2d3c6370473b54297c90762ae3580b98d37",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports-r0/far-01.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports-r0/far-01.png",
+      "sha256_before": "2170d6e2236128ea71a26ba007490fee196fa4c24b897501885cdd68d667c3f6",
+      "sha256_after": "2170d6e2236128ea71a26ba007490fee196fa4c24b897501885cdd68d667c3f6",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports-r0/far-02.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports-r0/far-02.png",
+      "sha256_before": "22d3457926568f8f6c8adff3b59f24b6632b43c374cdb4f6be6cd098abac8b67",
+      "sha256_after": "22d3457926568f8f6c8adff3b59f24b6632b43c374cdb4f6be6cd098abac8b67",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports-r0/far-03.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports-r0/far-03.png",
+      "sha256_before": "20db50dc24e4d3792adf9f0cf5ee46f62b15e7a2a8324d0d3029eb82d93e5b64",
+      "sha256_after": "20db50dc24e4d3792adf9f0cf5ee46f62b15e7a2a8324d0d3029eb82d93e5b64",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports-r0/middle-00.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports-r0/middle-00.png",
+      "sha256_before": "5b54de60e030ca078d271711c91b1920b677ecb2951fa4d88014f68f8712ccba",
+      "sha256_after": "5b54de60e030ca078d271711c91b1920b677ecb2951fa4d88014f68f8712ccba",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports-r0/middle-01.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports-r0/middle-01.png",
+      "sha256_before": "4efb33ae9dfb0ec17f233868b379a969eb7903a9300ee8eeb3821f079c2555e9",
+      "sha256_after": "4efb33ae9dfb0ec17f233868b379a969eb7903a9300ee8eeb3821f079c2555e9",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports-r0/middle-02.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports-r0/middle-02.png",
+      "sha256_before": "67b874f323b7166aab40b6b59249b8245a82936ee00c1a3ad537551d9d3ce2e1",
+      "sha256_after": "67b874f323b7166aab40b6b59249b8245a82936ee00c1a3ad537551d9d3ce2e1",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/exports-r0/middle-03.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/exports-r0/middle-03.png",
+      "sha256_before": "d538d4a6952b568bf91990060995b3163c9cfdf6ee6820d73ab00c9c4b03827c",
+      "sha256_after": "d538d4a6952b568bf91990060995b3163c9cfdf6ee6820d73ab00c9c4b03827c",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/native-key-views.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/native-key-views.png",
+      "sha256_before": "f4aa409ba6fc6ffa0451968d4efb23417256cb4fd326ec2af7abb85a941c2d9f",
+      "sha256_after": "f4aa409ba6fc6ffa0451968d4efb23417256cb4fd326ec2af7abb85a941c2d9f",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/native-key-views.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/native-key-views.svg",
+      "sha256_before": "9f7956cde00e81b5b31658f3b25f008e1e974efa3e4b560f2ff8553b2ab54a87",
+      "sha256_after": "9f7956cde00e81b5b31658f3b25f008e1e974efa3e4b560f2ff8553b2ab54a87",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/native-motion-1.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/native-motion-1.png",
+      "sha256_before": "6a9018dbee44458684b84a82183361287ca85b4d64cc419f816fdcb38543744c",
+      "sha256_after": "6a9018dbee44458684b84a82183361287ca85b4d64cc419f816fdcb38543744c",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/native-motion-1.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/native-motion-1.svg",
+      "sha256_before": "c4c36eab8e3008f39df2edb6ea82594b79395a1f7b332b67081ef20113995d3f",
+      "sha256_after": "c4c36eab8e3008f39df2edb6ea82594b79395a1f7b332b67081ef20113995d3f",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/native-motion-2.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/native-motion-2.png",
+      "sha256_before": "6395b1ecf378b4d83534b2dbb538d89c9fcc87a74eae5118448e018244ac2cb5",
+      "sha256_after": "6395b1ecf378b4d83534b2dbb538d89c9fcc87a74eae5118448e018244ac2cb5",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/native-motion-2.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/native-motion-2.svg",
+      "sha256_before": "0ee2282b1bb96545d01c672c6c72bc79c91a616849e3a7e95441bc503c79687e",
+      "sha256_after": "0ee2282b1bb96545d01c672c6c72bc79c91a616849e3a7e95441bc503c79687e",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/native-motion-3.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/native-motion-3.png",
+      "sha256_before": "da56e70f9c73c1960c387424f3a475778cf9f323e0c983922cf473d4a95610f4",
+      "sha256_after": "da56e70f9c73c1960c387424f3a475778cf9f323e0c983922cf473d4a95610f4",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/native-motion-3.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/native-motion-3.svg",
+      "sha256_before": "a3461ed0352811cca374784c4d5fa122ace5c3809baaccc7f9ee0bae86a18934",
+      "sha256_after": "a3461ed0352811cca374784c4d5fa122ace5c3809baaccc7f9ee0bae86a18934",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/native-motion.mp4",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/native-motion.mp4",
+      "sha256_before": "9f84061cb829dea3148e1fea8550b298b1c3048f77aad39c9c31c31b5c7c71b3",
+      "sha256_after": "9f84061cb829dea3148e1fea8550b298b1c3048f77aad39c9c31c31b5c7c71b3",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/planes/far.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/planes/far.png",
+      "sha256_before": "d76f3e6fdd812f1473c8a6b9c4e804d52f4c6f8575678cf3c33134835eca49e9",
+      "sha256_after": "d76f3e6fdd812f1473c8a6b9c4e804d52f4c6f8575678cf3c33134835eca49e9",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/planes/middle.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/planes/middle.png",
+      "sha256_before": "cdc9fba4faaa693b5673562980077b58c553ad06c445110baaff937300fc128e",
+      "sha256_after": "cdc9fba4faaa693b5673562980077b58c553ad06c445110baaff937300fc128e",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/repair-proof/after-detail.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/repair-proof/after-detail.png",
+      "sha256_before": "2fc6671717a7a9d32a316eee7bc1549af1616203fe2e2f02e1837d31f484d586",
+      "sha256_after": "2fc6671717a7a9d32a316eee7bc1549af1616203fe2e2f02e1837d31f484d586",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/repair-proof/after-whole.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/repair-proof/after-whole.png",
+      "sha256_before": "9775c4f14b12ec8be6296ee5bf7787b99fd66a2f362f45197b38ca52612113fa",
+      "sha256_after": "9775c4f14b12ec8be6296ee5bf7787b99fd66a2f362f45197b38ca52612113fa",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/repair-proof/before-detail.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/repair-proof/before-detail.png",
+      "sha256_before": "86f029a16a6845694e2a418d3635f91bdff9658398f14964c9b6ac00e00efccf",
+      "sha256_after": "86f029a16a6845694e2a418d3635f91bdff9658398f14964c9b6ac00e00efccf",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/repair-proof/before-whole.png",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/repair-proof/before-whole.png",
+      "sha256_before": "587196b8a17ed9379d96acb3f2eb603a6c373836b3435f927a8627abd17ba3e0",
+      "sha256_after": "587196b8a17ed9379d96acb3f2eb603a6c373836b3435f927a8627abd17ba3e0",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/repair-proof/measurements.json",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/repair-proof/measurements.json",
+      "sha256_before": "ca55c46a85a380ffacad88ef926edda06af74256004ad307a5960f5b2ff6edf9",
+      "sha256_after": "ca55c46a85a380ffacad88ef926edda06af74256004ad307a5960f5b2ff6edf9",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/repair-proof/tiles.json",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/repair-proof/tiles.json",
+      "sha256_before": "6329df84973c0a0db131a4c748f4829b9a206b4dfc8b942e65c4f759382d9082",
+      "sha256_after": "6329df84973c0a0db131a4c748f4829b9a206b4dfc8b942e65c4f759382d9082",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/review-sample-times.json",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/review-sample-times.json",
+      "sha256_before": "e16cfa0682e81bce5e00bac5845156ae82e55aa24d321411447c7af2276cab11",
+      "sha256_after": "e16cfa0682e81bce5e00bac5845156ae82e55aa24d321411447c7af2276cab11",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/source/master-before-wall-return.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/source/master-before-wall-return.svg",
+      "sha256_before": "988225baf58ed99508ea443e96374165bc7466ec76d1f12c737e87e92fc117f7",
+      "sha256_after": "988225baf58ed99508ea443e96374165bc7466ec76d1f12c737e87e92fc117f7",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/source/master.svg",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/source/master.svg",
+      "sha256_before": "8f11d311ffe783752d8f7e34049b925f1cd3061002f4468704bb17cbed193414",
+      "sha256_after": "8f11d311ffe783752d8f7e34049b925f1cd3061002f4468704bb17cbed193414",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/study-r0.json",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/study-r0.json",
+      "sha256_before": "3ab63dd9a4b3ecfbcd141e0e19ad21f7a2fc3b36b113f0973d6afbd56fa162dd",
+      "sha256_after": "3ab63dd9a4b3ecfbcd141e0e19ad21f7a2fc3b36b113f0973d6afbd56fa162dd",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/london-departure/study.json",
+      "new": "assets/art/scenery/transitions/london--london-country/candidates/departure-composition/batch-001/study.json",
+      "sha256_before": "ca67adca4fa2f186bf74ba41aba1e1b40f1741a2e83c0f5b57ea45ad53ad9cee",
+      "sha256_after": "746ff5771439bdedefcf2cb67b7f97a61b80afba0ec7ad57ee98bf2d40c8de5c",
+      "bytes_preserved": false
+    },
+    {
+      "old": "assets/art/drafts/downland-depth/r001/downland-far.png",
+      "new": "assets/art/scenery/london-country/production/exports/downland-prototype/r001/downland-far.png",
+      "sha256_before": "3091767af52bd19cf0efbf488013de6e81124c00f2c8e47a28bb498aac87a4a4",
+      "sha256_after": "3091767af52bd19cf0efbf488013de6e81124c00f2c8e47a28bb498aac87a4a4",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/downland-depth/r001/downland-fields.png",
+      "new": "assets/art/scenery/london-country/production/exports/downland-prototype/r001/downland-fields.png",
+      "sha256_before": "55e9c03299bcfcc539796a5a5265d77c302cd9568ac2fe32573a332fa324c6e1",
+      "sha256_after": "55e9c03299bcfcc539796a5a5265d77c302cd9568ac2fe32573a332fa324c6e1",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/downland-depth/r001/PROMPTS.md",
+      "new": "assets/art/scenery/london-country/production/source/downland-prototype/r001/PROMPTS.md",
+      "sha256_before": "764051ce2719ef73d8e96d867466040843f1da9dc1aea10b34c414db19bb2d61",
+      "sha256_after": "764051ce2719ef73d8e96d867466040843f1da9dc1aea10b34c414db19bb2d61",
+      "bytes_preserved": true
+    },
+    {
+      "old": "assets/art/drafts/downland-depth/assets.toml",
+      "new": "assets/art/scenery/london-country/production/assets.toml",
+      "sha256_before": "af068a875b849a056e3e5c365380dc67318fc40fc4f0bedd71fbecd64625417b",
+      "sha256_after": "2531231abdbdb26e2f3414d66be6ed43553b8f5247d7123754730a5d0506204a",
+      "bytes_preserved": false
+    },
+    {
+      "old": "assets/art/drafts/daytime-routes/grassy-track-bed.png",
+      "new": "assets/art/scenery/london-country/production/exports/downland-prototype/r001/grassy-track-bed.png",
+      "sha256_before": "ef00744fc027fe293e23cafbc6892adb532a1676d8f2149d3e320a382b2f76b1",
+      "sha256_after": "ef00744fc027fe293e23cafbc6892adb532a1676d8f2149d3e320a382b2f76b1",
+      "bytes_preserved": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "source": "assets/art/drafts/downland-depth/r001/downland-fields.png",
+  "sha256": "55e9c03299bcfcc539796a5a5265d77c302cd9568ac2fe32573a332fa324c6e1",
+  "dimensions": [
+    2172,
+    724
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "left_edge_opaque_pixels": 563,
+  "right_edge_opaque_pixels": 543,
+  "capture_matrix": "test-results/screenshots/2026-12-04-harness/captures.json",
+  "bound_middle_count": 1,
+  "tested_motion_seconds": 0,
+  "generation_calls": 0,
+  "note": "Measurements of the existing negative baseline; no image repair performed."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "london-country-passing-grass",
+  "status": "draft",
+  "revision": "r001",
+  "source": "assets/art/scenery/london-country/candidates/passing-verge/batch-001/grass-original.png",
+  "export": "assets/art/scenery/london-country/production/exports/passing-verge/r001/grass.png",
+  "sha256": "f28daae45a96e22b4efda47e464573b74fb71cfa7420422fe0fddf3a69b9bc08",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "operation": "unchanged byte copy",
+  "prompt": "assets/art/scenery/london-country/candidates/passing-verge/batch-001/prompt-01.txt",
+  "generation_ledger": "assets/art/scenery/london-country/candidates/passing-verge/batch-001/generation-calls.json",
+  "alpha_bounds_over_16": [
+    169,
+    333,
+    1371,
+    796
+  ],
+  "owner_approval": "pending"
+}

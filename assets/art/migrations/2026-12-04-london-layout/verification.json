@@ -1,0 +1,47 @@
+{
+  "moved_files": 71,
+  "unchanged_media_files": 60,
+  "exact_prompt_blocks_preserved": true,
+  "local_markdown_links_checked": 389,
+  "markdown_files_checked": 45,
+  "rust_tests_passed": 72,
+  "python_tests_passed": 57,
+  "clippy": "PASS",
+  "release_build": "PASS",
+  "binary_sha256": "06b97353cf649ba15a55054cd7b1254563a89161eb702e630075d0027065d201",
+  "capture_comparisons": [
+    {
+      "case": "station",
+      "same_rgba_pixels": true,
+      "actual_size": [
+        931,
+        987
+      ]
+    },
+    {
+      "case": "city-edge",
+      "same_rgba_pixels": true,
+      "actual_size": [
+        931,
+        987
+      ]
+    },
+    {
+      "case": "country",
+      "same_rgba_pixels": true,
+      "actual_size": [
+        931,
+        987
+      ]
+    },
+    {
+      "case": "study",
+      "same_rgba_pixels": true,
+      "actual_size": [
+        931,
+        987
+      ]
+    }
+  ],
+  "remaining_limits": "No new art, owner promotion, painted connector, cloud/day-night integration, cross-package loader, motion/performance or native 1440p acceptance."
+}

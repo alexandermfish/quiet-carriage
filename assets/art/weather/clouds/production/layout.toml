@@ -1,0 +1,39 @@
+# Compiled layout; logical pixels, independently integrated wind/journey inputs.
+# Asset indices map to the stable IDs in assets.json and src/ui/art/clouds.rs.
+seed = 314159
+
+[ceiling]
+asset = 3
+camera_factor = 0.2
+wind_factor = 0.08
+cell = [1100.0, 366.66667] # sample spans 2.4 x 4.8 cells: uniform source scale
+
+[[layers]]
+depth = "medium-far"
+assets = [1, 2] # tall and broken banks, selected once per world cell
+camera_factor = 0.55
+wind_factor = 0.18
+spacing = 1450.0
+offset = 400.0
+width = [1600.0, 1900.0]
+top_relative_to_rail = -1100.0
+
+[[layers]]
+depth = "mid"
+assets = [1, 0, 2] # stable silhouette variation
+camera_factor = 1.5
+wind_factor = 0.38
+spacing = 3000.0
+offset = 200.0
+width = [1150.0, 1500.0]
+top_relative_to_rail = -950.0
+
+[[layers]]
+depth = "close"
+assets = [0, 2] # lower banks close to the camera
+camera_factor = 3.2
+wind_factor = 0.7
+spacing = 2800.0
+offset = 1000.0
+width = [650.0, 950.0]
+top_relative_to_rail = -920.0

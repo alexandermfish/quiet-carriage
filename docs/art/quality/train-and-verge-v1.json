@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "train-and-verge",
+  "version": 1,
+  "scope": "Implement the owner clarification: more noticeable slow train horizontal drift with all mechanism anchors following and no movement at stops. Add occasional rapid near-camera grass passes, using at most one built-in generation plus one targeted repair (two total calls in this new task), charged before each call; exact prompts/originals/hashes retained. Region profile placement must be stable, sparse, culled, stop with travel and draw below UI. Inspect individual exports plus actual native movement. Keep art draft and do not repair terrain through fades or pretend seams are solved. This is a bounded implementation checkpoint, not overall game or owner art acceptance.",
+  "references": [
+    {
+      "path": "assets/art/drafts/daytime-routes/reservoir-mid-detail.png",
+      "sha256": "760935489cd7d908b7162d2097b08e2fb24533ff5182bb50241d93d640844e8a",
+      "role": "style-reference",
+      "purpose": "Painterly cloud mass and restrained green foreground."
+    },
+    {
+      "path": "assets/art/train-mechanical.png",
+      "sha256": "0156b31df6969d7373ac5f9b472cd7d6299b2ad3f2d9e7194e4df466d6ad9671",
+      "role": "constraint",
+      "purpose": "Stable vehicle proportions and mechanism anchors."
+    },
+    {
+      "path": "assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png",
+      "sha256": "2feb20a93c8b058870c2ab008d27535147667995d84e40280cd03392f5680c64",
+      "role": "style-reference",
+      "purpose": "Owner-liked cloud appearance to preserve."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "train-motion",
+      "group": "integration",
+      "requirement": "Larger slow train drift is bounded, wheel/rod/lamp anchors remain attached, and stops/pause freeze travel-driven motion. Inspect sampled native movement and shared-transform tests.",
+      "evidence_kinds": [
+        "test-log",
+        "native-motion",
+        "inspection"
+      ]
+    },
+    {
+      "id": "passing-verge",
+      "group": "visual",
+      "requirement": "Sparse close grass passes read as near-camera motion, clear the wheel mechanism and UI, and leave long quiet gaps. Inspect export and moving native scene; distinguish sampled sequence from full-frame-rate acceptance.",
+      "evidence_kinds": [
+        "native-still",
+        "native-motion",
+        "inspection"
+      ]
+    },
+    {
+      "id": "placement-budget",
+      "group": "technical",
+      "requirement": "Stable placement/resize/culling, generation ledger (at most two calls), exact source/provenance and renderer limits are verified; no new routes or persistence.",
+      "evidence_kinds": [
+        "test-log",
+        "measurement"
+      ]
+    }
+  ]
+}

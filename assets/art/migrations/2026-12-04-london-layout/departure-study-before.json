@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "label": "COMPOSITION BLOCKOUT \u00b7 not painted game art",
+  "master": "assets/art/drafts/london-departure/source/master.svg",
+  "master_sha256": "8f11d311ffe783752d8f7e34049b925f1cd3061002f4468704bb17cbed193414",
+  "camera_origin": 900.0,
+  "scale": 0.8,
+  "layers": [
+    {
+      "id": "far-00",
+      "path": "assets/art/drafts/london-departure/exports/far-00.png",
+      "sha256": "03b5dfab6312f40e7d77072ee93ccbc78173a6724518d68cf651e3f50c0e9723",
+      "x": -2000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 8.0,
+      "padding": 1
+    },
+    {
+      "id": "far-01",
+      "path": "assets/art/drafts/london-departure/exports/far-01.png",
+      "sha256": "57ed4aaf6998a89fc2bee65eb74716dcdf082c10e831fb9f77b5425895fff11b",
+      "x": 0,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 8.0,
+      "padding": 1
+    },
+    {
+      "id": "far-02",
+      "path": "assets/art/drafts/london-departure/exports/far-02.png",
+      "sha256": "80f3f8a3dde7f99f87cbc569ce9c2c76b23097b33f409b92ccc8b14ff146b108",
+      "x": 2000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 8.0,
+      "padding": 1
+    },
+    {
+      "id": "far-03",
+      "path": "assets/art/drafts/london-departure/exports/far-03.png",
+      "sha256": "1e5244c805e1fa5c2053ad4bca1c46d2b745fd02458cee145a76d99bdd6f4851",
+      "x": 4000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 8.0,
+      "padding": 1
+    },
+    {
+      "id": "far-04",
+      "path": "assets/art/drafts/london-departure/exports/far-04.png",
+      "sha256": "04c5a4d1531daaff298cc71d6b81153f66dea9694b6662657c2b335332528600",
+      "x": 6000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 8.0,
+      "padding": 1
+    },
+    {
+      "id": "far-05",
+      "path": "assets/art/drafts/london-departure/exports/far-05.png",
+      "sha256": "f271b9d492c2c66c8bcbbc6362a7abf43585d68d675498adf49135e88d269576",
+      "x": 8000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 8.0,
+      "padding": 1
+    },
+    {
+      "id": "middle-00",
+      "path": "assets/art/drafts/london-departure/exports/middle-00.png",
+      "sha256": "7f78e6829ca2c9402b000d311e2d446661e49c9984fe1ada96d7c6859c27c815",
+      "x": -2000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 49.28,
+      "padding": 1
+    },
+    {
+      "id": "middle-01",
+      "path": "assets/art/drafts/london-departure/exports/middle-01.png",
+      "sha256": "2bfd7e9786db40ada0dcdd2368875c70bc2e76aba53ce13f4b935d198263f7c9",
+      "x": 0,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 49.28,
+      "padding": 1
+    },
+    {
+      "id": "middle-02",
+      "path": "assets/art/drafts/london-departure/exports/middle-02.png",
+      "sha256": "0224cc2688500587e7ad6bffeaef71803cdd0950040c4207dc10a5561a21c9af",
+      "x": 2000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 49.28,
+      "padding": 1
+    },
+    {
+      "id": "middle-03",
+      "path": "assets/art/drafts/london-departure/exports/middle-03.png",
+      "sha256": "03359e662bc714f5f49214357ec541980a18bf78f7a0c7f943e8281c597b3cf5",
+      "x": 4000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 49.28,
+      "padding": 1
+    },
+    {
+      "id": "middle-04",
+      "path": "assets/art/drafts/london-departure/exports/middle-04.png",
+      "sha256": "319957c3623cfae573cf86c0d44d50e56a86313429782d6982baa7bc4f0bc31d",
+      "x": 6000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 49.28,
+      "padding": 1
+    },
+    {
+      "id": "middle-05",
+      "path": "assets/art/drafts/london-departure/exports/middle-05.png",
+      "sha256": "ae423ba8eb116a5a0c3639b205835839b6223d5bda315f32ee5dad6758037bba",
+      "x": 8000,
+      "y": -600,
+      "width": 2000,
+      "height": 1100,
+      "travel": 49.28,
+      "padding": 1
+    }
+  ]
+}

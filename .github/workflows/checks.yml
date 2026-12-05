@@ -7,6 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m pip install -r tools/loops/requirements.txt
       - run: python3 -m unittest discover -s tools/loops/tests -v
+      - run: python3 -m unittest discover -s tools/assets/tests -v
+      - run: python3 -m unittest discover -s tools/testing/tests -v
+      - run: python3 tools/assets/validate.py docs/art/regions/london/assets.toml docs/art/regions/interludes/london-lille/assets.toml assets/art/scenery/london-country/production/assets.toml
   check:
     strategy:
       fail-fast: false

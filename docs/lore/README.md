@@ -46,17 +46,11 @@ Story uncertainty leaves the player's real commitment clear. Before departing, t
 
 ## The line and its map
 
-The train travels through a fictional geography loosely inspired by the corridor between Turkey and western Europe, including the landscapes between them. The broad relationship between regions should feel plausible early on. Exact borders, distances, station locations and the route's orientation on the page remain to be drawn.
+Begin in London itself, with St Pancras, the railway approaches and the surrounding countryside. The current playable route is London → Lille. Use the real place names and researched regional profiles directly; there is no fictional-city counterpart map. Camera distances and views are composed for the game, without claiming a surveyed reconstruction of the service.
 
-Use real places as inspiration for backgrounds, architecture, light, weather and the transitions between regions. The railway's own stations and geography give those influences a new setting. It is not a literal recreation of a real international service.
+The player initially sees a familiar railway and ordinary places. The map can reveal branches and stops through travel. Later, familiar geography may become strange: a platform repeats, a branch connects somewhere unexpected, or a journey returns under different rules. These developments grow from recognisable places rather than requiring renamed versions at the outset.
 
-Possible visual research areas include Anatolian uplands, a city around a strait, Balkan valleys, river towns farther west, mountain passes and a western coast. These are reference directions, not an approved station order or a final art brief. Develop distinctive places rather than giving the entire line one interchangeable regional look.
-
-The player has a map that charts the line. At first it resembles an ordinary rail diagram, with enough visible stations and connections to make the current journey understandable. Some of the line is known; some is hidden. The map does not reveal the entire world at the outset.
-
-Travel reveals branches, stops and connections. A discovered route becomes part of the map and can be revisited. Some hidden sections can be hinted at; others may be encountered before the traveller knows there is anything to look for. The exact language for rumours, unfinished lines and blank areas is still open.
-
-As the train becomes stranger, the map can record a geography that no longer behaves consistently. A familiar branch may connect somewhere the traveller's memory says it should not. Keep their discoveries and journey history legible enough that they can recognise the discrepancy.
+The [route map](../../assets/routes/map.json) owns playable IDs and names. Keep journey history and the next destination legible as the wider story evolves. Further cities, hidden connections and their reveal rules remain design work.
 
 ## Familiar places, changing rules
 
@@ -68,19 +62,12 @@ The crew retain their kindness as the setting becomes stranger. Much of the stor
 
 ## Early route anchors
 
-The existing roadmap establishes an ordinary journey to Bellweather and a scenic reservoir branch that rejoins it. Their exact placement along the larger east–west line is open.
+London is the opening city; London country is its adjacent scenery kit, not a stop. Lille remains the destination of the current direct route, with its researched profile awaiting production art and arrival integration. [Places and weather](PLACES.md).
 
-| Place | Direction |
-| --- | --- |
-| Bellweather | An ordinary destination and junction that anchors the early journey. |
-| Reservoir stop | The scenic branch's stopping point. Glasswater Halt is its current candidate name. |
+Bellweather, Glasswater Halt, Morrow Gap, Aster Coast and Yesterday Platform remain earlier brainstorm names. They are not active city aliases, regional assignments or requirements for the opening route. The Reservoir Branch painting remains an art reference, not a newly approved destination.
 
-Bellweather and the reservoir branch belong to the planned early gameplay slice. Other proposed places, including Morrow Gap, Aster Coast and Yesterday Platform, remain in the [brainstorm](BRAINSTORM.md). Exact dialogue, upgrades, explanations of the traveller and the detailed map remain open until deliberately settled.
+## Places and the travelling sky
 
-## Earth counterparts and the travelling sky
+Use the actual location for sky, season and weather. London and Rome are implemented preview anchors; Lille is researched but has no runtime weather anchor yet. The current preview selection is independent of the route. See [places and weather](PLACES.md) for that implementation boundary.
 
-The train initially travels through a fictional terrestrial world. A region may have a real Earth counterpart for its sky, season and weather without copying that country's geography exactly. The England counterpart uses London; the Italy counterpart uses Rome. Other counterpart pairs will use their capitals when added.
-
-See the [city and stop mapping](CITY_MAPPING.md) for the shared environmental anchors and proposed place assignments.
-
-This correspondence is an environmental anchor, not a literal scale constraint. The expanding world and longer journeys can retain those weather/astronomy anchors independently of how distance changes. A later departure into space can replace the Earth sky/weather rules. That later setting remains a creative direction, not current implemented progression. Fictional country names and the route sequence are not settled by the debug labels.
+Weather sampling, decorative distance and the focus deadline remain separate. The later journey into space can introduce different sky/weather rules when that setting is developed. No fictional-country counterpart table is needed for the opening world.

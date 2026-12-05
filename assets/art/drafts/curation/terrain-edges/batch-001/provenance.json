@@ -1,0 +1,12 @@
+{
+  "target": "assets/art/drafts/downland-depth/r001/downland-fields.png",
+  "style_reference": "assets/art/drafts/daytime-routes/reservoir-mid-detail.png",
+  "source_sha256": {
+    "target": "55e9c03299bcfcc539796a5a5265d77c302cd9568ac2fe32573a332fa324c6e1",
+    "style_reference": "760935489cd7d908b7162d2097b08e2fb24533ff5182bb50241d93d640844e8a"
+  },
+  "generated_original": "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-b7a4fcb1-89e2-4687-9c5a-54279dfa89a8.png",
+  "runtime_replacement": false,
+  "owner_decision": "pending",
+  "release_sha256": "1e232aca685bdf7219756141891255d6e457ae5f0526f773a7c3d59ca127c33c"
+}

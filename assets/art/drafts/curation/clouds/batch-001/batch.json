@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "status": "awaiting_owner",
+  "tileable": false,
+  "mirroring_allowed": false,
+  "candidates": [
+    {
+      "id": "candidate-01",
+      "file": "candidate-01.png",
+      "source": "/home/al/code/quiet-carriage/test-results/loops/asset-pipeline-pass-2026-12-04/cloud-curation/attempt-1/originals/candidate-01.png",
+      "sha256": "2188b8b16a1ce92a26ebb6a71ab92754c1f05ac7e7a7c8b4301013982679c4ab",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "decision": "pending",
+      "decision_by": "",
+      "feedback": "",
+      "kind": "composition",
+      "repair_of": null,
+      "stable_study_id": "cloud-daybank-ascending-study",
+      "prompt_call": 1,
+      "original_tool_path": "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-40caaa02-107d-4963-abc0-c3da7129dafa.png"
+    },
+    {
+      "id": "candidate-02",
+      "file": "candidate-02.png",
+      "source": "/home/al/code/quiet-carriage/test-results/loops/asset-pipeline-pass-2026-12-04/cloud-curation/attempt-1/originals/candidate-02.png",
+      "sha256": "1ce625de5d62ad15193e44b0e63480e6dd2e086770f162326ccb877b9447088f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "decision": "pending",
+      "decision_by": "",
+      "feedback": "",
+      "kind": "composition",
+      "repair_of": null,
+      "stable_study_id": "cloud-daybank-rolling-study",
+      "prompt_call": 2,
+      "original_tool_path": "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-bda49dd7-366f-405a-a6c7-5623df0a9c7b.png"
+    },
+    {
+      "id": "candidate-03",
+      "file": "candidate-03.png",
+      "source": "/home/al/code/quiet-carriage/test-results/loops/asset-pipeline-pass-2026-12-04/cloud-curation/attempt-1/originals/candidate-03.png",
+      "sha256": "0bd50c34254541eb1eb89e6c07b7ff6ff587145e0e76f02e34d7a27aa22b7756",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "decision": "pending",
+      "decision_by": "",
+      "feedback": "",
+      "kind": "composition",
+      "repair_of": null,
+      "stable_study_id": "cloud-daybank-tower-study",
+      "prompt_call": 3,
+      "original_tool_path": "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-d6872965-bc5e-4a3b-9623-73072e6beb69.png"
+    },
+    {
+      "id": "candidate-04",
+      "file": "candidate-04.png",
+      "source": "/home/al/code/quiet-carriage/test-results/loops/asset-pipeline-pass-2026-12-04/cloud-curation/attempt-1/originals/candidate-04.png",
+      "sha256": "4b606103ec5ffea3c3f6a35bf6d45bb29372f54093815d26446a62e0700bcdbd",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "decision": "pending",
+      "decision_by": "",
+      "feedback": "",
+      "kind": "repair",
+      "repair_of": "candidate-02",
+      "stable_study_id": "cloud-daybank-rolling-alpha-repair",
+      "prompt_call": 4,
+      "original_tool_path": "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-4e92ed46-136f-4725-ab94-8c790acdbd6d.png"
+    }
+  ],
+  "joins": [],
+  "cleanup": [],
+  "limits": "Edge metrics and static previews do not approve joins, repetition or native motion.",
+  "phase": "composition-study-plus-one-alpha-repair",
+  "generation_calls": 4,
+  "call_limit": 4,
+  "remaining_calls": 0,
+  "tool": "built-in image_gen.imagegen",
+  "model": "not exposed by tool",
+  "runtime_replacement": false
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "Post-reset train-and-verge task only; older budgets unchanged",
+  "maximum_calls": 2,
+  "calls_charged": 1,
+  "calls": [
+    {
+      "number": 1,
+      "kind": "candidate",
+      "tool": "built-in image_gen",
+      "prompt": "prompt-01.txt",
+      "status": "returned",
+      "source_tool_path": "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-fa641301-f3a6-4887-9897-4f2dfcb9849c.png",
+      "original": "grass-original.png",
+      "sha256": "f28daae45a96e22b4efda47e464573b74fb71cfa7420422fe0fddf3a69b9bc08",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "prompt_sha256": "9e62207e47511dab9dd301579d226a54e50d891bf8f0e6b07d8696bb9a455f7c"
+    }
+  ],
+  "owner_approval": "pending"
+}

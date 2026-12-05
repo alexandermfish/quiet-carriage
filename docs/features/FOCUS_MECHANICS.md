@@ -18,6 +18,10 @@ Recorded 4 December 2026. This is the implementation contract for the first boun
 3. **Establish finite event timing.** Provide a pure testable timing rule for a selected event, with a 300-second default, no countdown during a scenic hold, no repeat after completion and no event when the available interval is too short. This foundation does not pretend the event artwork or route composition is already integrated.
 4. **Preserve existing behavior.** Notes stay temporary and literal, debug retains one disable flag, and weather/world clocks remain independent. Route art, broad random-event selection, persistence, desktop hosting, audio, next-action prompts and a destination platform are separate queued work.
 
+## Direct-trip integration clarification · 4 December 2026
+
+The focus deadline cuts off scenery integration even if its low-frequency clock notification is late. Render frames may read that deadline but do not mutate focus remaining/progress; world and weather clocks remain independent. A new focus leg starts decorative acceleration from zero at the current scenery position, with the London exit still consumed after it has passed. Reset resets the focus booking/progress and scenic hold, preserving scenery distance/current transition, the selected route and temporary notes. It does not rewind geography or select another destination. The distinct Lille arrival scene remains unimplemented. [Regressions and verification](../testing/releases/0.1.0/DIRECT_TRIP_CHECKPOINT.md).
+
 ## Acceptance and honest limits
 
 - State tests cover ETA extension/reduction, delayed ticks, focus pause versus scenic stop, a new leg and exact arrival. Motion tests cover finite braking, nonnegative speed and continuous distance on resume. Event tests cover a full five-minute duration, holds and a short leg.

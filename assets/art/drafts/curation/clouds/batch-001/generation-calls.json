@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "max_calls": 4,
+  "candidate_limit": 3,
+  "repair_limit": 1,
+  "calls": [
+    {
+      "number": 1,
+      "kind": "candidate",
+      "candidate": "candidate-01",
+      "status": "returned",
+      "tool": "built-in image_gen.imagegen",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept.\nAsset type: one original painterly cloud-bank composition study for Quiet Carriage, a side-on railway game.\nReference direction from images actually inspected: Reservoir Branch and downland studies have large asymmetric cloud masses with luminous warm ivory sunlit planes, broad cool blue-lilac shadow shapes, angular broken brush edges and deliberate open sky. The cloud should read as volume and distance at game scale.\nMedium: restrained gouache-like digital painting, broad confident brush planes, a clear large-shape hierarchy. No smooth 3D rendering, airbrush haze, random grain, uniform scalloped puffs, outlines or excessive microdetail.\nLighting: coherent bright happy daytime, light from upper left; cream highlights and blue-lilac undersides. Shadow is cloud paint, never a cast shadow on the transparent background.\nOutput: a wide 1536 by 1024 composition if possible, true transparent RGBA background, complete painted cloud form inside the canvas with clear margins. No blue sky or rectangular matte baked into negative spaces, no checkerboard painted into the image. No landscape, horizon, train, lettering, logo, watermark, sun rays or unrelated objects.\nThis is a draft for owner selection, not an approved production export.\nComposition A, ascending bank: one substantial connected bank occupying roughly the left two thirds, with an off-centre tall upper mass and an uneven lower skirt tapering right into two smaller wisps. The right third stays almost entirely transparent. Think of a distant sculpted landform made of vapour: a few large light planes and deep broad shadow recesses, never a row of identical balls. Keep the tallest crest within the top margin and make the silhouette asymmetric.",
+      "original": "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-40caaa02-107d-4963-abc0-c3da7129dafa.png",
+      "retained_original": "test-results/loops/asset-pipeline-pass-2026-12-04/cloud-curation/attempt-1/originals/candidate-01.png",
+      "sha256": "2188b8b16a1ce92a26ebb6a71ab92754c1f05ac7e7a7c8b4301013982679c4ab"
+    },
+    {
+      "number": 2,
+      "kind": "candidate",
+      "candidate": "candidate-02",
+      "status": "returned",
+      "tool": "built-in image_gen.imagegen",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept.\nAsset type: one original painterly cloud-bank composition study for Quiet Carriage, a side-on railway game.\nReference direction from images actually inspected: Reservoir Branch and downland studies have large asymmetric cloud masses with luminous warm ivory sunlit planes, broad cool blue-lilac shadow shapes, angular broken brush edges and deliberate open sky. The cloud should read as volume and distance at game scale.\nMedium: restrained gouache-like digital painting, broad confident brush planes, a clear large-shape hierarchy. No smooth 3D rendering, airbrush haze, random grain, uniform scalloped puffs, outlines or excessive microdetail.\nLighting: coherent bright happy daytime, light from upper left; cream highlights and blue-lilac undersides. Shadow is cloud paint, never a cast shadow on the transparent background.\nOutput: a wide 1536 by 1024 composition if possible, true transparent RGBA background, complete painted cloud form inside the canvas with clear margins. No blue sky or rectangular matte baked into negative spaces, no checkerboard painted into the image. No landscape, horizon, train, lettering, logo, watermark, sun rays or unrelated objects.\nThis is a draft for owner selection, not an approved production export.\nComposition B, long rolling bank: a broad low connected cloud shelf across the middle-left, with two unequal rises and a long broken trailing edge. Keep generous transparent space above and to the right. Fewer larger connected masses than A; warm upper shelves cut across a cool layered underside. Use deliberate long brush facets and soft broken wisps only at selected edges. It must read as a composed distant bank rather than a heap of evenly spaced cotton puffs.\nAlpha/edge discipline: leave at least a clear 100-pixel transparent margin around EVERY side of the complete cloud body. No atmospheric bloom, beige halo, soft rectangular vignette or general fog outside the painted silhouette. Use selectively broken brush edges while keeping the large painted forms confident and visually solid. Transparent openings must be genuinely empty.",
+      "original": "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-bda49dd7-366f-405a-a6c7-5623df0a9c7b.png",
+      "retained_original": "test-results/loops/asset-pipeline-pass-2026-12-04/cloud-curation/attempt-1/originals/candidate-02.png",
+      "sha256": "1ce625de5d62ad15193e44b0e63480e6dd2e086770f162326ccb877b9447088f"
+    },
+    {
+      "number": 3,
+      "kind": "candidate",
+      "candidate": "candidate-03",
+      "status": "returned",
+      "tool": "built-in image_gen.imagegen",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept.\nAsset type: one original painterly cloud-bank composition study for Quiet Carriage, a side-on railway game.\nReference direction from images actually inspected: Reservoir Branch and downland studies have large asymmetric cloud masses with luminous warm ivory sunlit planes, broad cool blue-lilac shadow shapes, angular broken brush edges and deliberate open sky. The cloud should read as volume and distance at game scale.\nMedium: restrained gouache-like digital painting, broad confident brush planes, a clear large-shape hierarchy. No smooth 3D rendering, airbrush haze, random grain, uniform scalloped puffs, outlines or excessive microdetail.\nLighting: coherent bright happy daytime, light from upper left; cream highlights and blue-lilac undersides. Shadow is cloud paint, never a cast shadow on the transparent background.\nOutput: a wide 1536 by 1024 composition if possible, true transparent RGBA background, complete painted cloud form inside the canvas with clear margins. No blue sky or rectangular matte baked into negative spaces, no checkerboard painted into the image. No landscape, horizon, train, lettering, logo, watermark, sun rays or unrelated objects.\nThis is a draft for owner selection, not an approved production export.\nComposition C, single monumental tower: one dominant tall asymmetric cloud body slightly left of centre with a quieter attached low skirt sweeping right, and a large clean transparent opening to its right. The tower has a broad lit face, one substantial cool shadow side and a broken stepped crest, with restrained angular painterly edges. Keep internal forms grouped, not subdivided into dozens of tiny rounded bulbs. All edges remain inside a generous transparent margin.\nAlpha/edge discipline: leave at least a clear 100-pixel transparent margin around EVERY side of the complete cloud body. No atmospheric bloom, beige halo, soft rectangular vignette or general fog outside the painted silhouette. Use selectively broken brush edges while keeping the large painted forms confident and visually solid. Transparent openings must be genuinely empty.",
+      "original": "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-d6872965-bc5e-4a3b-9623-73072e6beb69.png",
+      "retained_original": "test-results/loops/asset-pipeline-pass-2026-12-04/cloud-curation/attempt-1/originals/candidate-03.png",
+      "sha256": "0bd50c34254541eb1eb89e6c07b7ff6ff587145e0e76f02e34d7a27aa22b7756"
+    },
+    {
+      "number": 4,
+      "kind": "repair",
+      "candidate": "candidate-04",
+      "repair_of": "candidate-02",
+      "status": "returned",
+      "tool": "built-in image_gen.imagegen",
+      "transparent_background": true,
+      "referenced_image_paths": [
+        "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-bda49dd7-366f-405a-a6c7-5623df0a9c7b.png"
+      ],
+      "prompt": "Use case: precise-object-edit.\nEdit target: the provided RGBA long rolling painterly cloud bank, candidate-02. This is one targeted alpha/edge repair trial, not a new composition.\nChange only the diffuse exterior halo: remove the wide warm beige glow above/around the cloud and the wide blue-lilac haze beneath it, making the space immediately beyond the actual painted cloud silhouette truly transparent. Keep only a few deliberate broken paint wisps at the edge. The result must be a painted cloud cutout, not a glowing sticker or a cloud inside a fog vignette.\nPreserve the existing painted cloud body, the two unequal rises, the long low shelf, placement, exact canvas dimensions 1536 by 1024, warm cream light planes, blue-lilac internal shadow shapes, brush planes, direction of light and all internal geometry. No repainting of the body, no crop, resize, stretch, extra clouds, new lighting or background. No solid sky, checkerboard, lettering or watermark. Keep RGBA transparency.\nThis is a precision-edit test; do not reinterpret the brief as a fresh cloud illustration.",
+      "original": "/home/al/.codex/generated_images/01a23e36-4515-79b3-8a14-84876ece8247/exec-4e92ed46-136f-4725-ab94-8c790acdbd6d.png",
+      "retained_original": "test-results/loops/asset-pipeline-pass-2026-12-04/cloud-curation/attempt-1/originals/candidate-04.png",
+      "sha256": "4b606103ec5ffea3c3f6a35bf6d45bb29372f54093815d26446a62e0700bcdbd"
+    }
+  ],
+  "total_calls": 4,
+  "remaining_calls": 0
+}

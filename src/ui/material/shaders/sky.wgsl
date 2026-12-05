@@ -1,5 +1,7 @@
 fn sky(screen: vec2<f32>, light: Light) -> vec3<f32> {
-    let height = clamp(screen.y / 0.74,0.,1.);
+    // Derive the horizon from the projected train's measured rail contact.
+    let rail_y=(world.train.y+world.train.w*(594./724.))/world.size.y;
+    let height = clamp(screen.y / max(rail_y,0.01),0.,1.);
     var top = mix(vec3(0.004,0.009,0.033),vec3(0.10,0.47,0.82),light.day);
     top=mix(top,vec3(0.025,0.085,0.12),light.twilight*(1.-light.day)*0.65);
     var horizon = mix(vec3(0.025,0.045,0.10),vec3(0.50,0.78,0.92),light.day);

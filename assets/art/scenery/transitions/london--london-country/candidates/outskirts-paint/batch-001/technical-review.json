@@ -1,0 +1,22 @@
+{
+  "source": "assets/art/scenery/transitions/london--london-country/candidates/outskirts-paint/batch-001/originals/london-outskirts-colour-01.png",
+  "sha256": "fba032f8dde85e0100ea5088f09af06f2e3c0ddea45bdb96a9ce6a28bad98c48",
+  "actual_size": [
+    1672,
+    941
+  ],
+  "requested_size": [
+    2560,
+    1440
+  ],
+  "mode": "RGB",
+  "native_1440_minimum": false,
+  "width_fraction_of_required": 0.653125,
+  "height_fraction_of_required": 0.6534722222222222,
+  "pixel_fraction_of_required": 0.4267990451388889,
+  "resized_or_repainted_after_generation": false,
+  "layering": "flattened RGB painting; no independent sky/land/wall masks",
+  "native_preview": "NOT_TESTED: original failed the prerequisite resolution gate; no native image substituted",
+  "generation_calls": 1,
+  "generation_limit": 1
+}

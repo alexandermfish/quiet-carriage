@@ -1,0 +1,149 @@
+{
+  "candidates": [
+    {
+      "candidate": "candidate-01",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_nonzero_bbox": [
+        0,
+        0,
+        1508,
+        1024
+      ],
+      "alpha_64_bbox": [
+        17,
+        41,
+        1503,
+        986
+      ],
+      "alpha_240_bbox": [
+        23,
+        43,
+        1462,
+        982
+      ],
+      "max_boundary_alpha": 1,
+      "boundary_pixels_above_16": 0
+    },
+    {
+      "candidate": "candidate-02",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_nonzero_bbox": [
+        0,
+        21,
+        1508,
+        990
+      ],
+      "alpha_64_bbox": [
+        19,
+        250,
+        1503,
+        780
+      ],
+      "alpha_240_bbox": [
+        26,
+        252,
+        1487,
+        779
+      ],
+      "max_boundary_alpha": 1,
+      "boundary_pixels_above_16": 0
+    },
+    {
+      "candidate": "candidate-03",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_nonzero_bbox": [
+        31,
+        9,
+        1522,
+        1024
+      ],
+      "alpha_64_bbox": [
+        57,
+        89,
+        1454,
+        969
+      ],
+      "alpha_240_bbox": [
+        63,
+        94,
+        1443,
+        968
+      ],
+      "max_boundary_alpha": 1,
+      "boundary_pixels_above_16": 0
+    },
+    {
+      "candidate": "candidate-04",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_nonzero_bbox": [
+        17,
+        23,
+        1512,
+        942
+      ],
+      "alpha_64_bbox": [
+        27,
+        254,
+        1494,
+        777
+      ],
+      "alpha_240_bbox": [
+        45,
+        256,
+        1444,
+        775
+      ],
+      "max_boundary_alpha": 0,
+      "boundary_pixels_above_16": 0
+    }
+  ],
+  "repair_preservation": {
+    "reference": "candidate-02",
+    "repair": "candidate-04",
+    "same_dimensions": true,
+    "original_core_pixels_alpha_at_least_240": 351662,
+    "core_pixels_changed_more_than_2_rgba": 319153,
+    "core_changed_fraction": 0.9075561192281224,
+    "mean_absolute_rgba_difference_in_original_core": [
+      8.047016737662869,
+      7.477412970409086,
+      4.427674869619123,
+      4.260727630508841
+    ],
+    "interpretation": "Pixel changes measure preservation only, not artistic quality. Exact alpha-only preservation was requested but is not guaranteed by this tool."
+  },
+  "native_scene": "NOT_TESTED",
+  "static_scale_studies": "1120x720 schematic sky/horizon; not app screenshots"
+}

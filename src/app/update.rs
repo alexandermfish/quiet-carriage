@@ -47,6 +47,7 @@ impl Carriage {
                         | crate::journey::Phase::AtStation
                 ) {
                     self.scenic_stop = crate::motion::ScenicStop::default();
+                    self.speed = 0.0;
                 }
                 self.journey.depart(Instant::now());
                 self.last_tick = None;
@@ -120,6 +121,7 @@ impl Carriage {
             Message::ToggleMotion => {
                 self.moving = !self.moving;
                 self.last_tick = None;
+                self.last_environment_tick = Instant::now();
                 Task::none()
             }
             Message::ToggleScenicStop => {
@@ -135,8 +137,18 @@ impl Carriage {
                     now.saturating_duration_since(self.last_environment_tick)
                         .as_secs_f32()
                         .min(0.1),
+                    self.moving,
                 );
                 self.last_environment_tick = now;
+                // Read the authoritative deadline before integrating scenery. The
+                // separate ClockTick still owns countdown/progress transitions.
+                if self.journey.phase == crate::journey::Phase::Travelling
+                    && self.journey.scenery_pace(now) == 0.0
+                {
+                    self.speed = 0.0;
+                    self.last_tick = None;
+                    return Task::none();
+                }
                 if self.scenery_is_moving() {
                     if let Some(previous) = self.last_tick {
                         let delta = now
@@ -146,7 +158,7 @@ impl Carriage {
                         let target = crate::motion::target(
                             self.motion_style,
                             self.travel,
-                            [1.2, 2.0, 3.2][self.pace] * self.journey.scenery_pace(now),
+                            crate::motion::PACES[self.pace] * self.journey.scenery_pace(now),
                         );
                         self.speed = self.scenic_stop.advance(self.speed, target, delta);
                         let previous_travel = self.travel;

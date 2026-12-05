@@ -1,0 +1,24 @@
+{
+  "method": "Deterministic SVG node edit + rsvg rasterization; vector capability only",
+  "changed_node_ids": [
+    "wall-return"
+  ],
+  "roi_pixels": [
+    6868,
+    580,
+    6950,
+    620
+  ],
+  "changed_pixels": 197,
+  "changed_pixels_outside_roi": 0,
+  "compared_pixels": 13200000,
+  "raster_painting_preservation": "NOT_TESTED; no layered painting editor connected",
+  "hashes": {
+    "assets/art/drafts/london-departure/source/master-before-wall-return.svg": "988225baf58ed99508ea443e96374165bc7466ec76d1f12c737e87e92fc117f7",
+    "assets/art/drafts/london-departure/source/master.svg": "8f11d311ffe783752d8f7e34049b925f1cd3061002f4468704bb17cbed193414",
+    "assets/art/drafts/london-departure/repair-proof/after-detail.png": "2fc6671717a7a9d32a316eee7bc1549af1616203fe2e2f02e1837d31f484d586",
+    "assets/art/drafts/london-departure/repair-proof/after-whole.png": "9775c4f14b12ec8be6296ee5bf7787b99fd66a2f362f45197b38ca52612113fa",
+    "assets/art/drafts/london-departure/repair-proof/before-detail.png": "86f029a16a6845694e2a418d3635f91bdff9658398f14964c9b6ac00e00efccf",
+    "assets/art/drafts/london-departure/repair-proof/before-whole.png": "587196b8a17ed9379d96acb3f2eb603a6c373836b3435f927a8627abd17ba3e0"
+  }
+}

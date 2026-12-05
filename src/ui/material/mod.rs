@@ -70,25 +70,48 @@ impl shader::Primitive for Primitive {
                 min_filter: wgpu::FilterMode::Linear,
                 ..Default::default()
             });
-            for picture in [
-                &self.art.hills,
-                &self.art.ground,
-                &self.art.train,
-                &self.art.london_station,
-                &self.art.london_track,
-                &self.art.london_platform,
-                &self.art.london_shed_bays,
-                &self.art.london_platform_bays,
-                &self.art.london_city,
-                &self.art.fields,
-            ] {
+            for (picture, label) in [
+                (&self.art.hills, "far"),
+                (&self.art.ground, "ground"),
+                (&self.art.train, "train"),
+                (&self.art.london_station, "station"),
+                (&self.art.london_track, "track"),
+                (&self.art.london_platform, "platform"),
+                (&self.art.london_shed_bays, "shed bays"),
+                (&self.art.london_platform_bays, "platform bays"),
+                (&self.art.london_city, "city"),
+                (&self.art.fields, self.art.middle[0].id.as_str()),
+            ]
+            .into_iter()
+            .chain(
+                self.art
+                    .middle
+                    .iter()
+                    .skip(1)
+                    .map(|layer| (&layer.picture, layer.id.as_str())),
+            )
+            .chain(self.art.study.iter().flat_map(|study| {
+                study
+                    .layers
+                    .iter()
+                    .map(|layer| (&layer.picture, "departure study"))
+            }))
+            .chain(
+                self.art
+                    .clouds
+                    .pictures
+                    .iter()
+                    .map(|picture| (picture, "painted cloud")),
+            )
+            .chain(std::iter::once((&self.art.verge.picture, "passing grass")))
+            {
                 let size = wgpu::Extent3d {
                     width: picture.width,
                     height: picture.height,
                     depth_or_array_layers: 1,
                 };
                 let texture = device.create_texture(&wgpu::TextureDescriptor {
-                    label: Some("shared scene colour"),
+                    label: Some(label),
                     size,
                     mip_level_count: 1,
                     sample_count: 1,
@@ -131,11 +154,15 @@ impl shader::Primitive for Primitive {
                     }));
             }
         }
-        let train =
-            scenery::train_bounds(iced::Size::new(self.size[0], self.size[1]), &self.art.train);
+        let train = scenery::moving_train_bounds(
+            iced::Size::new(self.size[0], self.size[1]),
+            &self.art.train,
+            self.distance,
+        );
         let driver_radius = f64::from(train.width) * 66.7 / f64::from(self.art.train.width);
-        let wheel_phase = (scenery::track_distance(self.distance)
-            .rem_euclid(std::f64::consts::TAU * driver_radius)
+        let wheel_phase = ((scenery::track_distance(self.distance)
+            + f64::from(crate::motion::train_offset(self.distance)))
+        .rem_euclid(std::f64::consts::TAU * driver_radius)
             / driver_radius) as f32;
         queue.write_buffer(
             &pipeline.uniform,
@@ -190,10 +217,11 @@ impl shader::Primitive for Primitive {
 }
 
 fn encode(q: &scenery::Quad, aspect: f32) -> [f32; 12] {
+    let [left, top, right, bottom] = q.uv;
     let (u0, u1, sign) = if q.mirrored {
-        (1., 0., -1.)
+        (right, left, -1.)
     } else {
-        (0., 1., 1.)
+        (left, right, 1.)
     };
     [
         q.rect.x,
@@ -201,11 +229,15 @@ fn encode(q: &scenery::Quad, aspect: f32) -> [f32; 12] {
         q.rect.width,
         q.rect.height,
         u0,
-        0.,
+        top,
         u1,
-        1.,
+        bottom,
         q.kind as f32,
-        if q.kind == 1 { q.opacity } else { sign },
+        if matches!(q.kind, 1 | scenery::PAINTED_CLOUD | scenery::CLOUD_CEILING) {
+            q.opacity
+        } else {
+            sign
+        },
         aspect,
         q.variant,
     ]
@@ -234,6 +266,7 @@ mod tests {
             mirrored: false,
             variant: 0.0,
             opacity: 1.0,
+            uv: [0.0, 0.0, 1.0, 1.0],
         };
         let normal = super::encode(&q, 0.5);
         q.mirrored = true;
@@ -241,6 +274,13 @@ mod tests {
         assert_eq!(&normal[..4], &reflected[..4]);
         assert_eq!((normal[4], normal[6], normal[9]), (0., 1., 1.));
         assert_eq!((reflected[4], reflected[6], reflected[9]), (1., 0., -1.));
+        q.uv = [0.1, 0.999, 0.9, 0.999];
+        let support = super::encode(&q, 0.5);
+        assert_eq!(&support[4..8], &[0.9, 0.999, 0.1, 0.999]);
+        q.kind = super::scenery::PAINTED_CLOUD;
+        q.mirrored = false;
+        q.opacity = 0.42;
+        assert_eq!(super::encode(&q, 0.5)[9], 0.42);
     }
 
     #[test]

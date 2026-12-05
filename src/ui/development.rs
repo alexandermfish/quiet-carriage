@@ -101,7 +101,7 @@ pub fn view(app: &Carriage) -> Element<'_, Message> {
                 .push(action(
                     [
                         "Pace: gentle · 1.2×",
-                        "Pace: cruising · 2×",
+                        "Pace: cruising · 2.4×",
                         "Pace: swift · 3.2×",
                     ][app.pace],
                     Message::CyclePace,

@@ -2,9 +2,9 @@
 
 ## Direction and implementation status
 
-Track progress between two station endpoints so a journey can reveal unique backgrounds at relevant points. Random scenic events typically remain visible for **five minutes**. Much of the landscape should sit far from the railway, with slow parallax that gives the passenger time to look. Leave quiet stretches between events. A journey may contain no optional event.
+Track progress between two station endpoints so a journey can reveal unique backgrounds at relevant points. Scenic events have fixed authored geography; randomness controls their appearance timing within that geography, never where they belong. They typically remain visible for **five minutes**. Much of the landscape should sit far from the railway, with slow parallax that gives the passenger time to look. Leave quiet stretches between events. A journey may contain no optional event.
 
-This document records the direction and proposed implementation rules. Leg progress, gradual scenic stopping and a pure five-minute event clock are implemented. The general route composition and random-event scheduler are not. The current native build has a separate finite London departure sequence. [Development helpers](../engineering/LOOPS.md) prepare bounded art tasks and curation packets; no new route art is approved by those checks. Keep presentation and domain logic Rust-native; development automation can use separate tooling.
+This document records the direction and proposed implementation rules. Leg progress, gradual scenic stopping and a pure five-minute event clock are implemented. The general route composition and random-event scheduler are not. [Direct-trip state checks](../testing/releases/0.1.0/DIRECT_TRIP_CHECKPOINT.md) cover deadline/ETA/hold/reset integration without claiming a destination scene. The current native build has a separate finite London departure sequence. [Development helpers](../engineering/LOOPS.md) prepare bounded art tasks and curation packets; no new route art is approved by those checks. Keep presentation and domain logic Rust-native; development automation can use separate tooling.
 
 ## Progress between stations
 
@@ -22,9 +22,11 @@ Proposed timing rules:
 
 An event's default lifespan is **300 seconds of unpaused scenery presentation**, including its entrance, sustained view and departure. This is an extended scenic passage. Authored exceptions can specify another duration. Small foreground motion such as a passing post can still be brief.
 
-Give each event a stable ID, compatible region and direction, eligible route range, duration, depth, asset IDs, and entry/exit treatment. Record a rarity weight, mutual exclusions and a quiet interval before another optional event. Fixed geographical features use authored placements; random selection chooses optional variations or sightings compatible with that place.
+Owner clarification, 4 December 2026: an event is **“only happens here”** or **“between X and Y”**. Give each event a stable ID and an exact place/landmark anchor or an authored interval on a specific directed connection. Region compatibility alone is insufficient: an event cannot move to any other meadow, town or route merely because the art fits. Within its allowed location, randomize when its appearance begins; do not randomize event geography or replace it from a generic regional pool. Fixed geographical features keep their authored placements whether or not a timed occurrence is active.
 
-Choose the optional events once when planning a leg, using a reproducible seed. Do not roll chance every frame. Each selected instance enters, holds, leaves and becomes consumed at most once per leg. Resizing, weather changes and ordinary camera changes do not reselect it. Diagnostic scrubbing can preview an event without recording a discovery.
+Record direction, duration, depth, asset IDs, entry/exit treatment, mutual exclusions and a quiet interval before another occurrence. A point anchor identifies the fixed feature and its authored visibility/approach window; an interval identifies the allowed stretch between X and Y. Trigger only while that location is eligible. If the remaining local window cannot accommodate the intended presentation, skip or record an interruption under the rules below; never relocate the event to a later unrelated stretch to make it fit.
+
+Plan the timing of eligible location-bound occurrences once per leg, using a reproducible seed. Do not roll chance every frame. Each selected instance enters, holds, leaves and becomes consumed at most once per leg. Resizing, weather changes and ordinary camera changes do not reselect it. Diagnostic scrubbing can preview an event without recording a discovery.
 
 Schedule a five-minute event only where enough time remains before the destination approach. Short legs should contain fewer optional events or none. An ETA reduction or arrival can end an event early; record that as an interrupted presentation rather than pretending it received its full review duration. Do not speed through a queue of events to catch up.
 
@@ -49,7 +51,7 @@ For each finite scenic event, the packet must include its route range, intended 
 ## Verification for implementation
 
 - Prove progress remains monotonic through ETA extension and reduction, and that arrival follows the focus deadline independently of scenery pause and event activity.
-- Prove seeded selection is reproducible, region-compatible, bounded and performed once per leg. A finite instance cannot reappear through repeated tiles or ordinary resize/pause changes.
+- Prove seeded appearance timing is reproducible, bounded and planned once per leg; the event identity and authored geography stay fixed. Test both a point/landmark anchor and an X–Y interval, rejecting starts before/after that window, on another connection or in an unsupported direction. ETA changes must not relocate an occurrence or re-roll its timing. A finite instance cannot reappear through repeated tiles or ordinary resize/pause changes.
 - Verify an uninterrupted default event remains visible for 300 unpaused presentation seconds, including under variable frame rate and pace changes. Paused time does not consume that lifespan. Handle delayed updates, short legs and interrupted events without a burst of catch-up sightings.
 - Inspect the full event at normal pace in the moving native scene, with both neighbouring views, narrow/wide/tall crops and different light/weather states. Confirm stable rail contact, continued terrain support, clean alpha and enough plate coverage.
 - Keep the owner’s selection of an art direction separate from acceptance of its assembled scene. Record actual checks and any native or motion checks that could not be exercised.

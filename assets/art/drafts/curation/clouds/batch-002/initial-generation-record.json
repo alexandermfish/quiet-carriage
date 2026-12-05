@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-04",
+  "display_order": [
+    "03-fair-tower",
+    "01-high-streaks",
+    "05-overcast-sheet",
+    "08-rain-front"
+  ],
+  "owner_feedback": {
+    "quote": "1st is good others look a bit jank",
+    "interpretation": "First displayed image 03-fair-tower is the positive composition benchmark; 01 and 05 were the other displayed images at that point. 08 appeared afterwards.",
+    "additional_direction": "they need to be occasionally utterly fearsome, inspiring, awe inspiring"
+  },
+  "candidates": [
+    {
+      "id": "01-high-streaks",
+      "title": "Thin high cloud",
+      "family": "high-streaks",
+      "weather": "Clear / light high cloud",
+      "file": "01-high-streaks.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one original weather-cloud candidate for Quiet Carriage, a painterly side-on railway game. A single standalone cloud composition, not a contact sheet.\nReference direction from the actually inspected Reservoir Branch and Downland paintings: clouds are distant, substantial asymmetric masses. Reservoir uses long sweeping diagonal brush facets, luminous pale ivory planes, broad cool blue shadows and lost-and-found broken edges; Downland has a tall offset sunlit crest, low trailing forms and thin high streaks surrounded by generous empty sky. Match that painted economy and spatial scale. Use the official matte slate train only as a material-hierarchy benchmark: sky remains softer than railway engineering.\nMedium: restrained gouache-like digital painting. A few large interlocking painted light and shadow shapes, with secondary strokes only where they explain volume. Clear deliberate silhouette, broad quiet interior areas. NOT a shaded 3D cloud, cotton balls, vector icon, smooth airbrush, noisy grain, confetti marks, palette-knife mountain or heavily outlined object. Avoid excessively carved facets or orange highlights; keep the fresh cool-blue/ivory reference palette, adapted to the specified weather.\nOutput: landscape 1536 x 1024 canvas if possible, actual transparent RGBA. Complete cloud forms contained within at least 100 source pixels of clear margin on all four sides. No painted sky, ground, horizon, landscape, train, checkerboard, text, labels, rays, sun/moon disc, lightning, rain streaks or snowflakes. Transparent negative spaces are empty. The cloud has painted body and selected soft/broken vapour edges, without a surrounding glow, rectangular haze or drop shadow. This is a draft candidate, not an approved runtime asset.\n\nCandidate: Thin high cloud.\nWeather interpretation: Clear / light high cloud. These are artistic weather categories, not a claim to diagnose meteorology from observations.\nComposition and lighting: Paint three unequal, widely separated high-cloud streamers. One long tapered oblique ivory sweep across the upper middle with a quieter thin tail; two much smaller offset filaments lower/right. Nearly flat and translucent, very little blue-grey shading, no rounded cumulus lobes. Large transparent gaps and roughly three quarters of the canvas left empty. Bright daytime, delicately lit from upper left.",
+      "transparent_background": true,
+      "status": "generated",
+      "decision": "pending",
+      "original_tool_path": "/home/al/.codex/generated_images/01a23f6f-5bf4-7be3-a3c6-0e8cb35b0169/exec-47486b1f-d2ee-419a-9b2b-2cb80dd43130.png"
+    },
+    {
+      "id": "03-fair-tower",
+      "title": "Tall fair-weather bank",
+      "family": "towering-cumulus",
+      "weather": "Fair / partly cloudy",
+      "file": "03-fair-tower.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one original weather-cloud candidate for Quiet Carriage, a painterly side-on railway game. A single standalone cloud composition, not a contact sheet.\nReference direction from the actually inspected Reservoir Branch and Downland paintings: clouds are distant, substantial asymmetric masses. Reservoir uses long sweeping diagonal brush facets, luminous pale ivory planes, broad cool blue shadows and lost-and-found broken edges; Downland has a tall offset sunlit crest, low trailing forms and thin high streaks surrounded by generous empty sky. Match that painted economy and spatial scale. Use the official matte slate train only as a material-hierarchy benchmark: sky remains softer than railway engineering.\nMedium: restrained gouache-like digital painting. A few large interlocking painted light and shadow shapes, with secondary strokes only where they explain volume. Clear deliberate silhouette, broad quiet interior areas. NOT a shaded 3D cloud, cotton balls, vector icon, smooth airbrush, noisy grain, confetti marks, palette-knife mountain or heavily outlined object. Avoid excessively carved facets or orange highlights; keep the fresh cool-blue/ivory reference palette, adapted to the specified weather.\nOutput: landscape 1536 x 1024 canvas if possible, actual transparent RGBA. Complete cloud forms contained within at least 100 source pixels of clear margin on all four sides. No painted sky, ground, horizon, landscape, train, checkerboard, text, labels, rays, sun/moon disc, lightning, rain streaks or snowflakes. Transparent negative spaces are empty. The cloud has painted body and selected soft/broken vapour edges, without a surrounding glow, rectangular haze or drop shadow. This is a draft candidate, not an approved runtime asset.\n\nCandidate: Tall fair-weather bank.\nWeather interpretation: Fair / partly cloudy. These are artistic weather categories, not a claim to diagnose meteorology from observations.\nComposition and lighting: Paint one large connected asymmetric fair-weather bank. A tall stepped crest rises left of centre and a broad lower skirt tapers into two trailing wisps to the right. Three main masses at most; luminous ivory left-facing planes, pale warm cream at the crown and one broad blue shadow recess. Reservoir-like broad flowing brush shapes rather than repeated scalloped bulbs. Leave a substantial clear opening above the right-hand skirt.",
+      "transparent_background": true,
+      "status": "generated",
+      "decision": "pending",
+      "original_tool_path": "/home/al/.codex/generated_images/01a23f6f-5bf4-7be3-a3c6-0e8cb35b0169/exec-75aebe98-5fb5-469c-b2e7-7c4bbb56d0c5.png"
+    },
+    {
+      "id": "05-overcast-sheet",
+      "title": "Quiet overcast sheet",
+      "family": "overcast-sheet",
+      "weather": "Overcast",
+      "file": "05-overcast-sheet.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one original weather-cloud candidate for Quiet Carriage, a painterly side-on railway game. A single standalone cloud composition, not a contact sheet.\nReference direction from the actually inspected Reservoir Branch and Downland paintings: clouds are distant, substantial asymmetric masses. Reservoir uses long sweeping diagonal brush facets, luminous pale ivory planes, broad cool blue shadows and lost-and-found broken edges; Downland has a tall offset sunlit crest, low trailing forms and thin high streaks surrounded by generous empty sky. Match that painted economy and spatial scale. Use the official matte slate train only as a material-hierarchy benchmark: sky remains softer than railway engineering.\nMedium: restrained gouache-like digital painting. A few large interlocking painted light and shadow shapes, with secondary strokes only where they explain volume. Clear deliberate silhouette, broad quiet interior areas. NOT a shaded 3D cloud, cotton balls, vector icon, smooth airbrush, noisy grain, confetti marks, palette-knife mountain or heavily outlined object. Avoid excessively carved facets or orange highlights; keep the fresh cool-blue/ivory reference palette, adapted to the specified weather.\nOutput: landscape 1536 x 1024 canvas if possible, actual transparent RGBA. Complete cloud forms contained within at least 100 source pixels of clear margin on all four sides. No painted sky, ground, horizon, landscape, train, checkerboard, text, labels, rays, sun/moon disc, lightning, rain streaks or snowflakes. Transparent negative spaces are empty. The cloud has painted body and selected soft/broken vapour edges, without a surrounding glow, rectangular haze or drop shadow. This is a draft candidate, not an approved runtime asset.\n\nCandidate: Quiet overcast sheet.\nWeather interpretation: Overcast. These are artistic weather categories, not a claim to diagnose meteorology from observations.\nComposition and lighting: Paint one broad nearly continuous shallow overcast canopy, stretched horizontally but fully contained with transparent outside margins. Large flat pearl-grey planes, a subtly lighter upper surface and soft blue-grey underside. No towering lobes, no sunny gold, no dark theatrical wall. A few gentle thickness changes and one small irregular thinning/opening near the right. The weather reads as even, quiet diffuse daylight. Use long restrained brush planes and soft lost edges.",
+      "transparent_background": true,
+      "status": "generated",
+      "decision": "pending",
+      "original_tool_path": "/home/al/.codex/generated_images/01a23f6f-5bf4-7be3-a3c6-0e8cb35b0169/exec-af8e116a-95b0-44be-a59e-7ae01b7bc625.png"
+    },
+    {
+      "id": "08-rain-front",
+      "title": "Gathering rain front",
+      "family": "rain-bank",
+      "weather": "Steady rain / approaching front",
+      "file": "08-rain-front.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one original weather-cloud candidate for Quiet Carriage, a painterly side-on railway game. A single standalone cloud composition, not a contact sheet.\nReference direction from the actually inspected Reservoir Branch and Downland paintings: clouds are distant, substantial asymmetric masses. Reservoir uses long sweeping diagonal brush facets, luminous pale ivory planes, broad cool blue shadows and lost-and-found broken edges; Downland has a tall offset sunlit crest, low trailing forms and thin high streaks surrounded by generous empty sky. Match that painted economy and spatial scale. Use the official matte slate train only as a material-hierarchy benchmark: sky remains softer than railway engineering.\nMedium: restrained gouache-like digital painting. A few large interlocking painted light and shadow shapes, with secondary strokes only where they explain volume. Clear deliberate silhouette, broad quiet interior areas. NOT a shaded 3D cloud, cotton balls, vector icon, smooth airbrush, noisy grain, confetti marks, palette-knife mountain or heavily outlined object. Avoid excessively carved facets or orange highlights; keep the fresh cool-blue/ivory reference palette, adapted to the specified weather.\nOutput: landscape 1536 x 1024 canvas if possible, actual transparent RGBA. Complete cloud forms contained within at least 100 source pixels of clear margin on all four sides. No painted sky, ground, horizon, landscape, train, checkerboard, text, labels, rays, sun/moon disc, lightning, rain streaks or snowflakes. Transparent negative spaces are empty. The cloud has painted body and selected soft/broken vapour edges, without a surrounding glow, rectangular haze or drop shadow. This is a draft candidate, not an approved runtime asset.\n\nCandidate: Gathering rain front.\nWeather interpretation: Steady rain / approaching front. These are artistic weather categories, not a claim to diagnose meteorology from observations.\nComposition and lighting: Paint a substantial low rain bank entering visually from the left, with one heavy raised shoulder and a long low taper right. Large connected slate-blue and muted indigo-grey shadow planes under an uneven pale-grey cap. A few softer hanging low scud forms attach to the dark underside. Weight and volume come from broad value groups, not dozens of bubbles. Diffuse upper-left daylight, a restrained cold silver lit edge only, no orange drama. Keep clear transparent sky space above/right and no precipitation baked in.",
+      "transparent_background": true,
+      "status": "generated",
+      "decision": "pending",
+      "original_tool_path": "/home/al/.codex/generated_images/01a23f6f-5bf4-7be3-a3c6-0e8cb35b0169/exec-0cddf747-f57e-49a6-9b0e-dd3d98272947.png"
+    }
+  ]
+}

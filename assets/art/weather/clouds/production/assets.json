@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "purpose": "Explicit embedded cloud bindings; not the terrain-manifest schema",
+  "owner_decision": "assembled scene pending",
+  "prompt_record": "assets/art/drafts/curation/clouds/batch-002/PROMPTS.md",
+  "assets": [
+    {
+      "slot": 0,
+      "id": "fair-broken",
+      "revision": "r001",
+      "status": "draft",
+      "source": "assets/art/drafts/curation/clouds/batch-002/02-fair-broken.png",
+      "export": "assets/art/weather/clouds/production/exports/fair-weather/r001/fair-broken.png",
+      "sha256": "8e2cc077beadd535fea80ee39f0337f560ecf7d2448d4910db443de093ab86df",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "operation": "unchanged byte copy",
+      "generation_calls": 0
+    },
+    {
+      "slot": 1,
+      "id": "fair-tower",
+      "revision": "r001",
+      "status": "draft",
+      "source": "assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png",
+      "export": "assets/art/weather/clouds/production/exports/fair-weather/r001/fair-tower.png",
+      "sha256": "2feb20a93c8b058870c2ab008d27535147667995d84e40280cd03392f5680c64",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "operation": "unchanged byte copy",
+      "generation_calls": 0
+    },
+    {
+      "slot": 2,
+      "id": "broken-cover",
+      "revision": "r001",
+      "status": "draft",
+      "source": "assets/art/drafts/curation/clouds/batch-002/04-broken-cloud.png",
+      "export": "assets/art/weather/clouds/production/exports/fair-weather/r001/broken-cover.png",
+      "sha256": "18d6f2b44de1d249a9788cd21d3d7b0cb964b17c3ca20f15642dbc3502d8bfeb",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "operation": "unchanged byte copy",
+      "generation_calls": 0
+    },
+    {
+      "slot": 3,
+      "id": "overcast-bank",
+      "revision": "r001",
+      "status": "draft",
+      "source": "assets/art/drafts/curation/clouds/batch-002/05-overcast-v2.png",
+      "export": "assets/art/weather/clouds/production/exports/overcast/r001/overcast-bank.png",
+      "sha256": "71d36e7d040890de8e4a119cc2e67cb763c7cb935d9542e3dd9e8305d7599198",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "operation": "unchanged byte copy",
+      "generation_calls": 0
+    }
+  ]
+}

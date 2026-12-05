@@ -1,0 +1,51 @@
+{
+  "direction": "Occasionally utterly fearsome, inspiring, awe inspiring",
+  "reference": "/home/al/code/quiet-carriage/assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png",
+  "candidates": [
+    {
+      "id": "06-fearsome-shelf",
+      "title": "Fearsome advancing shelf",
+      "family": "storm-shelf",
+      "weather": "Rare severe storm / low advancing front",
+      "file": "06-fearsome-shelf.png",
+      "prompt": "Use case: style-transfer.\nEdit target: the supplied transparent painterly cloud-bank image. The owner liked this first image. Create one new weather variation of this bank, keeping its broad sweeping painted planes, coherent volume, soft blue/ivory material, selective broken edges and restrained internal detail. Preserve the gouache-like painting quality and genuine alpha, but repaint the composition into the explicitly different weather shape below. No strips of smeared paint, tiny repeated cotton balls, hard polygon facets, random texture or airbrush blur.\nIt is an original cloud-only layer for a railway landscape. Preserve 1536 x 1024 landscape canvas and keep the complete silhouette inside a generous transparent margin. No sky/background painted into gaps, no landscape, horizon, buildings, train, text, checkerboard, rays, lightning, rain streaks or snowflakes. No exterior glowing halo or cast shadow. The luminous and dark areas must be inside the cloud's volume. Make a distant sky-scale formation, not a small cloud sticker.\nOwner's new direction: clouds should occasionally be utterly fearsome, inspiring and awe inspiring. This is one of those RARE exceptional skies. Convey scale with unequal monumental masses, great depth, very broad value groups and a decisive silhouette; do not substitute extra noisy detail.\n\nRepaint the target as a terrifying immense advancing storm shelf seen from far below: a vast asymmetrical slate-black vaulted underside, an uneven thick leading lip, one rising shoulder at the left and a long lower extension to the right. It should feel like an approaching ceiling with real depth, not a horizontal smear or a flying saucer. Main shadow is very dark blue-charcoal with subtle broad internal folds; a narrow cold grey upper rim reveals its weight. One small silver opening near the far right makes the dark body feel huge. Keep almost all the dramatic contrast within the cloud, no lightning, no orange fire. Controlled monumental brush planes, an ominous grounded atmospheric mass.",
+      "referenced_image_paths": [
+        "/home/al/code/quiet-carriage/assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png"
+      ],
+      "transparent_background": true,
+      "rarity": "rare-exceptional",
+      "status": "planned",
+      "decision": "pending"
+    },
+    {
+      "id": "09-colossal-anvil",
+      "title": "Colossal thunderhead",
+      "family": "storm-anvil",
+      "weather": "Rare severe thunderstorm",
+      "file": "09-colossal-anvil.png",
+      "prompt": "Use case: style-transfer.\nEdit target: the supplied transparent painterly cloud-bank image. The owner liked this first image. Create one new weather variation of this bank, keeping its broad sweeping painted planes, coherent volume, soft blue/ivory material, selective broken edges and restrained internal detail. Preserve the gouache-like painting quality and genuine alpha, but repaint the composition into the explicitly different weather shape below. No strips of smeared paint, tiny repeated cotton balls, hard polygon facets, random texture or airbrush blur.\nIt is an original cloud-only layer for a railway landscape. Preserve 1536 x 1024 landscape canvas and keep the complete silhouette inside a generous transparent margin. No sky/background painted into gaps, no landscape, horizon, buildings, train, text, checkerboard, rays, lightning, rain streaks or snowflakes. No exterior glowing halo or cast shadow. The luminous and dark areas must be inside the cloud's volume. Make a distant sky-scale formation, not a small cloud sticker.\nOwner's new direction: clouds should occasionally be utterly fearsome, inspiring and awe inspiring. This is one of those RARE exceptional skies. Convey scale with unequal monumental masses, great depth, very broad value groups and a decisive silhouette; do not substitute extra noisy detail.\n\nRepaint the target into a colossal asymmetric thunderhead with a tall deeply shadowed central tower supporting an immense high anvil that spreads far to the right. The crown is cold radiant ivory/silver with a few broad upward luminous planes; below it a deep blue-black rain-bearing base feels cavernous and heavy. A huge dramatic difference between lit summit and dark belly. Three or four unequal giant volumes, one great vertical rise, a broad flat spreading anvil edge and a smaller low scud skirt. Make it awe inspiring and truly fearsome, filling most of the canvas height while retaining transparent margin. No mushroom-cloud symmetry, bomb, explosion, tornado or fantasy glow.",
+      "referenced_image_paths": [
+        "/home/al/code/quiet-carriage/assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png"
+      ],
+      "transparent_background": true,
+      "rarity": "rare-exceptional",
+      "status": "planned",
+      "decision": "pending"
+    },
+    {
+      "id": "12-luminous-cathedral",
+      "title": "Sunlit cloud cathedral",
+      "family": "clearing-cathedral",
+      "weather": "Rare awe / clearing after rain",
+      "file": "12-luminous-cathedral.png",
+      "prompt": "Use case: style-transfer.\nEdit target: the supplied transparent painterly cloud-bank image. The owner liked this first image. Create one new weather variation of this bank, keeping its broad sweeping painted planes, coherent volume, soft blue/ivory material, selective broken edges and restrained internal detail. Preserve the gouache-like painting quality and genuine alpha, but repaint the composition into the explicitly different weather shape below. No strips of smeared paint, tiny repeated cotton balls, hard polygon facets, random texture or airbrush blur.\nIt is an original cloud-only layer for a railway landscape. Preserve 1536 x 1024 landscape canvas and keep the complete silhouette inside a generous transparent margin. No sky/background painted into gaps, no landscape, horizon, buildings, train, text, checkerboard, rays, lightning, rain streaks or snowflakes. No exterior glowing halo or cast shadow. The luminous and dark areas must be inside the cloud's volume. Make a distant sky-scale formation, not a small cloud sticker.\nOwner's new direction: clouds should occasionally be utterly fearsome, inspiring and awe inspiring. This is one of those RARE exceptional skies. Convey scale with unequal monumental masses, great depth, very broad value groups and a decisive silhouette; do not substitute extra noisy detail.\n\nRepaint the target as an awe-inspiring luminous cloud cathedral after a storm: one immense vertical cream-white tower on the left with two unequal lower connected shoulders stepping down toward the right, an enormous cool blue interior shadow and a quieter skirt fading into two tiny distant fragments. Like a mountainous volume of light in open sky, but unmistakably vapour. Warm pale ivory upper-left sunlight, luminous sun-facing planes and profound cool cobalt/slate recesses. Keep warmth pale and clean, never fiery orange. The monumental crest is more upright and powerful than the target, and there is more depth between lit front and shadow body. Broad elegant paint planes and a few decisive broken edges, quiet interior expanses. Inspiring scale and beauty, not an explosion or a heap of puffs.",
+      "referenced_image_paths": [
+        "/home/al/code/quiet-carriage/assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png"
+      ],
+      "transparent_background": true,
+      "rarity": "rare-exceptional",
+      "status": "planned",
+      "decision": "pending"
+    }
+  ]
+}

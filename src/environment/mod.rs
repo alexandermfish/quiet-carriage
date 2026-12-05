@@ -1,4 +1,4 @@
-//! World weather and Earth anchors are independent of fictional map distances.
+//! World weather and location anchors are independent of authored journey distances.
 pub mod astronomy;
 pub mod provider;
 use chrono::{DateTime, NaiveDate, Utc};
@@ -90,8 +90,10 @@ impl Environment {
             && (self.target.rain - self.weather.rain).abs() < 0.002
             && (self.target.wind - self.weather.wind).abs() < 0.02
     }
-    pub fn tick(&mut self, delta: f32) {
-        self.cloud_travel += f64::from(delta) * (1.5 + f64::from(self.weather.wind) * 0.25);
+    pub fn tick(&mut self, delta: f32, move_clouds: bool) {
+        if move_clouds {
+            self.cloud_travel += f64::from(delta) * (1.5 + f64::from(self.weather.wind) * 0.25);
+        }
         let t = (delta * 0.25).clamp(0., 1.);
         self.weather.cloud += (self.target.cloud - self.weather.cloud) * t;
         self.weather.rain += (self.target.rain - self.weather.rain) * t;
@@ -248,7 +250,7 @@ mod tests {
         let mut e = Environment::new(Anchor::Preview);
         e.cycle_preset();
         let before = e.weather.cloud;
-        e.tick(0.1);
+        e.tick(0.1, true);
         assert!(e.weather.cloud < before && e.weather.cloud > e.target.cloud);
     }
 }

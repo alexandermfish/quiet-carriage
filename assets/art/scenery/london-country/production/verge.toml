@@ -1,0 +1,11 @@
+# London-country near-camera dressing, separate from geographic scenic events.
+# World positions are chosen by immutable index hashing, never by frame time.
+seed = 42117
+start = 50000.0
+spacing = 9000.0
+probability = 0.75
+travel = 230.0
+width = [420.0, 520.0]
+# The complete irregular foot remains below the crop, avoiding a floating clump.
+foot_uv = 0.77734375
+foot_below_crop = 45.0

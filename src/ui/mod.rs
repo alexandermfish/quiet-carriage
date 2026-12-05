@@ -1,5 +1,6 @@
 //! The carriage is the primary surface; its small task list belongs to the scene.
 mod art;
+mod composition;
 mod development;
 mod material;
 mod notebook;
@@ -7,6 +8,7 @@ mod notes;
 mod route_map;
 mod scenery;
 mod station;
+mod verge;
 pub use art::Artwork;
 
 use crate::app::{Carriage, Message};
@@ -78,6 +80,21 @@ pub fn view(app: &Carriage) -> Element<'_, Message> {
                 .padding([9, 12])
                 .on_press(Message::ToggleDevPanel)
                 .style(quiet_button),
+        );
+    }
+
+    if app.art.study.is_some() {
+        header = header.push(
+            container(
+                text("COMPOSITION BLOCKOUT · not painted game art")
+                    .size(11)
+                    .color(WHITE),
+            )
+            .padding(8)
+            .style(|_| container::Style {
+                background: Some(INK.into()),
+                ..Default::default()
+            }),
         );
     }
 

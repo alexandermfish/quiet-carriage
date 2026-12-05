@@ -7,7 +7,7 @@ Made with Codex’s built-in image tool. The [visual style spec](../../../../doc
 | [Mid-detail reservoir](reservoir-mid-detail.png) | Standard art reference. The spillway, banks, and wooded ridge sit beyond an open rail corridor. | The detailed and lo-fi reservoir trials, for light and brush economy. |
 | Mid-detail terrain cutout | Matching scenery with a transparent sky for the native lighting and motion preview. | The mid-detail reservoir as the edit target. |
 | Passing verge silhouettes | An independent low layer of grasses and seed heads that pass quickly below the wheels. | Text only. |
-| [Grassy track bed](grassy-track-bed.png) | One coordinated strip of rail, sleepers, ballast and supporting grass. | Starting locomotive draft for line weight. Fine-line rail for geometry. |
+| [Grassy track bed](../../scenery/london-country/production/exports/downland-prototype/r001/grassy-track-bed.png) | One coordinated strip of rail, sleepers, ballast and supporting grass. | Starting locomotive draft for line weight. Fine-line rail for geometry. |
 | Fine-line rail and painted grass bank | Earlier separate-asset study. | Starting locomotive draft for rail contour and mid-detail reservoir for grass brushwork. |
 | Bellweather entry study | Transparent-sky town backdrop with a descending lane and river bridge. | Repaint of the first Bellweather study, inspired by [Bath's architecture and landscape](https://www.bathworldheritage.org.uk/bath-world-heritage). |
 | [Bellweather downland](downland.png) | Separate place study with pasture, a red-brick pump house, and a pale chalk ridge. | The detailed reservoir trial for paint and light. |

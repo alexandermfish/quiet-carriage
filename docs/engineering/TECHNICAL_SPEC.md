@@ -42,7 +42,7 @@ Persist the player's train and its installed equipment across journeys and town 
 
 A later fullscreen ride may suppress ordinary input within its own experience. Show **Hold Esc to leave the window** before departure and on incidental input. Leaving restores the desktop immediately and lets the player continue or end the focus leg. Preserve system and accessibility shortcuts. Arrival restores interaction and releases blocking. Do not reinstate suppression automatically after a crash. Stronger desktop-wide restriction needs a separate experiment.
 
-The material renderer uses authored analytic normal fields for train surfaces and broad landscape planes, plus ambient/directional sun/moon light and separate emission masks. Sky colours and sun/moon are procedural; clouds are generated analytically at runtime, with the earlier sky PNG archived. No final per-pixel normal-map assets or recovered scene geometry is implied. See [architecture](ARCHITECTURE.md).
+The material renderer uses authored analytic normal fields for train surfaces and broad landscape planes, plus ambient/directional sun/moon light and separate emission masks. Sky colours and sun/moon are procedural; painted clouds use independent parallax bands and an overlapping painted ceiling at high coverage, with the earlier sky PNG archived. No final per-pixel normal-map assets or recovered scene geometry is implied. See [architecture](ARCHITECTURE.md).
 
 ### Dynamic scenery and regional weather
 

@@ -1,12 +1,14 @@
 # Artwork management and precise editing review
 
+Later owner clarification: [upscaling cost and cloud depth](../reviews/2026-12-04-upscale-and-cloud-depth.md). Compare a conservative upscale before regenerating useful art solely for resolution; preserve source/export provenance and judge the 1440p result. Deep painted clouds may coexist with three separate parallax cloud bands. This adds production direction, not an installed tool or renderer.
+
 Reviewed 4 December 2026 against this checkout, the exposed generation tool and the primary tool documentation linked below. This is an assessment and a proposed production approach, not an approved tooling migration or roadmap addition. No new artwork, software installation or source-art conversion was performed for this review.
 
 ## Assessment
 
 The largest gap is **editable source art with a controlled export path**. More generations or a thumbnail browser alone will not solve precision. Generated paintings are useful studies and source material; small repairs to approved geometry need a way to change one part while retaining everything else. Treat owner approval as attached to an exact revision and its scene context.
 
-The inventory before this review's depth-separation follow-up contained 13 PNGs and seven Markdown files under `assets/art/`, with no `.kra`, `.ora`, `.psd` or SVG masters in that tree. Two generated depth-layer drafts were subsequently added after the owner rejected the mirrored ridge; their [exact prompts](../../assets/art/drafts/downland-depth/r001/PROMPTS.md) retain provenance. This is a checkout inventory, not a claim about files kept elsewhere. Importing a flattened PNG into a layered editor gives us a useful base layer, but cannot recover the original painter's objects, hidden surfaces or semantic layers. Splitting it later involves deliberate reconstruction.
+The inventory before this review's depth-separation follow-up contained 13 PNGs and seven Markdown files under `assets/art/`, with no `.kra`, `.ora`, `.psd` or SVG masters in that tree. Two generated depth-layer drafts were subsequently added after the owner rejected the mirrored ridge; their [exact prompts](../../assets/art/scenery/london-country/production/source/downland-prototype/r001/PROMPTS.md) retain provenance. This is a checkout inventory, not a claim about files kept elsewhere. Importing a flattened PNG into a layered editor gives us a useful base layer, but cannot recover the original painter's objects, hidden surfaces or semantic layers. Splitting it later involves deliberate reconstruction.
 
 ## What we have
 

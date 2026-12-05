@@ -1,51 +1,72 @@
-# Architecture
+# Architecture and project map
 
-The integration boundary is now `src/scene.rs`: a copied immutable `SceneFrame`, sampled by `Carriage::scene_frame()`. The renderer imports this contract rather than app state or the environment service. `src/motion.rs` owns pure decorative speed rhythms; `src/notes.rs` owns temporary task data. The notebook UI has local events mapped by the composition root. See [parallel work packages and contracts](PARALLEL_DEVELOPMENT.md) for ownership, shared-file rules, asset anchors and verification.
+A Quiet Carriage is one Rust desktop application: a focus timer and temporary notebook over an illustrated moving railway. Iced supplies the native window, controls and event loop; wgpu draws the scenery. Python scripts help develop, validate and review the project, but do not run inside the game.
 
+This is the high-level map of the current implementation. Use the [feature guide](../features/README.md) for behaviour, the [development guide](README.md) for commands and the [shared contracts](PARALLEL_DEVELOPMENT.md) before changing interfaces. Future product ideas live in the [roadmap](../features/ROADMAP.md), not in this implementation map.
 
-One Cargo package owns one native Iced/wgpu window. Rust messages update temporary application state; native widgets compose tasks and the compact arrivals board above a custom GPU scene. There is no web frontend, server or scripting layer.
+## Application pieces
 
-| Location | Responsibility |
-| --- | --- |
-| `src/main.rs` | CLI entry and reproducible camera/time/material captures. |
-| `src/app/mod.rs` | Window, temporary tasks, camera, motion, debug state, quit and capture; integration rules. |
-| `src/journey.rs` | Monotonic focus/break deadlines, explicit ETA revisions and station decisions. |
-| `src/daylight.rs` | Independent world clock, rates, scrubbing and midnight wrap. |
-| `src/ui/mod.rs` | Scene/UI composition. |
-| `src/ui/art.rs` | Decode five embedded PNGs once into shared RGBA bytes and layout metadata. |
-| `src/ui/scenery.rs` | Bounded material quads, scrolling, shared tile boundaries and camera-specific layers. |
-| `src/ui/material/mod.rs` | Iced shader primitive, one forward wgpu pipeline, reused GPU textures and small instance/uniform uploads. |
-| `src/ui/material/shaders/` | Procedural sky, cloud separation, authored surface-direction fields, diffuse/specular lighting, emission and driving mechanism. |
-| `src/ui/notebook.rs` | Cached code-drawn ruled paper. |
-| `src/ui/station.rs` | Compact destination/clock and hover/pinned plain controls. |
-| `src/ui/development.rs` | Flag-gated time/pace controls and lit/normal/base-colour/emission inspection. |
-| `assets/art/` | Existing generated prototype art and exact prompts; unchanged by the material pass. |
-| `docs/testing/` | Shared testing policy, version-specific evidence and remaining native acceptance. |
+| Piece | Where it lives | What it does |
+| --- | --- | --- |
+| Launch and configuration | `src/main.rs`, `src/lib.rs`, `src/app/options.rs`, `src/app/startup.rs` | Parse launch options, select route/art, load fonts, open the window and subscribe to input and clock updates. The entry point can also run a one-shot weather probe. |
+| Application coordinator | `src/app/mod.rs`, `update.rs`, `debug.rs`, `world.rs`, `capture.rs` | Own the current visit's state and translate actions into timer, note, motion and weather updates. Capture code saves diagnostic screenshots and exits. |
+| Focus journey | `src/journey.rs` | Own the focus/break deadline, pause, reset, explicit ETA changes and arrival decisions. Timing uses monotonic deadlines rather than counting rendered frames. |
+| Routes and progress | `src/route.rs`, `src/route/network.rs`, `assets/routes/map.json` | Define places, directed links, universes and asset references; select an immutable leg and track progress through its remaining time. A finite scenic-event timing primitive exists, but event selection/art integration is unfinished. |
+| Decorative movement | `src/motion.rs` | Calculate speed rhythms, easing for scenic stops and small train drift. The app integrates movement into distance independently of the focus clock. |
+| Day and weather | `src/daylight.rs`, `src/environment/` | Maintain the separate world clock, weather presets/live observations, gradual weather transitions, approximate sun/moon positions and cloud layout. Provider requests are asynchronous. |
+| Scene snapshot | `src/scene.rs` | Supply immutable `SceneFrame` values to the renderer. Also define the London departure's consumed moving time and exit position. |
+| Native interface | `src/ui/mod.rs`, `station.rs`, `route_map.rs`, `notes.rs`, `notebook.rs`, `development.rs` | Compose the arrivals board, route progress map, paper task list and developer controls over the scenery. `src/notes.rs` holds temporary task data. |
+| Art loading | `src/ui/art.rs`, `src/ui/art/binding.rs`, `src/ui/art/study.rs` | Decode embedded art or validated startup bindings, retain shared image bytes and optionally load a labelled composition blockout. |
+| Scene layout | `src/ui/scenery.rs`, `src/ui/composition.rs` | Place train, track, station and landscape layers; apply parallax, clipping, repeat/finite placement rules, overlap and viewport culling. |
+| GPU rendering | `src/ui/material/mod.rs`, `gpu.rs`, `shaders/*.wgsl` | Upload textures once and draw bounded material quads with procedural sky/clouds, lighting, weather and wheel/rod motion. |
 
-## Rendering
+## How the pieces connect
 
-The scene uses one custom Iced shader widget. The four active PNGs are decoded once, retained in Arc-backed source bytes and uploaded to four immutable sRGB GPU textures on first use. They are not re-decoded, re-uploaded or duplicated for mirroring each frame. The previous Canvas image compositor, separate vector-wheel canvas and screen-tint canvas were replaced; their source implementations were removed.
+```mermaid
+flowchart TD
+    Config[Launch options, route map and selected art] --> App[App state and messages]
+    Events[Input, clock ticks and weather replies] --> App
+    App --> UI[Native controls and notes]
+    App --> Snapshot[SceneFrame and Artwork]
+    Snapshot --> Layout[Scenery placement]
+    Layout --> GPU[GPU scene under the UI]
+```
 
-Each frame supplies a 96-byte world uniform and a short list of 48-byte quad instances. There is one bounded 128-instance allocation and at most a handful of visible copies per layer. Texture coordinates mirror horizontally; the surface normal's X component flips with them. Quads share quantized tile widths and offsets, preserving adjacent boundaries and parity through wrapping. Scene scale is continuous with viewport width, avoiding the earlier speed step at 800 pixels. The Window camera omits ground/track and exterior train materials entirely.
-
-The shader has separate sky, cloud, distant land, ground, train and interior materials. The sky is a procedural colour field with sun/moon. Clouds use a deterministic field of analytic lobes with continuous silhouettes and broad lighting planes; there is no runtime painted-sky texture or chroma extraction.
-
-Train roof, body and nose have explicit analytic surface normals, including a curved boiler approximation. Landscape normals use broad analytic slope fields, not inferred texture brightness or recovered terrain geometry. A directional sun/moon, ambient sky contribution and restrained train highlight shade those normals. Glazing/lamp masks emit independently at night, and a bounded headlamp pool affects the ground. Driving wheels and the coupling rod are evaluated only within a small train-UV region, using the same accumulated distance as scenery motion. UI is rendered afterward, without world lighting.
-
-These are real directional material calculations, but the retained colour textures still contain painted lighting. No per-pixel authored normal-map assets, neutral-albedo redraw, dynamic cast shadows, GI, bloom or physically based renderer is claimed. Native GPU execution plus Naga parsing/validation checks the WGSL; material inspection modes expose the actual normals and light masks.
+The renderer receives the copied scene snapshot and artwork, not mutable application state or a network client. It cannot revise a timer, complete a task or fetch weather. Notes widgets return local events that the UI composition root maps to app messages. Arrivals and developer panels still read `Carriage` directly; the entire UI is not yet decoupled.
 
 ## Clocks and state
 
-A shared 33 ms subscription exists while scenery moves or world time runs. Scenery uses capped decorative deltas and integrated, eased speed; world time uses monotonic real elapsed time and wraps at 24 hours. Day defaults frozen at noon. The focus/break clock has its own one-second subscription while running and uses Instant deadlines, not accumulated render deltas.
+The focus clock, decorative travel and world time have different jobs. Journey deadlines determine arrival; scenery speed determines how the landscape passes; world time determines the sky. Task completion, pace changes and day acceleration cannot revise the focus deadline. Stop to look brakes scenery while the focus timer continues. Longer booked legs have a gentler cruise without slowing real focus time.
 
-At arrival, continue begins the next focus leg without a forced break; stop holds the train for a five-minute break and waits for manual departure afterward. Pending decisions coast. Scenery pause, pace, day acceleration and task completion do not alter focus deadlines. Explicit board ± revisions change active ETA; custom duration edits configure the next leg once departed. No persistence or verified OS-suspend recovery is promised.
+The app requests 33 ms updates while scenery moves, world time is highly accelerated or weather is still settling. A separate one-second subscription updates running countdowns or a slowly running sky when the animation subscription is inactive. Day defaults frozen at noon. Weather refreshes have their own subscription; drawing and timers never await HTTP. Anchor/revision checks reject stale replies after a place or preview change.
 
-Debug is one RunOptions flag, currently default true. `--no-dev` hides it and debug changes are gated. F3 toggles panel visibility without changing day playback. Debug-only paces are 1.2×/2×/3.2×, double the earlier values. `--lighting lit|normals|albedo|emission`, `--day-hour`, `--day-rate`, `--scene-time` and `--board-controls` support inspection/capture. `--capture` writes only this application's pixels; it does not save tasks.
+At arrival, scenery holds while the player chooses another focus leg or a five-minute break. After a break, departure is manual. Starting another leg resets focus progress; accumulated decorative travel is separate, so it does not automatically replay London. Notes, journey state and route discoveries are not saved between visits. OS-suspend recovery remains a separate acceptance question.
 
-Task input trims blanks and preserves literal Unicode. Items use indexed toggles because deletion/reordering do not exist. No storage, progression or desktop-host adapter is included. Keep future wallpaper integration separate from presentation.
+## Rendering
 
-## Environment and module split
+Outside is the active view; the carriage interior is deferred. One custom Iced shader widget draws the world, with native UI above it. Decoded PNG bytes are shared and textures are uploaded on first use. The texture set depends on the selected middle layers and optional study; it is not a fixed four-image scene. Per-frame uploads use a 96-byte world uniform and 48-byte quad instances, with a maximum of 128 quads. Exact geometry and asset budgets belong in the [shared contracts](PARALLEL_DEVELOPMENT.md).
 
-App startup, options, dispatch, debug/world actions, capture and tests now live in separate `src/app/` files. `src/environment/` owns capital anchors, weather state/blending, bounded async provider requests, approximate solar/lunar calculations and generated-cloud layout. `src/ui/material/gpu.rs` isolates GPU setup; short WGSL modules separate sky/cloud/train/material rules. The former painted sky is archived and not embedded. Cloud coverage fades, wind and precipitation respond to weather state; the renderer and clocks never await HTTP.
+The shared railway framing keeps train, rails and station aligned. Integrated distance drives scenery and mechanism phase. Country layers have separate depth/speed and authored loop or finite placements; finite landmarks do not wrap. London departure clips city and track spatially as country is revealed. Compatible paintings and moving-scene review are still needed to make those transitions convincing.
 
-Open-Meteo is queried only for selected real anchors, initially and at 15-minute refresh intervals, with explicit source/error state. A revision token prevents old city responses or pending live requests from overriding manual previews. Latitude/date drive daylight duration, and approximate lunar state drives moonlight. World-hour wrap advances the simulated date; manual scrub preserves that date. Fictional distances and later space environments remain independent policies. See the [implementation note](../reviews/2026-12-03-material-lighting.md) for precision, provider and rendering limits.
+Sky and clouds are procedural. Broad analytic surface normals, sun/moon lighting and independent lamp/window emission shade retained painted art. This does not reconstruct 3D terrain or provide physically based lighting, dynamic cast shadows or authored per-pixel normal maps. Shader validation establishes technical correctness, not visual approval or performance acceptance.
+
+## Assets, documentation and development tools
+
+| Piece | Purpose |
+| --- | --- |
+| `assets/art/`, `assets/fonts/` | Runtime images/fonts, source art, candidates, exact generation prompts and review evidence. Scenery is grouped into city, country and shared-transition packages. See [asset organisation](../art/ASSET_ORGANIZATION.md). |
+| `docs/art/regions/` | Real-city research, generation briefs and planned inventories. A listed asset is not necessarily an exported or approved painting. The [manifest contract](../art/ASSET_MANIFEST.md) defines usable production packets. |
+| `docs/features/`, `product/`, `lore/`, `research/` | Current behaviour, intended milestones, product principles, world direction and supporting evidence. Brainstorms and proposals do not authorize implementation. |
+| `docs/engineering/`, `testing/`, `reviews/` | Current technical contracts, release acceptance/evidence and dated checkpoint history. Use the [documentation index](../README.md) to select relevant material. |
+| `tools/loops/` | Bounded task plans, attempt/deadline accounting, evidence and owner-review states. `delivery.py` selects ready approved work; `loop.py` records execution. Quality, review-packet, relocation and rejected-draft cleanup helpers support that workflow. These scripts do not run models or schedule themselves. See [development loops](LOOPS.md). |
+| `tools/assets/` | Validate production manifests; export the editable departure study, make review boards and exercise a local repair trial. Study tools are development experiments, not a general in-app editor. |
+| `tools/testing/` | Run bounded native captures with hashes, metadata, timeouts and process cleanup. Captures require a graphical desktop and do not establish interactive acceptance. |
+| `Cargo.toml`, `Cargo.lock`, `.github/workflows/checks.yml` | Define and lock Rust dependencies; configure native builds, Rust checks and Python tool/asset validation. Configured CI is not proof that a particular build or desktop passed. |
+
+## Current limits and next decisions
+
+The timer/scene/network separation is worth keeping. One package remains sufficient; no extra service, orchestration framework or frontend is needed for this structure.
+
+Route names and topology are data-driven, but the rendered journey still centres on London and the current country kit. Selecting a different destination does not automatically bind its station art or compose its arrival. The first delivery target remains a coherent London → Lille trip. Scenic discovery selection, persistent progression, train upgrades, Viceroy and desktop hosting are later work.
+
+The main integration risk is treating finished components as a finished trip: a valid manifest, correct timer or good still does not establish continuous geography, a distinct arrival or usable controls in motion. Keep engineering checks, assembled-scene review, owner art decisions and participant testing distinct. The [4 December project review](../reviews/2026-12-04-project-map.md) records the scope and verification of this documentation refresh.

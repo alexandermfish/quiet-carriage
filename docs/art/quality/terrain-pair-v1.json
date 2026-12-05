@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "downland-terrain-pair",
+  "version": 1,
+  "scope": "Internal production gate for one downland pair; all criteria required, owner acceptance separate. Not an approved replacement asset.",
+  "references": [
+    {
+      "path": "assets/art/drafts/daytime-routes/reservoir-mid-detail.png",
+      "sha256": "760935489cd7d908b7162d2097b08e2fb24533ff5182bb50241d93d640844e8a",
+      "role": "style-reference",
+      "purpose": "Broad painterly planes and restrained distant detail; not dam geography or production continuity."
+    },
+    {
+      "path": "assets/art/train-mechanical.png",
+      "sha256": "0156b31df6969d7373ac5f9b472cd7d6299b2ad3f2d9e7194e4df466d6ad9671",
+      "role": "style-reference",
+      "purpose": "Crisp restrained railway materials beside painterly scenery; not hill outlines."
+    },
+    {
+      "path": "docs/art/references/rolling-meadows-owner-reference.png",
+      "sha256": "b47d42bc13fc44643ef8ebeee5cbd7aceb880ed6d447c02e38cdf8d233858e0a",
+      "role": "style-reference",
+      "purpose": "Overlapping rolling terrain and near/far composition; exclude its train and unverified timing."
+    },
+    {
+      "path": "docs/art/quality/references/current-hard-join-2026-12-04.png",
+      "sha256": "bb6585166f84f469aaafdfa4b76d165ee2792dedb5d7b85056d0ba92ff1c80b1",
+      "role": "negative-example",
+      "purpose": "Reject the vertical middle-field cut near x116,y585-695 in the actual current native scene."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "pair-integrity",
+      "group": "technical",
+      "requirement": "Two distinct named RGBA plates, hashes, editable/source provenance and registration agree with the declared pair; technical manifest validation passes.",
+      "evidence_kinds": [
+        "measurement",
+        "test-log"
+      ]
+    },
+    {
+      "id": "repair-preservation",
+      "group": "technical",
+      "requirement": "Declare repair or replacement. A repair preserves every RGBA value in source x380..1791 inclusive; replacement is reviewed as a new composition, never claimed as preserved.",
+      "evidence_kinds": [
+        "measurement",
+        "inspection"
+      ]
+    },
+    {
+      "id": "complete-painted-edges",
+      "group": "visual",
+      "requirement": "Complete irregular slopes and vegetation with clear lateral margins; no sharp rectangular/polygon cut, alpha ramp or blur shortcut.",
+      "evidence_kinds": [
+        "inspection",
+        "native-still"
+      ]
+    },
+    {
+      "id": "painterly-depth",
+      "group": "visual",
+      "requirement": "Broad deliberate painted planes and coherent brush/material scale read beside the official train; far forms remain quieter than middle forms.",
+      "evidence_kinds": [
+        "inspection",
+        "native-still"
+      ]
+    },
+    {
+      "id": "physical-join",
+      "group": "integration",
+      "requirement": "A/B and B/A ground contours and materials remain supported across over/under joins through at least three full normal-speed passages; no void, doubled form, fade or mirrored geography.",
+      "evidence_kinds": [
+        "native-still",
+        "native-motion"
+      ]
+    },
+    {
+      "id": "crop-coverage",
+      "group": "integration",
+      "requirement": "Inspect actual minimum760x600,default1120x720,wide2560x1440,tall931x987 crops at registered join positions and fixed clear/overcast/rain/blue-hour conditions. Record scaling and requested/actual differences.",
+      "evidence_kinds": [
+        "measurement",
+        "native-still"
+      ]
+    },
+    {
+      "id": "pause-resize-stability",
+      "group": "integration",
+      "requirement": "Pause/resume and resize at a join preserve geometry, support and cover displacement without reshuffling; clocks remain independent.",
+      "evidence_kinds": [
+        "native-motion",
+        "test-log"
+      ]
+    },
+    {
+      "id": "long-view-variation",
+      "group": "integration",
+      "requirement": "A 30-minute deterministic native sequence has no conspicuous repeated layout; identify seed/recipe, actual duration, travel span and reviewed clip intervals. A pair alone is not proof of a regional library.",
+      "evidence_kinds": [
+        "native-motion",
+        "measurement"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "status": "technical_review_failed",
+  "tileable": false,
+  "mirroring_allowed": false,
+  "candidates": [
+    {
+      "id": "candidate-01",
+      "file": "candidate-01.png",
+      "source": "/home/al/code/quiet-carriage/assets/art/scenery/transitions/london--london-country/candidates/outskirts-paint/batch-001/originals/london-outskirts-colour-01.png",
+      "sha256": "fba032f8dde85e0100ea5088f09af06f2e3c0ddea45bdb96a9ce6a28bad98c48",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "decision": "pending",
+      "decision_by": "",
+      "feedback": ""
+    }
+  ],
+  "joins": [],
+  "cleanup": [],
+  "limits": "Edge metrics and static previews do not approve joins, repetition or native motion.",
+  "quality": {
+    "resolution": "fail",
+    "architecture_spacing": "revise",
+    "native_context": "not_tested"
+  }
+}

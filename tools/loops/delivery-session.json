@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "objective": "Deliver the direct London\u2013Lille core across the remaining authorized window, correcting visible terrain joins and long-view repetition without blocking independent engineering on owner art decisions. Ordinary city countryside should be researched autonomously; distinctive geography gets deliberate direction.",
+  "stop_at": "2026-12-04T04:20:00Z",
+  "runs": [
+    "test-results/loops/asset-pipeline-pass-2026-12-04",
+    "test-results/loops/route-presentation-pass-2026-12-04",
+    "test-results/loops/direct-trip-delivery-pass-2026-12-04",
+    "test-results/loops/quality-contract-pass-2026-12-04"
+  ]
+}

@@ -1,2 +1,2 @@
-# Only art_packet.py needs an external package; the coordinator/cleanup use stdlib.
+# Art packets and tools/assets/validate.py use Pillow; coordinator/cleanup use stdlib.
 Pillow>=10,<14

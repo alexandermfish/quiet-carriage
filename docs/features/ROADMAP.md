@@ -53,9 +53,9 @@ If a stop needs more time, tap **Needs more time**. The train is already at a st
 
 Track works can explain a longer leg. A scenic detour can create useful checkpoints. Show the duration and destination of the next commitment before departure, including when part of the route is hidden.
 
-The map folds out from the list. Early on it resembles an ordinary rail diagram. Later, a local can stop at an unmarked platform and still get you to Bellweather. A discovered branch becomes visible and can be revisited. Its geography may be strange. For example, a siding gets pencilled in on the far side of Bellweather, even though you remember taking it before you arrived.
+The map folds out from the list. Early on it shows recognisable places, starting with London → Lille. Later, an unmarked platform or a connection in an unexpected place can make the familiar route strange. A discovered branch becomes visible and can be revisited; its exact location and story remain design work.
 
-The larger line crosses fictional geography loosely inspired by Turkey through to western Europe. Some stations and connections are visible from the outset; other parts of the line emerge through travel. Use a shared set of [regional scenery keywords](../art/SCENERY_ASSET_PRODUCTION.md#regional-keywords) for towns and connecting terrain. Exact map layout, station placement and reveal rules remain design work. Keep the next destination and focus duration clear even when the surrounding route is hidden.
+The opening line uses actual cities and researched scenery directly. Broader routes and stranger geography can develop later. Use shared [regional scenery keywords](../art/SCENERY_ASSET_PRODUCTION.md#regional-keywords) for cities and connecting terrain. Keep the next destination and focus duration clear even when the surrounding route changes.
 
 ### Becoming a resident
 
@@ -101,7 +101,7 @@ Tell the story in brief glimpses. A pencilled maintenance note, a receipt, a pla
 
 ## Later gameplay slice
 
-- One ordinary line to Bellweather, one off-map scenic stop that rejoins it, one curious visual event, and one upgrade whose effect becomes apparent on a later ride.
+- First complete the ordinary London → Lille line. Later, consider an off-map scenic stop that rejoins it, one curious visual event, and one upgrade whose effect becomes apparent on a later ride; no fictional city mapping is required.
 - Persistent checklist, focus timer, reliable five-minute break, and one supported browser integration for opt-in site blocking.
 - One animated scene that moves and stops with the timer, visible behind real desktop icons on Windows, macOS, Hyprland/Wayland and KDE Plasma 6/Wayland. Desktop icons remain usable where the environment provides them.
 - An expandable map, the conductor's route choice, and a window-only ride with a tested escape and automatic return.

@@ -44,6 +44,12 @@ pub struct Carriage {
     pub(crate) motion_style: crate::motion::MotionStyle,
     last_tick: Option<Instant>,
     capture: Option<PathBuf>,
+    capture_frames: u16,
+    capture_index: u16,
+    capture_interval_ms: u64,
+    capture_stop_distance: Option<f64>,
+    capture_started: Instant,
+    capture_requested_size: [u32; 2],
 }
 
 use crate::notes::Todo;
@@ -87,6 +93,9 @@ pub enum Message {
 }
 
 impl Carriage {
+    fn atmosphere_is_moving(&self) -> bool {
+        self.moving && self.environment.weather.cloud > 0.001
+    }
     fn scenery_is_moving(&self) -> bool {
         self.moving
             && !self.scenic_stop.held()

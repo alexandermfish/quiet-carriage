@@ -1,0 +1,80 @@
+{
+  "reference": "/home/al/code/quiet-carriage/assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png",
+  "candidates": [
+    {
+      "id": "02-fair-broken",
+      "title": "Small fair-weather cumulus",
+      "family": "low-cumulus",
+      "weather": "Fair / scattered",
+      "file": "02-fair-broken.png",
+      "prompt": "Use case: style-transfer.\nEdit target: the supplied transparent cloud bank, the first candidate positively reviewed by the owner. Repaint it into the DIFFERENT weather silhouette below, retaining the successful broad painted light/shadow planes and coherent cloud volume. Preserve the hand-painted gouache-like quality and blue-grey/ivory material hierarchy. Use broad quiet areas and selected directional strokes, with natural broken painted edges. No small repetitive puffs, shredded ribbons, streaky horizontal smears, random grain, plastic 3D shading, rigid polygons or surrounding glow. Keep the cloud's substance.\nThis is an everyday weather alternative; retain calm atmosphere and room to rest the eye. Do not make every weather type monumental or spectacular.\nRetain a 1536 x 1024 landscape RGBA canvas with true transparent surroundings and empty gaps, preferably 100px margins. Cloud only, no horizon, landscape, train, sky fill, text, checkerboard, rain/snow particles, sun disc or rays. No bright matte fringe or diffuse rectangle. The submitted image is the painting-quality target; its tall silhouette MUST change as requested.\n\nWeather variation: Fair / scattered.\nChange the towering source into one smaller squat sunlit cloud with an uneven low skirt and one much smaller detached companion well to its right, at a slightly lower height. Use only three main rounded-but-brushed lobes on the primary cloud. Both read as full coherent volumes, with quiet flat pale-blue undersides. Pale warm upper-left sunlight. Primary body fits within the central-left half of the canvas and lower than the original crest; most canvas is open alpha.",
+      "referenced_image_paths": [
+        "/home/al/code/quiet-carriage/assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png"
+      ],
+      "transparent_background": true,
+      "rarity": "ordinary",
+      "status": "planned",
+      "decision": "pending"
+    },
+    {
+      "id": "04-broken-cloud",
+      "title": "Broken cloud cover",
+      "family": "broken-stratocumulus",
+      "weather": "Mostly cloudy / broken cover",
+      "file": "04-broken-cloud.png",
+      "prompt": "Use case: style-transfer.\nEdit target: the supplied transparent cloud bank, the first candidate positively reviewed by the owner. Repaint it into the DIFFERENT weather silhouette below, retaining the successful broad painted light/shadow planes and coherent cloud volume. Preserve the hand-painted gouache-like quality and blue-grey/ivory material hierarchy. Use broad quiet areas and selected directional strokes, with natural broken painted edges. No small repetitive puffs, shredded ribbons, streaky horizontal smears, random grain, plastic 3D shading, rigid polygons or surrounding glow. Keep the cloud's substance.\nThis is an everyday weather alternative; retain calm atmosphere and room to rest the eye. Do not make every weather type monumental or spectacular.\nRetain a 1536 x 1024 landscape RGBA canvas with true transparent surroundings and empty gaps, preferably 100px margins. Cloud only, no horizon, landscape, train, sky fill, text, checkerboard, rain/snow particles, sun disc or rays. No bright matte fringe or diffuse rectangle. The submitted image is the painting-quality target; its tall silhouette MUST change as requested.\n\nWeather variation: Mostly cloudy / broken cover.\nChange the tall source into two unequal squat connected cloud masses at different depths, each with a rounded rolling upper surface and a broad muted blue-grey base. One wider left mass and a distinctly smaller right group, separated by an irregular open gap. Clouds remain three-dimensional substantial painted volumes, not strips of brush texture. Diffuse pale ivory light, no strong golden summit, about half source tower height. Asymmetric quiet low cloud cover.",
+      "referenced_image_paths": [
+        "/home/al/code/quiet-carriage/assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png"
+      ],
+      "transparent_background": true,
+      "rarity": "ordinary",
+      "status": "planned",
+      "decision": "pending"
+    },
+    {
+      "id": "05-overcast-v2",
+      "title": "Overcast with depth",
+      "family": "overcast-bank",
+      "weather": "Overcast / drizzle",
+      "file": "05-overcast-v2.png",
+      "prompt": "Use case: style-transfer.\nEdit target: the supplied transparent cloud bank, the first candidate positively reviewed by the owner. Repaint it into the DIFFERENT weather silhouette below, retaining the successful broad painted light/shadow planes and coherent cloud volume. Preserve the hand-painted gouache-like quality and blue-grey/ivory material hierarchy. Use broad quiet areas and selected directional strokes, with natural broken painted edges. No small repetitive puffs, shredded ribbons, streaky horizontal smears, random grain, plastic 3D shading, rigid polygons or surrounding glow. Keep the cloud's substance.\nThis is an everyday weather alternative; retain calm atmosphere and room to rest the eye. Do not make every weather type monumental or spectacular.\nRetain a 1536 x 1024 landscape RGBA canvas with true transparent surroundings and empty gaps, preferably 100px margins. Cloud only, no horizon, landscape, train, sky fill, text, checkerboard, rain/snow particles, sun disc or rays. No bright matte fringe or diffuse rectangle. The submitted image is the painting-quality target; its tall silhouette MUST change as requested.\n\nWeather variation: Overcast / drizzle.\nReplace the original tall tower with one broad thick low blanket of cloud, seen obliquely from beneath: an irregular softly rolling upper contour, a substantial muted slate-grey belly, and one broad slightly lighter overlapping front fold. Less than half the source's vertical rise but retaining physical volume. No isolated illuminated summit, no repeated horizontal brush ribbons. Diffuse cool-grey daylight, restrained contrast. The underside curves gently and asymmetrically; one end tapers more than the other. Large quiet coherent painted masses. Not a grey disc, not a flat smear.",
+      "referenced_image_paths": [
+        "/home/al/code/quiet-carriage/assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png"
+      ],
+      "transparent_background": true,
+      "rarity": "ordinary",
+      "status": "planned",
+      "decision": "pending"
+    },
+    {
+      "id": "10-snow-bank",
+      "title": "Winter snow bank",
+      "family": "snow-overcast",
+      "weather": "Snow / cold overcast",
+      "file": "10-snow-bank.png",
+      "prompt": "Use case: style-transfer.\nEdit target: the supplied transparent cloud bank, the first candidate positively reviewed by the owner. Repaint it into the DIFFERENT weather silhouette below, retaining the successful broad painted light/shadow planes and coherent cloud volume. Preserve the hand-painted gouache-like quality and blue-grey/ivory material hierarchy. Use broad quiet areas and selected directional strokes, with natural broken painted edges. No small repetitive puffs, shredded ribbons, streaky horizontal smears, random grain, plastic 3D shading, rigid polygons or surrounding glow. Keep the cloud's substance.\nThis is an everyday weather alternative; retain calm atmosphere and room to rest the eye. Do not make every weather type monumental or spectacular.\nRetain a 1536 x 1024 landscape RGBA canvas with true transparent surroundings and empty gaps, preferably 100px margins. Cloud only, no horizon, landscape, train, sky fill, text, checkerboard, rain/snow particles, sun disc or rays. No bright matte fringe or diffuse rectangle. The submitted image is the painting-quality target; its tall silhouette MUST change as requested.\n\nWeather variation: Snow / cold overcast.\nRepaint the source into an expansive softly rounded winter cloud bank with two unequal low shoulders and a deep but pale blue-grey base. Lower and wider than the source. The shadow is broad, cool and opaque enough to hold volume, with soft pearl-white diffuse top light and no warm cream/yellow highlights. Use three large layered masses, natural irregular silhouette and quiet soft transitions, not wispy brush strips. Snow-bearing calm heaviness; no visible precipitation or icy mountain peaks.",
+      "referenced_image_paths": [
+        "/home/al/code/quiet-carriage/assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png"
+      ],
+      "transparent_background": true,
+      "rarity": "ordinary",
+      "status": "planned",
+      "decision": "pending"
+    },
+    {
+      "id": "11-low-mist",
+      "title": "Low mist bank",
+      "family": "low-stratus",
+      "weather": "Mist / fog",
+      "file": "11-low-mist.png",
+      "prompt": "Use case: style-transfer.\nEdit target: the supplied transparent cloud bank, the first candidate positively reviewed by the owner. Repaint it into the DIFFERENT weather silhouette below, retaining the successful broad painted light/shadow planes and coherent cloud volume. Preserve the hand-painted gouache-like quality and blue-grey/ivory material hierarchy. Use broad quiet areas and selected directional strokes, with natural broken painted edges. No small repetitive puffs, shredded ribbons, streaky horizontal smears, random grain, plastic 3D shading, rigid polygons or surrounding glow. Keep the cloud's substance.\nThis is an everyday weather alternative; retain calm atmosphere and room to rest the eye. Do not make every weather type monumental or spectacular.\nRetain a 1536 x 1024 landscape RGBA canvas with true transparent surroundings and empty gaps, preferably 100px margins. Cloud only, no horizon, landscape, train, sky fill, text, checkerboard, rain/snow particles, sun disc or rays. No bright matte fringe or diffuse rectangle. The submitted image is the painting-quality target; its tall silhouette MUST change as requested.\n\nWeather variation: Mist / fog.\nRepaint the source as a single very low distant mist bank. It has one shallow thicker mound on the left, a quieter tapering body to the right, and an irregular low drifting skirt attached at the base. Extremely restrained pearl-grey and pale cold blue with broad softly joined painted planes. Low contrast and partially translucent edge, but a coherent volume at the centre. No tall tower, gold crest, floating shards, multiple parallel stripes, solid horizon line or rectangular gradient. Keep just enough painterly form to avoid generic airbrushed fog.",
+      "referenced_image_paths": [
+        "/home/al/code/quiet-carriage/assets/art/drafts/curation/clouds/batch-002/03-fair-tower.png"
+      ],
+      "transparent_background": true,
+      "rarity": "ordinary",
+      "status": "planned",
+      "decision": "pending"
+    }
+  ]
+}

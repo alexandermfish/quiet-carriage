@@ -1,0 +1,77 @@
+schema = 1
+owner = "lille"
+status = "planned-brief-awaiting-owner"
+generation_brief = "ASSET_GENERATION.md"
+runtime_layers = ["sky", "weather", "train", "interface", "country-track-bed"]
+
+# Planned inventory only. No runtime exports, revisions, hashes or approvals.
+# This packet is not supported by the current two-role downland runtime binding.
+[scenes]
+entry = ["outskirts", "approach", "station"]
+exit = ["station", "approach", "outskirts"]
+
+[groups]
+outskirts = ["lille-outskirts-far", "lille-fields-middle-a", "lille-fields-middle-b", "lille-fields-middle-c", "lille-open-track-join"]
+approach = ["lille-outskirts-far", "lille-town-middle", "lille-open-track-join"]
+station = ["lille-station-rear", "lille-station-roof-near", "lille-platform-bed", "lille-near-platform", "lille-station-detail", "lille-station-detail-emission"]
+
+[assets.lille-outskirts-far]
+state = "planned"
+layer = "far"
+usage = "loop"
+
+[assets.lille-fields-middle-a]
+state = "planned"
+layer = "middle"
+usage = "layered"
+
+[assets.lille-fields-middle-b]
+state = "planned"
+layer = "middle"
+usage = "layered"
+
+[assets.lille-fields-middle-c]
+state = "planned"
+layer = "middle"
+usage = "layered"
+
+[assets.lille-town-middle]
+state = "planned"
+layer = "middle"
+usage = "placed"
+
+[assets.lille-open-track-join]
+state = "planned"
+layer = "track-bed"
+usage = "placed"
+
+[assets.lille-station-rear]
+state = "planned"
+layer = "middle"
+usage = "placed"
+
+[assets.lille-station-roof-near]
+state = "planned"
+layer = "foreground"
+usage = "placed"
+
+[assets.lille-platform-bed]
+state = "planned"
+layer = "track-bed"
+usage = "loop"
+
+[assets.lille-near-platform]
+state = "planned"
+layer = "foreground"
+usage = "placed"
+
+[assets.lille-station-detail]
+state = "planned"
+layer = "station-detail"
+usage = "placed"
+companions = ["lille-station-detail-emission"]
+
+[assets.lille-station-detail-emission]
+state = "planned"
+layer = "emission"
+usage = "placed"
